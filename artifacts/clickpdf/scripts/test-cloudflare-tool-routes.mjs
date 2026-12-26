@@ -64,6 +64,35 @@ function extractHtmlAlternates(html) {
   )].map(([, locale, url]) => [locale, url]));
 }
 
+function readBlogMetadata(markdown) {
+  const frontmatter = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!frontmatter) return {};
+  return Object.fromEntries(frontmatter[1].split(/\r?\n/).flatMap((line) => {
+    const separator = line.indexOf(':');
+    if (separator <= 0) return [];
+    const key = line.slice(0, separator).trim().toLowerCase().replace(/[\s_-]+/g, '');
+    let value = line.slice(separator + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) value = value.slice(1, -1);
+    return [[key, value]];
+  }));
+}
+
+function blogArticlePath(metadata) {
+  const routePath = metadata.routepath?.trim();
+  if (
+    routePath?.startsWith('/') &&
+    !routePath.startsWith('//') &&
+    !/[?#]/.test(routePath) &&
+    !routePath.split('/').some((segment) => segment === '..' || segment === '.')
+  ) {
+    return `/${routePath.split('/').filter(Boolean).join('/')}/`;
+  }
+  return `/blog/${encodeURIComponent(metadata.slug)}/`;
+}
+
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const nestedFiles = await Promise.all(entries.map(async (entry) => {
@@ -391,14 +420,24 @@ test('all published blog article aliases permanently redirect to their canonical
   );
   const markdownArticles = (await readdir(path.join(appDir, 'src', 'blogs')))
     .filter((name) => name.endsWith('.md'));
+  const englishArticlePaths = [];
+  for (const name of markdownArticles) {
+    const metadata = readBlogMetadata(
+      await readFile(path.join(appDir, 'src', 'blogs', name), 'utf8'),
+    );
+    if (!metadata.slug || !metadata.title || (metadata.locale && metadata.locale !== 'en')) continue;
+    englishArticlePaths.push(blogArticlePath(metadata));
+  }
   const sitemapArticlePaths = [...sitemapBlocksByUrl.entries()]
     .filter(([, block]) => /<changefreq>monthly<\/changefreq>/.test(block))
     .map(([url]) => new URL(url).pathname)
     .sort();
-  const workerArticlePaths = canonicalArticleRoutes.map(([, canonicalPath]) => canonicalPath).sort();
-
   assert.equal(canonicalArticleRoutes.length, markdownArticles.length, 'each Markdown article has one canonical route alias');
-  assert.deepEqual(sitemapArticlePaths, workerArticlePaths, 'source article routes in the sitemap exactly match Cloudflare Worker routes');
+  assert.deepEqual(
+    sitemapArticlePaths,
+    englishArticlePaths.sort(),
+    'the sitemap includes exactly the English source articles while Cloudflare serves all article routes',
+  );
   assert.equal(blogRouteMap['/blog'], '/blog/', 'the blog index also has its canonical slash route');
   assert.deepEqual(
     legacyArticleRoutes.sort(([left], [right]) => left.localeCompare(right)),
@@ -430,8 +469,16 @@ test('all published blog article aliases permanently redirect to their canonical
     const html = await canonicalResponse.text();
     const canonicalUrl = `https://www.clickpdf.net${canonicalPath}`;
     const sitemapBlock = sitemapBlocksByUrl.get(canonicalUrl);
-    assert.ok(sitemapBlock, `${canonicalUrl} is in the sitemap`);
-    assert.deepEqual(extractHtmlAlternates(html), extractSitemapAlternates(sitemapBlock));
+    if (sitemapBlock) {
+      assert.deepEqual(extractHtmlAlternates(html), extractSitemapAlternates(sitemapBlock));
+    } else {
+      assert.match(
+        html,
+        /<meta\b(?=[^>]*\bname=["']robots["'])[^>]*\bcontent=["']noindex,follow["']/i,
+        `${canonicalUrl} remains served but is excluded from indexation`,
+      );
+      assert.deepEqual(extractHtmlAlternates(html), new Map());
+    }
     assert.match(html, new RegExp(`<link rel=["']canonical["'] href=["']https:\\/\\/www\\.clickpdf\\.net${canonicalPath.replaceAll('/', '\\/')}["']`));
   }
 

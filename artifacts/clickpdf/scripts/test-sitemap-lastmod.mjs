@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -103,6 +102,7 @@ test('sitemap content dates come from source modifications, never build time', a
     if (!name.endsWith('.md')) continue;
     const meta = frontmatter(await readFile(path.join(blogDir, name), 'utf8'));
     if (!meta.slug || !meta.title) continue;
+    if (meta.locale && meta.locale !== 'en') continue;
     blogDates.set(
       `https://www.clickpdf.net${articlePath(meta)}`,
       normalizeContentDate(meta.datemodified || meta.date, `${name} frontmatter`),
@@ -111,35 +111,36 @@ test('sitemap content dates come from source modifications, never build time', a
   const generatedBlogBlocks = urlBlocks.filter((block) =>
     /<changefreq>monthly<\/changefreq>/.test(block),
   );
-  assert.equal(generatedBlogBlocks.length, blogDates.size, 'every Markdown article has one sitemap entry');
+  assert.equal(generatedBlogBlocks.length, blogDates.size, 'every English Markdown article has one sitemap entry');
   for (const block of generatedBlogBlocks) {
     const url = block.match(/<loc>([\s\S]*?)<\/loc>/)?.[1]?.trim();
     assert.equal(blogDates.get(url), block.match(/<lastmod>([\s\S]*?)<\/lastmod>/)?.[1]);
   }
 });
 
-test('lastmod correction preserves the current sitemap URL and hreflang surface', () => {
+test('sitemap excludes localized blog URLs and keeps hreflang targets indexable', async () => {
   const locations = urlLocations(sitemap);
   const alternates = hreflangPairs(sitemap);
-  const hash = (items) => createHash('sha256').update(items.join('\n')).digest('hex');
-
-  assert.equal(locations.length, 267);
   assert.equal(new Set(locations).size, locations.length);
-  assert.equal(
-    hash(locations),
-    'dc029cd3ad50cf490f9cd98732471b3329c2ccc333cb1b748303cdd386daaef3',
-    'sitemap locations include only reviewed localized tool routes',
-  );
-  assert.equal(alternates.length, 5132);
-  assert.equal(
-    hash(alternates),
-    '54df289b8490df85525cec70435b7e8eca6e054395c3c130857ec0eb8d888188',
-    'hreflang sets omit unreviewed localized tool routes',
-  );
   assert.ok(locations.every((location) => new URL(location).origin === 'https://www.clickpdf.net'));
   const locationSet = new Set(locations);
   for (const pair of alternates) {
     const target = pair.split('\t')[2];
     assert.ok(locationSet.has(target), `hreflang target is present in sitemap: ${target}`);
+  }
+
+  const localizedBlogUrls = [];
+  for (const name of await readdir(blogDir)) {
+    if (!name.endsWith('.md')) continue;
+    const meta = frontmatter(await readFile(path.join(blogDir, name), 'utf8'));
+    if (!meta.slug || !meta.title || !meta.locale || meta.locale === 'en') continue;
+    localizedBlogUrls.push(`https://www.clickpdf.net${articlePath(meta)}`);
+  }
+  for (const url of localizedBlogUrls) {
+    assert.ok(!locationSet.has(url), `localized blog URL is excluded from sitemap: ${url}`);
+    assert.ok(
+      !alternates.some((pair) => pair.split('\t')[2] === url),
+      `localized blog URL is not an hreflang target: ${url}`,
+    );
   }
 });

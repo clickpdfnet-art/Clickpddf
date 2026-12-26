@@ -254,13 +254,13 @@ export function loadAllBlogPostsFromFolder(): BlogPost[] {
 
   translatedGroups.forEach((group) => {
     const alternateUrls = group
-      .filter((post) => post.locale)
+      .filter((post) => post.locale === 'en')
       .map((post) => ({
         locale: post.locale!,
         url: `https://www.clickpdf.net${post.routePath || `/blog/${encodeURIComponent(post.slug)}/`}`,
       }));
     group.forEach((post) => {
-      post.alternateUrls = alternateUrls;
+      post.alternateUrls = !post.locale || post.locale === 'en' ? alternateUrls : [];
     });
   });
 

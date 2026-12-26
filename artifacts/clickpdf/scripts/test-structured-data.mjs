@@ -115,22 +115,33 @@ for (const post of blogPosts) {
   entries.push(post);
   blogTranslationGroups.set(group, entries);
 }
-const expectedLocalizedBlogPageCount = [...blogTranslationGroups.values()]
-  .reduce((count, group) => count + group.length, 0);
-const expectedBlogAlternateCount = [...blogTranslationGroups.values()]
-  .reduce(
-    (count, group) =>
-      count + group.length * (new Set(group.map((post) => post.metadata.locale || 'en')).size + 1),
-    0,
-  );
+const expectedLocalizedBlogPageCount = blogPosts.filter(
+  (post) => post.metadata.locale && post.metadata.locale !== 'en',
+).length;
+const indexableBlogPosts = blogPosts.filter((post) => !post.metadata.locale || post.metadata.locale === 'en');
+const expectedBlogAlternateCount = indexableBlogPosts.filter((post) => post.metadata.translationgroup).length * 2;
 const legalPages = JSON.parse(await readFile(path.join(appDir, 'src', 'data', 'legalPages.json'), 'utf8'));
+const blogIndexationSources = await Promise.all([
+  readFile(path.join(appDir, 'src', 'utils', 'seoManager.ts'), 'utf8'),
+  readFile(path.join(appDir, 'src', 'utils', 'sitemapGenerator.ts'), 'utf8'),
+  readFile(path.join(appDir, 'src', 'utils', 'blogLoader.ts'), 'utf8'),
+]);
+
+test('SPA blog metadata and dynamic sitemap follow the English-only indexation policy', () => {
+  const [seoManagerSource, sitemapGeneratorSource, blogLoaderSource] = blogIndexationSources;
+  assert.match(seoManagerSource, /const indexable = !article\.locale \|\| article\.locale === 'en'/);
+  assert.match(seoManagerSource, /setMetaTag\('name', 'robots', indexable \? 'index,follow' : 'noindex,follow'\)/);
+  assert.match(seoManagerSource, /indexable \? \(article\.alternateUrls \|\| \[\]\)\.filter\(\(\{ locale \}\) => locale === 'en'\) : \[\]/);
+  assert.match(sitemapGeneratorSource, /articles\.filter\(\(article\) => !article\.locale \|\| article\.locale === 'en'\)/);
+  assert.match(blogLoaderSource, /post\.alternateUrls = !post\.locale \|\| post\.locale === 'en' \? alternateUrls : \[\]/);
+});
 
 test('sitemap routes have static metadata and parseable head JSON-LD', async () => {
   assert.equal(new Set(urls).size, urls.length, 'sitemap URLs are unique');
   assert.equal(
     urls.length,
-    activeTools.length + localizedToolCount + blogFiles.length + 11,
-    'sitemap includes human-reviewed localized tool routes, all blog routes, and eleven shared public routes',
+    activeTools.length + localizedToolCount + indexableBlogPosts.length + 11,
+    'sitemap includes human-reviewed localized tool routes, English blog routes, and eleven shared public routes',
   );
   assert.equal(
     urls.filter((value) => new URL(value).pathname === '/tools/').length,
@@ -297,45 +308,46 @@ test('every blog translation group has complete cards and articles in all suppor
   }
 });
 
-test('localized blog sitemap alternates are repeated in each raw HTML head', async () => {
+test('only English blog articles are indexable and localized articles stay out of sitemap and hreflang', async () => {
   const sitemapBlocks = [...sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)].map((match) => match[0]);
-  const translatedBlocks = sitemapBlocks.filter((block) => {
-    const url = decodeXml(block.match(/<loc>([\s\S]*?)<\/loc>/i)?.[1]?.trim() || '');
-    return !new URL(url).pathname.includes('/tools/') &&
-      /<xhtml:link\b[^>]*hreflang=/i.test(block);
-  });
-  assert.equal(
-    translatedBlocks.length,
-    expectedLocalizedBlogPageCount,
-    'every localized article route declares hreflang alternates',
-  );
-
+  const articleBlocks = sitemapBlocks.filter((block) => /<changefreq>monthly<\/changefreq>/.test(block));
+  assert.equal(articleBlocks.length, indexableBlogPosts.length, 'the sitemap has one entry for every English article');
   let alternateCount = 0;
-  for (const block of translatedBlocks) {
-    const pageUrl = decodeXml(block.match(/<loc>([\s\S]*?)<\/loc>/i)?.[1]?.trim() || '');
-    const expected = [...block.matchAll(/<xhtml:link\b[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/gi)]
-      .map((match) => ({ locale: match[1], url: decodeXml(match[2]) }))
-      .sort((a, b) => a.locale.localeCompare(b.locale));
+  for (const post of blogPosts) {
+    const locale = post.metadata.locale || 'en';
+    const pageUrl = `${siteOrigin}${post.metadata.routepath || `/blog/${encodeURIComponent(post.metadata.slug)}/`}`;
     const { html } = await readHeadSchemas(pageUrl);
     const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
+    const robots = head.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*\bcontent=["']([^"']+)["']/i)?.[1];
+    const isIndexable = locale === 'en';
+    assert.equal(robots, isIndexable ? 'index,follow' : 'noindex,follow', `${pageUrl} has correct robots metadata`);
+    const sitemapBlock = articleBlocks.find((block) =>
+      decodeXml(block.match(/<loc>([\s\S]*?)<\/loc>/i)?.[1]?.trim() || '') === pageUrl,
+    );
+    assert.equal(Boolean(sitemapBlock), isIndexable, `${pageUrl} sitemap inclusion follows its locale`);
+    assert.equal(sitemap.includes(`href="${pageUrl}"`), isIndexable, `${pageUrl} is not a hreflang target unless English`);
     const actual = [...head.matchAll(/<link\b(?=[^>]*rel=["']alternate["'])[^>]*>/gi)]
       .map((match) => ({
         locale: match[0].match(/\bhreflang=["']([^"']+)["']/i)?.[1] || '',
         url: match[0].match(/\bhref=["']([^"']+)["']/i)?.[1] || '',
       }))
       .sort((a, b) => a.locale.localeCompare(b.locale));
-
-    const group = [...blogTranslationGroups.values()].find((entries) =>
-      entries.some((entry) => `${siteOrigin}${entry.metadata.routepath || `/blog/${encodeURIComponent(entry.metadata.slug)}/`}` === pageUrl),
-    );
-    assert.ok(group, `${pageUrl} belongs to a localized blog group`);
-    assert.equal(
-      expected.length,
-      new Set(group.map((entry) => entry.metadata.locale || 'en')).size + 1,
-      `${pageUrl} has one alternate per locale and x-default`,
-    );
-    assert.ok(expected.some((item) => item.locale === 'x-default'), `${pageUrl} includes sitemap x-default`);
-    assert.deepEqual(actual, expected, `${pageUrl} head alternates exactly match sitemap alternates`);
+    if (isIndexable && post.metadata.translationgroup) {
+      const expected = [
+        { locale: 'en', url: pageUrl },
+        { locale: 'x-default', url: pageUrl },
+      ].sort((a, b) => a.locale.localeCompare(b.locale));
+      assert.deepEqual(actual, expected, `${pageUrl} only points hreflang at its English canonical`);
+      assert.deepEqual(
+        [...sitemapBlock.matchAll(/<xhtml:link\b[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"/gi)]
+          .map((match) => ({ locale: match[1], url: decodeXml(match[2]) }))
+          .sort((a, b) => a.locale.localeCompare(b.locale)),
+        expected,
+        `${pageUrl} sitemap alternates only point to English`,
+      );
+    } else {
+      assert.deepEqual(actual, [], `${pageUrl} has no hreflang tags`);
+    }
     assert.ok(
       [...head.matchAll(/<link\b(?=[^>]*rel=["']alternate["'])[^>]*>/gi)]
         .every((match) => /id=["']clickpdf-blog-hreflang-/.test(match[0])),
@@ -343,7 +355,8 @@ test('localized blog sitemap alternates are repeated in each raw HTML head', asy
     );
     alternateCount += actual.length;
   }
-  assert.equal(alternateCount, expectedBlogAlternateCount, 'all localized article pages expose their sitemap alternates in HTML heads');
+  assert.equal(alternateCount, expectedBlogAlternateCount, 'only English blog pages publish hreflang links');
+  assert.equal(expectedLocalizedBlogPageCount, blogFiles.length - indexableBlogPosts.length);
 });
 
 test('homepage contains brand, WebSite, WebApplication, navigation, and the full tool list', async () => {
@@ -500,7 +513,7 @@ test('blog posts, blog index, FAQ, and batch routes have page-specific static sc
       assert.ok(types.has('BreadcrumbList'));
     }
   }
-  assert.equal(blogPostPages, blogFiles.length, 'every Markdown blog post has static BlogPosting data');
+  assert.equal(blogPostPages, indexableBlogPosts.length, 'every indexable English blog post has static BlogPosting data');
 
   const homePage = await readHeadSchemas(`${siteOrigin}/`);
   const faqPage = await readHeadSchemas(`${siteOrigin}/faq/`);
@@ -718,8 +731,8 @@ test('Cloudflare worker resolves percent-encoded Unicode blog routes to their ow
 test('all public routes keep localized heads, verified article metadata, headings, and image dimensions', async () => {
   assert.equal(
     urls.length,
-    activeTools.length + localizedToolCount + blogFiles.length + 11,
-    'sitemap includes human-reviewed localized tool pages, all blog posts, and eleven shared public routes',
+    activeTools.length + localizedToolCount + indexableBlogPosts.length + 11,
+    'sitemap includes human-reviewed localized tool pages, English blog posts, and eleven shared public routes',
   );
 
   const expectedPersonAuthors = new Set(['Sarah Jenkins', 'Khurram Shah', 'Asad Tariq']);
@@ -760,7 +773,7 @@ test('all public routes keep localized heads, verified article metadata, heading
     const expectedAuthorType = expectedPersonAuthors.has(authorName) ? 'Person' : 'Organization';
     assert.equal(posting.author?.['@type'], expectedAuthorType, `${url} author type reflects a person or publishing organization`);
   }
-  assert.equal(articleCount, blogFiles.length, 'every Markdown article page has BlogPosting schema');
+  assert.equal(articleCount, indexableBlogPosts.length, 'every indexable English article page has BlogPosting schema');
 
   const home = staticMain((await readHeadSchemas(`${siteOrigin}/`)).html, `${siteOrigin}/`);
   const footerSource = await readFile(path.join(appDir, 'src', 'components', 'Footer.tsx'), 'utf8');

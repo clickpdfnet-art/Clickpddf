@@ -231,11 +231,14 @@ for (const article of articles) {
 
 const alternateLinks = new Map();
 for (const group of groups.values()) {
-  const links = group.map(({ locale, url }) => ({ locale, url }));
+  const links = group
+    .filter((article) => article.locale === 'en')
+    .map(({ locale, url }) => ({ locale, url }));
   for (const article of group) alternateLinks.set(article.slug, links);
 }
 
-const blogUrlBlocks = articles.map((article) => {
+const indexableBlogArticles = articles.filter((article) => !article.locale || article.locale === 'en');
+const blogUrlBlocks = indexableBlogArticles.map((article) => {
   const lastmod = xmlDate(article.datemodified || article.date);
   const image = article.coverimage ? new URL(article.coverimage, baseUrl).toString() : '';
   const imageXml = image
@@ -348,7 +351,7 @@ retainedBlocks.splice(blogIndexIndex >= 0 ? blogIndexIndex + 1 : retainedBlocks.
 
 const preservedHeader = sitemap.slice(0, sitemap.indexOf('  <url>'));
 const preservedFooter = sitemap.slice(sitemap.lastIndexOf('</urlset>'));
-const countComment = `<!-- Generated sitemap: ${retainedBlocks.length} URLs, including ${publicToolCount} public tools and ${generatedToolUrlCount} tool route URLs (${localizedToolRouteCount} localized routes), ${articles.length} Markdown blog posts and localized alternates. -->`;
+const countComment = `<!-- Generated sitemap: ${retainedBlocks.length} URLs, including ${publicToolCount} public tools and ${generatedToolUrlCount} tool route URLs (${localizedToolRouteCount} localized routes), ${indexableBlogArticles.length} indexable English blog posts out of ${articles.length} Markdown articles. -->`;
 const namespaceSafeHeader = preservedHeader
   .replace(/<!--\s*Total URLs:[\s\S]*?-->\s*/i, '')
   .replace(/<!--[\s\S]*?-->\s*$/, '');
