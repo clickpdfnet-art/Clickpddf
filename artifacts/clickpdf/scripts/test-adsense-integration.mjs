@@ -17,6 +17,7 @@ import {
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(projectRoot, 'public');
 const builtPublicDir = path.join(projectRoot, 'dist', 'public');
+const activeTools = await readActiveToolRegistry(projectRoot);
 const expectedAdsTxt = 'google.com, pub-6250344265022238, DIRECT, f08c47fec0942fa0\n';
 const expectedGaId = 'G-RYEME5P62V';
 const expectedAdSenseScript =
@@ -149,14 +150,16 @@ test('every generated sitemap page and SPA shell has one GA tag and one AdSense 
   const localizedRoutes = toolRoutes.filter((route) => route.groups.locale);
   const locales = new Set(localizedRoutes.map((route) => route.groups.locale));
   assert.ok(englishSlugs.size > 0, 'the sitemap has public PDF tools in English');
-  assert.equal(locales.size + 1, 21, 'the sitemap covers all 21 supported languages including English');
-  assert.equal(localizedRoutes.length, englishSlugs.size * locales.size, 'every public tool has a route in every localized language');
-  for (const locale of locales) {
-    const localizedSlugs = new Set(
-      localizedRoutes.filter((route) => route.groups.locale === locale).map((route) => route.groups.slug),
-    );
-    assert.deepEqual(localizedSlugs, englishSlugs, `${locale} contains the complete public tool set`);
-  }
+  assert.equal(englishSlugs.size, activeTools.length, 'the sitemap has every English public tool route');
+  const expectedLocalizedRoutes = activeTools.flatMap((tool) =>
+    tool.humanReviewedLocales.map((locale) => `/${locale}/tools/${tool.slug}/`),
+  ).sort();
+  const actualLocalizedRoutes = localizedRoutes
+    .map((route) => `/${route.groups.locale}/tools/${route.groups.slug}/`)
+    .sort();
+  assert.deepEqual(actualLocalizedRoutes, expectedLocalizedRoutes, 'only human-reviewed tool routes appear in the sitemap');
+  const expectedLocales = [...new Set(activeTools.flatMap((tool) => tool.humanReviewedLocales))].sort();
+  assert.deepEqual([...locales].sort(), expectedLocales, 'sitemap localized routes use only reviewed locales');
 });
 
 test('public PDF tools use one top banner and collapse unavailable ads', async () => {

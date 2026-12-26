@@ -100,6 +100,19 @@ function articlePath(article) {
   return `/blog/${encodeURIComponent(article.slug)}/`;
 }
 
+function normalizeBlogRouteAlias(value, context) {
+  const candidate = typeof value === 'string' ? value.trim() : '';
+  if (
+    !candidate.startsWith('/blog/') ||
+    candidate.startsWith('//') ||
+    /[?#]/.test(candidate) ||
+    candidate.split('/').some((segment) => segment === '..' || segment === '.')
+  ) {
+    throw new Error(`Invalid legacy blog route in ${context}: ${candidate}`);
+  }
+  return `/${candidate.split('/').filter(Boolean).join('/')}`;
+}
+
 function absoluteSiteUrl(value) {
   const url = new URL(value, siteOrigin);
   if (['clickpdf.net', 'www.clickpdf.net'].includes(url.hostname.toLowerCase())) {
@@ -687,91 +700,99 @@ const [uiKeys, uiRows, languageOptions] = await Promise.all([
 ]);
 const selectLanguageIndex = uiKeys.indexOf('selectLanguage');
 if (selectLanguageIndex < 0) throw new Error('UI_TRANSLATIONS is missing the selectLanguage label.');
-const toolSeoRegistry = new Map(activeTools.map((tool) => [tool.slug, tool]));
 const faqData = await readTypeScriptExport(faqDataPath, 'FAQ_DATA');
 const generated = [];
 const sitemapUrls = [...sitemap.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map((match) =>
   absoluteSiteUrl(decodeXml(match[1].trim())),
 );
+const sitemapToolUrls = new Set(sitemapUrls.filter((url) =>
+  /^https:\/\/www\.clickpdf\.net\/(?:[a-z]{2}\/)?tools\/[^/]+\/$/.test(url),
+));
 const toolPages = [];
 
-for (const absoluteUrl of sitemapUrls) {
-  const route = new URL(absoluteUrl);
-  const localizedMatch = route.pathname.match(/^\/([a-z]{2})\/tools\/([^/]+)\/?$/);
-  const englishMatch = route.pathname.match(/^\/tools\/([^/]+)\/?$/);
-  const match = localizedMatch || englishMatch;
-  if (!match) continue;
-  const language = localizedMatch ? localizedMatch[1] : 'en';
-  const slug = decodeURIComponent(localizedMatch ? localizedMatch[2] : englishMatch[1]);
-  const tool = toolSeoRegistry.get(slug);
-  if (!tool) throw new Error(`Public tool ${slug} has no entry in TOOL_SEO_REGISTRY`);
-  const translation = language === 'en' ? undefined : tool.localizedSeoContent?.[language];
-  const localizedTitle = language === 'en' ? undefined : tool.localizedTitles?.[language];
-  if (language !== 'en' && (!translation || !localizedTitle)) {
-    throw new Error(`Localized tool page ${absoluteUrl} is missing complete SEO content or tool labels.`);
-  }
-  const contentTool = translation
-    ? {
-        ...tool,
-        name: localizedTitle.title,
-        title: `${localizedTitle.seoTitle || localizedTitle.title} | ClickPDF`,
-        description: localizedTitle.description,
-        shortDescription: localizedTitle.description,
-        privacySummary: tool.privacySummaries?.[language] || '',
-        introHeading: translation.content.introHeading,
-        intro: translation.content.intro,
-        stepsHeading: translation.content.stepsHeading,
-        steps: translation.content.steps,
-        faqs: translation.content.faqs,
-      }
-    : tool;
-  const name = contentTool.name || slug;
-  const title = contentTool.title || name;
-  const description = contentTool.description || `Use ${name} in your browser with ClickPDF.`;
-  const schema = makeToolSchema({
-    tool: contentTool,
-    name,
-    title,
-    description,
-    url: absoluteUrl,
-    language,
-    homeLabel: translation?.labels?.home || 'Home',
-  });
-  const relativePath = path.join(...(language === 'en' ? [] : [language]), 'tools', slug, 'index.html');
-  const outputPath = path.join(outputDir, relativePath);
-  await mkdir(path.dirname(outputPath), { recursive: true });
-  const alternates = [
-    { locale: 'en', url: `${siteOrigin}/tools/${slug}/` },
-    ...Object.keys(tool.localizedSeoContent || {}).map((locale) => ({
-      locale,
-      url: `${siteOrigin}/${locale}/tools/${slug}/`,
+for (const tool of activeTools) {
+  const toolRoutes = [
+    { language: 'en', absoluteUrl: `${siteOrigin}/tools/${tool.slug}/` },
+    ...Object.keys(tool.localizedSeoContent || {}).map((language) => ({
+      language,
+      absoluteUrl: `${siteOrigin}/${language}/tools/${tool.slug}/`,
     })),
-    { locale: 'x-default', url: `${siteOrigin}/tools/${slug}/` },
   ];
-  await writeFile(
-    outputPath,
-    prepareRouteHtml(template, {
-      url: absoluteUrl,
+
+  for (const { language, absoluteUrl } of toolRoutes) {
+    const indexable = language === 'en' || tool.humanReviewedLocales.includes(language);
+    if (sitemapToolUrls.has(absoluteUrl) !== indexable) {
+      throw new Error(`Sitemap indexability does not match QA status for ${absoluteUrl}`);
+    }
+    const translation = language === 'en' ? undefined : tool.localizedSeoContent?.[language];
+    const localizedTitle = language === 'en' ? undefined : tool.localizedTitles?.[language];
+    if (language !== 'en' && (!translation || !localizedTitle)) {
+      throw new Error(`Localized tool page ${absoluteUrl} is missing complete SEO content or tool labels.`);
+    }
+    const contentTool = translation
+      ? {
+          ...tool,
+          name: localizedTitle.title,
+          title: `${localizedTitle.seoTitle || localizedTitle.title} | ClickPDF`,
+          description: localizedTitle.description,
+          shortDescription: localizedTitle.description,
+          privacySummary: tool.privacySummaries?.[language] || '',
+          introHeading: translation.content.introHeading,
+          intro: translation.content.intro,
+          stepsHeading: translation.content.stepsHeading,
+          steps: translation.content.steps,
+          faqs: translation.content.faqs,
+        }
+      : tool;
+    const name = contentTool.name || tool.slug;
+    const title = contentTool.title || name;
+    const description = contentTool.description || `Use ${name} in your browser with ClickPDF.`;
+    const schema = makeToolSchema({
+      tool: contentTool,
+      name,
       title,
       description,
-      keywords: language === 'en' ? tool.keywords : '',
-      schema,
-      staticContent: renderToolFallback(contentTool, activeTools, {
-        language,
-        labels: {
-          ...translation?.labels,
-          selectLanguage: uiRows[language]?.[selectLanguageIndex] || 'Select language',
-        },
-        languageOptions,
+      url: absoluteUrl,
+      language,
+      homeLabel: translation?.labels?.home || 'Home',
+    });
+    const relativePath = path.join(...(language === 'en' ? [] : [language]), 'tools', tool.slug, 'index.html');
+    const outputPath = path.join(outputDir, relativePath);
+    await mkdir(path.dirname(outputPath), { recursive: true });
+    const alternates = indexable ? [
+      { locale: 'en', url: `${siteOrigin}/tools/${tool.slug}/` },
+      ...tool.humanReviewedLocales.map((locale) => ({
+        locale,
+        url: `${siteOrigin}/${locale}/tools/${tool.slug}/`,
+      })),
+      { locale: 'x-default', url: `${siteOrigin}/tools/${tool.slug}/` },
+    ] : [];
+    await writeFile(
+      outputPath,
+      prepareRouteHtml(template, {
+        url: absoluteUrl,
+        title,
+        description,
+        keywords: language === 'en' ? tool.keywords : '',
+        schema,
+        robots: indexable ? 'index,follow' : 'noindex,follow',
+        staticContent: renderToolFallback(contentTool, activeTools, {
+          language,
+          labels: {
+            ...translation?.labels,
+            selectLanguage: uiRows[language]?.[selectLanguageIndex] || 'Select language',
+          },
+          languageOptions,
+        }),
+        hreflangAlternates: alternates,
+        hreflangIdPrefix: 'clickpdf-tool-hreflang',
+        lang: language,
       }),
-      hreflangAlternates: alternates,
-      hreflangIdPrefix: 'clickpdf-tool-hreflang',
-      lang: language,
-    }),
-    'utf8',
-  );
-  generated.push(relativePath);
-  if (language === 'en') toolPages.push({ name, url: absoluteUrl });
+      'utf8',
+    );
+    generated.push(relativePath);
+    if (language === 'en') toolPages.push({ name, url: absoluteUrl });
+  }
 }
 
 const blogFiles = (await readdir(blogDir)).filter((name) => name.endsWith('.md')).sort();
@@ -820,6 +841,13 @@ for (const article of articles) {
     throw new Error(`Duplicate blog route detected: ${normalizedBlogRoute}`);
   }
   blogRouteMap[normalizedBlogRoute] = canonicalBlogPath;
+  if (article.redirectfrom) {
+    const legacyRoute = normalizeBlogRouteAlias(article.redirectfrom, article.slug);
+    if (blogRouteMap[legacyRoute]) {
+      throw new Error(`Duplicate blog route detected: ${legacyRoute}`);
+    }
+    blogRouteMap[legacyRoute] = canonicalBlogPath;
+  }
   const description = article.seodescription || article.summary || article.excerpt || article.title;
   const schema = makeBlogSchema(article, url);
   const relativePath = path.join(routePath.replace(/^\/|\/$/g, ''), 'index.html');

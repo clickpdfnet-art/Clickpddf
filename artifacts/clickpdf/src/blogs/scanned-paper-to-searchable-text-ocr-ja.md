@@ -7,7 +7,7 @@ slug: scanned-paper-to-searchable-text-ocr-ja
 category: ドキュメントワークフロー
 date: April 07, 2026
 dateModified: 2026-10-27
-readTime: 5 min read
+readTime: 2 min read
 author: ClickPDF Research Group
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: ブラウザベースの光学文字認識（OCR）を使用して、スキャンデータ、領収書、古い記録の固定画像を検索可能でコピー可能なテキストに変換します。

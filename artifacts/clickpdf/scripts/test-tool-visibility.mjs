@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import ts from 'typescript';
+import { readTypeScriptExport } from './static-tool-registry.mjs';
 
 const asModule = source => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
 const compile = source => ts.transpileModule(source, {
@@ -14,24 +15,29 @@ const toolSource = (await readFile(new URL('../src/data/toolsData.ts', import.me
     'const getPluginToolsAsPdfTools = () => [];'
   );
 const tools = await import(asModule(compile(toolSource)));
+const seoRegistry = await readTypeScriptExport(
+  new URL('../src/data/toolSeoData.ts', import.meta.url).pathname,
+  'TOOL_SEO_REGISTRY',
+);
 const expectedHiddenTools = [
   { id: 'pdf-to-pdfa', slug: 'pdf-to-pdfa' },
 ];
 const expectedHiddenIds = expectedHiddenTools.map((tool) => tool.id);
 
-test('hidden tools remain backed up but are excluded from public cards, searches, and categories', () => {
+test('unavailable tool IDs have no stale base or SEO registration', () => {
   assert.deepEqual([...tools.HIDDEN_TOOL_IDS].sort(), expectedHiddenIds);
   const allIds = tools.PDF_TOOLS.map(tool => tool.id);
   const publicIds = tools.PUBLIC_PDF_TOOLS.map(tool => tool.id);
   assert.equal(publicIds.length, 25, 'the 25 tools with implemented, tested behavior are public');
 
   for (const id of expectedHiddenIds) {
-    assert.ok(allIds.includes(id), `${id} remains in the full backup registry`);
+    assert.ok(!allIds.includes(id), `${id} has no stale base-tool registration`);
     assert.ok(!publicIds.includes(id), `${id} is excluded from public lists`);
     assert.ok(!tools.getAllTools().some(tool => tool.id === id));
+    assert.ok(!Object.values(seoRegistry).some((entry) => entry.toolId === id), `${id} has no SEO metadata entry`);
   }
 
-  assert.equal(allIds.length - publicIds.length, expectedHiddenIds.length);
+  assert.deepEqual(allIds, publicIds, 'the full tool list contains only active public tools');
   for (const id of ['crop', 'compare']) {
     assert.ok(publicIds.includes(id), `${id} remains public with tested behavior and supported limitations`);
   }

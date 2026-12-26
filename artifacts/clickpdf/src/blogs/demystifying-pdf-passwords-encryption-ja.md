@@ -7,7 +7,7 @@ slug: pdf-password-zero-knowledge-encryption-ja
 category: セキュリティアーキテクチャ
 date: April 08, 2026
 dateModified: 2026-10-27
-readTime: 5 min read
+readTime: 2 min read
 author: Khurram Shah, Cryptography Analyst
 authorType: Person
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80

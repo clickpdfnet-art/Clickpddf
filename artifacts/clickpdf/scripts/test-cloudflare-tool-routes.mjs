@@ -10,6 +10,13 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const appDir = path.resolve(scriptDir, '..');
 const publicDir = path.join(appDir, 'dist', 'public');
 const tools = await readActiveToolRegistry(appDir);
+const sitemap = await readFile(path.join(publicDir, 'sitemap.xml'), 'utf8');
+const sitemapBlocksByUrl = new Map(
+  [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, block]) => [
+    block.match(/<loc>([\s\S]*?)<\/loc>/)?.[1]?.trim(),
+    block,
+  ]),
+);
 const intentionalLegacy404s = [
   {
     path: '/tools/extract-images-from-pdf/',
@@ -28,6 +35,34 @@ const intentionalLegacy404s = [
     reason: 'The canonical repair slug is repair-corrupted-pdf; this non-registered variant is not a public route.',
   },
 ];
+
+function expectedToolAlternates(tool, currentLocale = 'en') {
+  if (currentLocale !== 'en' && !tool.humanReviewedLocales.includes(currentLocale)) {
+    return new Map();
+  }
+  const englishUrl = `https://www.clickpdf.net/tools/${tool.slug}/`;
+  return new Map([
+    ['en', englishUrl],
+    ...tool.humanReviewedLocales.map((locale) => [
+      locale,
+      `https://www.clickpdf.net/${locale}/tools/${tool.slug}/`,
+    ]),
+    ['x-default', englishUrl],
+  ]);
+}
+
+function extractSitemapAlternates(block) {
+  return new Map([...block.matchAll(
+    /<xhtml:link\b[^>]*hreflang="([^"]+)"[^>]*href="([^"]+)"[^>]*\/>/g,
+  )].map(([, locale, url]) => [locale, url]));
+}
+
+function extractHtmlAlternates(html) {
+  const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || '';
+  return new Map([...head.matchAll(
+    /<link\b(?=[^>]*rel=["']alternate["'])[^>]*hreflang=["']([^"']+)["'][^>]*href=["']([^"']+)["'][^>]*>/gi,
+  )].map(([, locale, url]) => [locale, url]));
+}
 
 async function listHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -73,8 +108,18 @@ function createAssetsBinding() {
 
 test('every public tool has an alias redirect and a valid canonical static route', async (t) => {
   const env = { ASSETS: createAssetsBinding() };
+  const expectedToolUrls = tools.flatMap((tool) => [
+    `https://www.clickpdf.net/tools/${tool.slug}/`,
+    ...tool.humanReviewedLocales.map((locale) =>
+      `https://www.clickpdf.net/${locale}/tools/${tool.slug}/`,
+    ),
+  ]).sort();
+  const sitemapToolUrls = [...sitemapBlocksByUrl.keys()]
+    .filter((url) => /^https:\/\/www\.clickpdf\.net\/(?:[a-z]{2}\/)?tools\/[^/]+\/$/.test(url))
+    .sort();
 
   assert.equal(tools.length, 25, 'only PDF/A remains hidden; all other implemented tools have canonical routes.');
+  assert.deepEqual(sitemapToolUrls, expectedToolUrls, 'sitemap tool routes exactly match the public registry');
 
   for (const tool of tools) {
     await t.test(tool.slug, async () => {
@@ -99,7 +144,13 @@ test('every public tool has an alias redirect and a valid canonical static route
         env,
       );
       assert.equal(canonicalResponse.status, 200);
-      assert.match(await canonicalResponse.text(), new RegExp(
+      const html = await canonicalResponse.text();
+      const canonicalUrl = `https://www.clickpdf.net${canonicalPath}`;
+      const alternates = expectedToolAlternates(tool);
+      assert.equal(sitemapBlocksByUrl.has(canonicalUrl), true, `${canonicalUrl} is in the sitemap`);
+      assert.deepEqual(extractSitemapAlternates(sitemapBlocksByUrl.get(canonicalUrl)), alternates);
+      assert.deepEqual(extractHtmlAlternates(html), alternates);
+      assert.match(html, new RegExp(
         `<link rel=["']canonical["'] href=["']https://www\\.clickpdf\\.net${canonicalPath.replaceAll('/', '\\/')}["']`,
       ));
     });
@@ -169,7 +220,7 @@ test('complete localized tool routes serve matching canonical static pages', asy
 
   assert.equal(localizedRoutes.length, 500, 'all 25 public tools have routes in the 20 translated locales');
 
-  for (const { locale, path: routePath } of localizedRoutes) {
+  for (const { tool, locale, path: routePath } of localizedRoutes) {
     await t.test(routePath, async () => {
       const noSlash = await worker.fetch(
         new Request(`https://www.clickpdf.net${routePath.slice(0, -1)}`),
@@ -184,6 +235,16 @@ test('complete localized tool routes serve matching canonical static pages', asy
       );
       assert.equal(response.status, 200);
       const html = await response.text();
+      const canonicalUrl = `https://www.clickpdf.net${routePath}`;
+      const sitemapBlock = sitemapBlocksByUrl.get(canonicalUrl);
+      const indexable = tool.humanReviewedLocales.includes(locale);
+      assert.equal(Boolean(sitemapBlock), indexable, `${canonicalUrl} sitemap inclusion follows QA status`);
+      if (sitemapBlock) {
+        assert.deepEqual(extractSitemapAlternates(sitemapBlock), expectedToolAlternates(tool));
+      }
+      assert.deepEqual(extractHtmlAlternates(html), expectedToolAlternates(tool, locale));
+      const robots = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*\bcontent=["']([^"']+)["']/i)?.[1];
+      assert.equal(robots, indexable ? 'index,follow' : 'noindex,follow');
       assert.match(html, new RegExp(`<html[^>]*lang=["']${locale}["']`, 'i'));
       assert.match(html, new RegExp(`<link rel=["']canonical["'] href=["']https:\\/\\/www\\.clickpdf\\.net${routePath.replaceAll('/', '\\/')}["']`));
     });
@@ -322,11 +383,32 @@ test('all published blog article aliases permanently redirect to their canonical
   const env = { ASSETS: createAssetsBinding() };
   const blogRouteMap = JSON.parse(await readFile(path.join(publicDir, '__blog_routes.json'), 'utf8'));
   const articleRoutes = Object.entries(blogRouteMap).filter(([key]) => key !== '/blog');
+  const canonicalArticleRoutes = articleRoutes.filter(
+    ([aliasPath, canonicalPath]) => aliasPath === `/${decodeURIComponent(canonicalPath).replace(/^\/+|\/+$/g, '')}`,
+  );
+  const legacyArticleRoutes = articleRoutes.filter(
+    ([aliasPath, canonicalPath]) => aliasPath !== `/${decodeURIComponent(canonicalPath).replace(/^\/+|\/+$/g, '')}`,
+  );
   const markdownArticles = (await readdir(path.join(appDir, 'src', 'blogs')))
     .filter((name) => name.endsWith('.md'));
+  const sitemapArticlePaths = [...sitemapBlocksByUrl.entries()]
+    .filter(([, block]) => /<changefreq>monthly<\/changefreq>/.test(block))
+    .map(([url]) => new URL(url).pathname)
+    .sort();
+  const workerArticlePaths = canonicalArticleRoutes.map(([, canonicalPath]) => canonicalPath).sort();
 
-  assert.equal(articleRoutes.length, markdownArticles.length, 'each Markdown article has one generated no-slash route alias');
+  assert.equal(canonicalArticleRoutes.length, markdownArticles.length, 'each Markdown article has one canonical route alias');
+  assert.deepEqual(sitemapArticlePaths, workerArticlePaths, 'source article routes in the sitemap exactly match Cloudflare Worker routes');
   assert.equal(blogRouteMap['/blog'], '/blog/', 'the blog index also has its canonical slash route');
+  assert.deepEqual(
+    legacyArticleRoutes.sort(([left], [right]) => left.localeCompare(right)),
+    [
+      ['/blog/how-to-merge-reorder-pdfs-formal-filings-ja-ja', '/blog/how-to-merge-reorder-pdfs-formal-filings-ja/'],
+      ['/blog/merge-handwritten-assignment-photos-into-pdf-ja-ja', '/blog/merge-handwritten-assignment-photos-into-pdf-ja/'],
+      ['/blog/reduce-pdf-assignment-file-size-ja-ja', '/blog/reduce-pdf-assignment-file-size-ja/'],
+    ].sort(([left], [right]) => left.localeCompare(right)),
+    'the only legacy blog route aliases are the three corrected Japanese slugs',
+  );
 
   for (const [aliasPath, canonicalPath] of Object.entries(blogRouteMap)) {
     const response = await worker.fetch(
@@ -346,6 +428,23 @@ test('all published blog article aliases permanently redirect to their canonical
     );
     assert.equal(canonicalResponse.status, 200, `${canonicalPath} resolves to its static article page`);
     const html = await canonicalResponse.text();
+    const canonicalUrl = `https://www.clickpdf.net${canonicalPath}`;
+    const sitemapBlock = sitemapBlocksByUrl.get(canonicalUrl);
+    assert.ok(sitemapBlock, `${canonicalUrl} is in the sitemap`);
+    assert.deepEqual(extractHtmlAlternates(html), extractSitemapAlternates(sitemapBlock));
     assert.match(html, new RegExp(`<link rel=["']canonical["'] href=["']https:\\/\\/www\\.clickpdf\\.net${canonicalPath.replaceAll('/', '\\/')}["']`));
+  }
+
+  for (const [legacyPath, canonicalPath] of legacyArticleRoutes) {
+    const response = await worker.fetch(
+      new Request(`https://www.clickpdf.net${legacyPath}/?source=legacy-slug-test`),
+      env,
+    );
+    assert.equal(response.status, 301, `${legacyPath}/ permanently redirects`);
+    assert.equal(
+      response.headers.get('location'),
+      `https://www.clickpdf.net${canonicalPath}?source=legacy-slug-test`,
+      `${legacyPath}/ redirects directly and preserves query parameters`,
+    );
   }
 });

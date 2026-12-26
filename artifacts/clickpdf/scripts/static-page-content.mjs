@@ -294,21 +294,27 @@ export function renderToolFallback(tool, tools, {
       .map((benefit) => `<li><h3>${escapeHtml(benefit.title)}</h3><p>${escapeHtml(benefit.desc)}</p></li>`)
       .join('')}</ul></section>`
     : '';
-  const toolOverview = isEnglish && tool.overviewHeading && tool.overview && tool.secondaryOverview
+  const toolIntro = tool.introHeading && tool.intro
+    ? `<section aria-labelledby="seo-tool-intro"><h2 id="seo-tool-intro">${escapeHtml(tool.introHeading)}</h2><p>${escapeHtml(tool.intro)}</p></section>`
+    : '';
+  const toolOverview = isEnglish && !toolIntro && tool.overviewHeading && tool.overview && tool.secondaryOverview
     ? `<section aria-labelledby="seo-tool-overview"><p><strong>${escapeHtml(tool.badge)}</strong></p><h2 id="seo-tool-overview">${escapeHtml(tool.overviewHeading)}</h2><p>${escapeHtml(tool.overview)}</p><p>${escapeHtml(tool.secondaryOverview)}</p></section>`
-    : !isEnglish && tool.introHeading && tool.intro
-      ? `<section aria-labelledby="seo-tool-overview"><h2 id="seo-tool-overview">${escapeHtml(tool.introHeading)}</h2><p>${escapeHtml(tool.intro)}</p></section>`
-      : '';
+    : '';
   const steps = `<section aria-labelledby="seo-tool-steps"><h2 id="seo-tool-steps">${escapeHtml(tool.stepsHeading || `How to use ${tool.name}`)}</h2><ol>${tool.steps
     .map((step) => `<li><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.description)}</p></li>`)
     .join('')}</ol></section>`;
   const directAction = firstSentence(tool.shortDescription || tool.description || '')
     .replace(/[.!?]\s*$/, '')
     .replace(/^./, (character) => character.toLowerCase());
-  const directAnswer = isEnglish
-    ? `<section aria-label="${escapeHtml(tool.directAnswerLabel || 'Quick answer')}"><p><strong>${escapeHtml(tool.directAnswerLabel || 'Quick answer')}:</strong> Use ${escapeHtml(tool.toolLabel || tool.name)} to ${escapeHtml(directAction)}. ${escapeHtml(tool.directAnswerSecondSentence || 'Selected files are processed locally in your browser; performance depends on browser support and available device memory.')}</p></section>`
-    : `<section aria-label="${escapeHtml(labels.quickAnswer || '')}"><p><strong>${escapeHtml(labels.quickAnswer || '')}:</strong> ${escapeHtml(tool.description || '')}</p></section>`;
-  const toolPrivacySummary = tool.privacySummary
+  const directAnswer = toolIntro
+    ? ''
+    : isEnglish
+      ? `<section aria-label="${escapeHtml(tool.directAnswerLabel || 'Quick answer')}"><p><strong>${escapeHtml(tool.directAnswerLabel || 'Quick answer')}:</strong> Use ${escapeHtml(tool.toolLabel || tool.name)} to ${escapeHtml(directAction)}. ${escapeHtml(tool.directAnswerSecondSentence || 'Selected files are processed locally in your browser; performance depends on browser support and available device memory.')}</p></section>`
+      : `<section aria-label="${escapeHtml(labels.quickAnswer || '')}"><p><strong>${escapeHtml(labels.quickAnswer || '')}:</strong> ${escapeHtml(tool.description || '')}</p></section>`;
+  const privacyDisclosure = isEnglish && tool.privacyHighlight
+    ? `<section aria-label="Privacy and network requests"><p>${escapeHtml(tool.privacyHighlight)}</p></section>`
+    : '';
+  const toolPrivacySummary = !privacyDisclosure && tool.privacySummary
     ? `<section aria-label="${escapeHtml(labels.privacy || 'Tool-specific summary')}"><p>${escapeHtml(tool.privacySummary)}</p></section>`
     : '';
   const faqs = `<section aria-labelledby="seo-tool-faq"><h2 id="seo-tool-faq">${escapeHtml(labels.faq || 'Frequently asked questions')}</h2>${tool.faqs
@@ -330,7 +336,7 @@ export function renderToolFallback(tool, tools, {
   return fallbackPage({
     title: tool.name,
     description: tool.description,
-    content: `${directAnswer}${toolPrivacySummary}${toolOverview}${benefits}${steps}${faqs}${localeNavigation}${links}<p><a href="/">${escapeHtml(labels.browseTools || 'Browse all ClickPDF tools')}</a></p>`,
+    content: `${directAnswer}${toolPrivacySummary}${toolIntro}${privacyDisclosure}${toolOverview}${benefits}${steps}${faqs}${localeNavigation}${links}<p><a href="/">${escapeHtml(labels.browseTools || 'Browse all ClickPDF tools')}</a></p>`,
   });
 }
 

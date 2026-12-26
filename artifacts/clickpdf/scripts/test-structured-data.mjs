@@ -79,7 +79,7 @@ const activeTools = await readActiveToolRegistry(appDir);
 const toolUrls = urls.filter((value) => /^\/tools\/[^/]+\/$/.test(new URL(value).pathname));
 const localizedToolUrls = urls.filter((value) => /^\/[a-z]{2}\/tools\//.test(new URL(value).pathname));
 const localizedToolCount = activeTools.reduce(
-  (count, tool) => count + Object.keys(tool.localizedSeoContent || {}).length,
+  (count, tool) => count + tool.humanReviewedLocales.length,
   0,
 );
 const blogFiles = (await readdir(path.join(appDir, 'src', 'blogs'))).filter((name) => name.endsWith('.md'));
@@ -130,7 +130,7 @@ test('sitemap routes have static metadata and parseable head JSON-LD', async () 
   assert.equal(
     urls.length,
     activeTools.length + localizedToolCount + blogFiles.length + 11,
-    'sitemap includes all complete localized tool routes, all blog routes, and eleven shared public routes',
+    'sitemap includes human-reviewed localized tool routes, all blog routes, and eleven shared public routes',
   );
   assert.equal(
     urls.filter((value) => new URL(value).pathname === '/tools/').length,
@@ -437,11 +437,17 @@ test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and Breadcru
     }
     const answerStart = content.indexOf('<section aria-label="Quick answer"');
     const howToStart = content.indexOf('id="seo-tool-steps"');
-    assert.ok(answerStart >= 0 && howToStart > answerStart, `${url} has a quick answer before the How-To section`);
-    const answerBlock = content.slice(answerStart, howToStart);
-    assert.match(answerBlock, /Use .+ to .+\./i, `${url} quick answer describes the tool action`);
-    assert.match(answerBlock, /processed locally in your browser/i, `${url} quick answer describes local processing`);
-    assert.match(answerBlock, /device memory/i, `${url} quick answer describes practical device limits`);
+    if (tool.introHeading && tool.intro) {
+      const introStart = content.indexOf('id="seo-tool-intro"');
+      assert.equal(answerStart, -1, `${url} does not repeat a generic quick answer alongside its specific introduction`);
+      assert.ok(introStart >= 0 && howToStart > introStart, `${url} has its introduction before the How-To section`);
+    } else {
+      assert.ok(answerStart >= 0 && howToStart > answerStart, `${url} has a quick answer before the How-To section`);
+      const answerBlock = content.slice(answerStart, howToStart);
+      assert.match(answerBlock, /Use .+ to .+\./i, `${url} quick answer describes the tool action`);
+      assert.match(answerBlock, /processed locally in your browser/i, `${url} quick answer describes local processing`);
+      assert.match(answerBlock, /device memory/i, `${url} quick answer describes practical device limits`);
+    }
     const orderedSteps = howTo?.step || [];
     assert.match(`${orderedSteps[0]?.name} ${orderedSteps[0]?.text}`, /select|upload|drop|choose|open|add/i, `${url} starts by selecting files`);
     assert.match(`${orderedSteps[2]?.name} ${orderedSteps[2]?.text}`, /download|save|copy|export|generate|create/i, `${url} ends with an output action`);
@@ -600,7 +606,7 @@ test('robots, llms.txt, and the social image are generated for production', asyn
     );
     assert.ok(
       tool.faqs.every((faq) => fullToolsSection.includes(faq.question)),
-      `llms-full.txt lists the three visible FAQs for ${tool.slug}`,
+      `llms-full.txt lists all visible FAQs for ${tool.slug}`,
     );
   }
   for (const page of legalPages) {
@@ -713,7 +719,7 @@ test('all public routes keep localized heads, verified article metadata, heading
   assert.equal(
     urls.length,
     activeTools.length + localizedToolCount + blogFiles.length + 11,
-    'sitemap includes all complete localized tool pages, all blog posts, and eleven shared public routes',
+    'sitemap includes human-reviewed localized tool pages, all blog posts, and eleven shared public routes',
   );
 
   const expectedPersonAuthors = new Set(['Sarah Jenkins', 'Khurram Shah', 'Asad Tariq']);

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { readActiveToolRegistry } from './static-tool-registry.mjs';
+import { isHumanReviewedToolSeoTranslation } from '../src/data/toolSeoQa.mjs';
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(appDir, 'dist', 'public');
@@ -79,6 +80,23 @@ test('tool SEO translations keep Repair copy separate from Compare content', () 
   assert.match(compare.faqs[2].answer, /PDFが2つ必要/u);
 });
 
+test('only explicitly human-reviewed translation records pass the indexing allowlist', () => {
+  assert.equal(isHumanReviewedToolSeoTranslation({
+    status: 'human_reviewed',
+    humanReviewed: true,
+    reviewer: 'Native-language reviewer',
+  }), true);
+  assert.equal(isHumanReviewedToolSeoTranslation({
+    status: 'human_reviewed',
+    humanReviewed: true,
+    reviewer: null,
+  }), false);
+  assert.equal(isHumanReviewedToolSeoTranslation({ status: 'human_reviewed', humanReviewed: false, reviewer: 'Reviewer' }), false);
+  assert.equal(isHumanReviewedToolSeoTranslation({ status: 'generated_draft', humanReviewed: true, reviewer: 'Reviewer' }), false);
+  assert.equal(isHumanReviewedToolSeoTranslation({ status: 'existing_unverified', humanReviewed: false }), false);
+  assert.equal(isHumanReviewedToolSeoTranslation(undefined), false);
+});
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -128,7 +146,7 @@ test('localized SEO titles distinguish the seven duplicate pairs without changin
   }
 });
 
-test('every completed localized Merge PDF route has matching page, schema, sitemap, and alternates', async () => {
+test('localized Merge PDF routes remain complete while QA status controls indexing', async () => {
   assert.ok(mergeTool, 'the Merge PDF tool is active');
   const mergeLocales = Object.entries(contentByLocale)
     .filter(([, localeData]) => localeData.tools.merge)
@@ -189,32 +207,31 @@ test('every completed localized Merge PDF route has matching page, schema, sitem
     assert.equal(breadcrumb?.itemListElement?.[1]?.item, localizedUrl);
     assert.equal(breadcrumb?.itemListElement?.[1]?.name, mergeTool.localizedTitles[locale].title);
 
+    const indexable = mergeTool.humanReviewedLocales.includes(locale);
+    const robots = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*\bcontent=["']([^"']+)["']/i)?.[1];
+    assert.equal(robots, indexable ? 'index,follow' : 'noindex,follow');
     const pageAlternates = [...html.matchAll(/<link rel=["']alternate["'] hreflang=["']([^"']+)["'] href=["']([^"']+)["']/g)];
-    assert.equal(
-      pageAlternates.length,
-      mergeLocales.length + 2,
-      `${locale} static page has one alternate per locale plus x-default`,
-    );
+    const expectedLocales = indexable ? mergeTool.humanReviewedLocales : [];
+    assert.equal(pageAlternates.length, indexable ? expectedLocales.length + 2 : 0);
     const alternateMap = new Map(pageAlternates.map((match) => [match[1], match[2]]));
-    assert.equal(alternateMap.get('en'), `${siteOrigin}/tools/${mergeTool.slug}/`);
-    for (const alternateLocale of mergeLocales) {
-      assert.equal(
-        alternateMap.get(alternateLocale),
-        `${siteOrigin}/${alternateLocale}/tools/${mergeTool.slug}/`,
-        `${locale} page reciprocally lists ${alternateLocale}`,
-      );
+    if (indexable) {
+      assert.equal(alternateMap.get('en'), `${siteOrigin}/tools/${mergeTool.slug}/`);
+      for (const alternateLocale of expectedLocales) {
+        assert.equal(
+          alternateMap.get(alternateLocale),
+          `${siteOrigin}/${alternateLocale}/tools/${mergeTool.slug}/`,
+          `${locale} page reciprocally lists reviewed locale ${alternateLocale}`,
+        );
+      }
+      assert.equal(alternateMap.get('x-default'), `${siteOrigin}/tools/${mergeTool.slug}/`);
     }
-    assert.equal(alternateMap.get('x-default'), `${siteOrigin}/tools/${mergeTool.slug}/`);
 
-    assert.ok(sitemap.includes(`<loc>${localizedUrl}</loc>`), `${locale} URL is present in the sitemap`);
-    assert.ok(
-      sitemap.includes(`hreflang="${locale}" href="${localizedUrl}"`),
-      `${locale} URL is represented as a sitemap alternate`,
-    );
+    assert.equal(sitemap.includes(`<loc>${localizedUrl}</loc>`), indexable);
+    assert.equal(sitemap.includes(`href="${localizedUrl}"`), indexable);
   }
 });
 
-test('localized tool route matrix keeps only complete, source-checked locale pairs discoverable', async () => {
+test('localized tool route matrix keeps routes but indexes only human-reviewed locale pairs', async () => {
   assert.equal(tools.length, 25, 'PDF/A remains hidden while Repair and PowerPoint to PDF are public');
   assert.equal(supportedLanguageCodes.length, 21, 'the selector supports 21 languages');
   assert.equal(tools.length * supportedLanguageCodes.length, 525, 'the public tool-language matrix has 525 possible routes');
@@ -240,13 +257,20 @@ test('localized tool route matrix keeps only complete, source-checked locale pai
   for (const pair of contentPairs) {
     const entry = qaByPair.get(pair);
     assert.ok(entry, `${pair} has an explicit QA record`);
-    assert.equal(entry.humanReviewed, false, `${pair} does not claim unverified human review`);
-    assert.equal(entry.reviewer, null, `${pair} has no invented reviewer identity`);
+    const reviewed = isHumanReviewedToolSeoTranslation(entry);
+    assert.equal(entry.humanReviewed, reviewed, `${pair} review flag agrees with its allowlist status`);
+    assert.equal(
+      reviewed ? Boolean(entry.reviewer?.trim()) : entry.reviewer === null,
+      true,
+      `${pair} records a named reviewer only when human-reviewed`,
+    );
     assert.ok(
       ['existing_unverified', 'generated_draft', 'human_reviewed'].includes(entry.status),
       `${pair} uses a documented QA status`,
     );
-    if (['de:merge', 'ja:merge', 'ur:merge'].includes(pair)) {
+    if (reviewed) {
+      assert.equal(entry.status, 'human_reviewed', `${pair} uses the reviewed allowlist status`);
+    } else if (['de:merge', 'ja:merge', 'ur:merge'].includes(pair)) {
       assert.equal(entry.status, 'existing_unverified', `${pair} preserves the pre-existing unverified Merge status`);
     } else {
       assert.equal(entry.status, 'generated_draft', `${pair} remains identified as a draft`);
@@ -257,17 +281,27 @@ test('localized tool route matrix keeps only complete, source-checked locale pai
     const draftEntries = qaLedger.entries.filter((entry) => entry.tool === toolId);
     assert.equal(draftEntries.length, Object.keys(contentByLocale).length, `${toolId} keeps a QA record for every non-English draft`);
     for (const entry of draftEntries) {
-      assert.equal(entry.status, 'generated_draft', `${entry.locale}:${toolId} remains a generated draft`);
-      assert.equal(entry.humanReviewed, false, `${entry.locale}:${toolId} does not claim human review`);
-      assert.equal(entry.reviewer, null, `${entry.locale}:${toolId} has no invented reviewer identity`);
+      assert.ok(
+        ['generated_draft', 'human_reviewed'].includes(entry.status),
+        `${entry.locale}:${toolId} has an explicit supported QA status`,
+      );
+      assert.equal(entry.humanReviewed, isHumanReviewedToolSeoTranslation(entry));
     }
   }
 
   const localizedToolSitemapUrls = sitemapUrls.filter((url) =>
     /^https:\/\/www\.clickpdf\.net\/[a-z]{2}\/tools\/[^/]+\/$/.test(url),
   );
-  assert.equal(localizedToolSitemapUrls.length, contentPairs.length);
-  assert.equal(localizedToolSitemapUrls.length, 500, 'all 25 public tools have a URL in each of 20 translated locales');
+  const expectedReviewedPairCount = contentPairs.filter((pair) => {
+    const [locale, toolId] = pair.split(':');
+    return tools.find((tool) => tool.id === toolId)?.humanReviewedLocales.includes(locale);
+  }).length;
+  assert.equal(localizedToolSitemapUrls.length, expectedReviewedPairCount);
+  assert.equal(
+    localizedToolSitemapUrls.length,
+    expectedReviewedPairCount,
+    'only localized pages with human-reviewed QA status have sitemap locations',
+  );
   assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'all sitemap URLs remain unique');
 
   const localizedQuestionsByLocale = new Map();
@@ -485,7 +519,8 @@ test('localized tool route matrix keeps only complete, source-checked locale pai
       localizedQuestionsByLocale.set(locale, allQuestions);
 
       const localizedUrl = `${siteOrigin}/${locale}/tools/${tool.slug}/`;
-      assert.ok(sitemapUrlSet.has(localizedUrl), `${localizedUrl} is in the sitemap`);
+      const indexable = tool.humanReviewedLocales.includes(locale);
+      assert.equal(sitemapUrlSet.has(localizedUrl), indexable, `${localizedUrl} sitemap inclusion follows QA status`);
       const pagePath = path.join(publicDir, locale, 'tools', tool.slug, 'index.html');
       const html = await readFile(pagePath, 'utf8');
       const main = html.match(/<main\b(?=[^>]*\bid=["']seo-static-content["'])[^>]*>([\s\S]*?)<\/main>/i)?.[1];
@@ -500,6 +535,8 @@ test('localized tool route matrix keeps only complete, source-checked locale pai
       assert.match(html, new RegExp(`<html[^>]*lang=["']${locale}["']`, 'i'));
       assert.match(html, new RegExp(`<html[^>]*dir=["']${['ur', 'ar'].includes(locale) ? 'rtl' : 'ltr'}["']`, 'i'));
       assert.match(html, new RegExp(`<link rel=["']canonical["'] href=["']${localizedUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`));
+      const robots = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*\bcontent=["']([^"']+)["']/i)?.[1];
+      assert.equal(robots, indexable ? 'index,follow' : 'noindex,follow');
       const seoTitle = tool.localizedTitles[locale].seoTitle || tool.localizedTitles[locale].title;
       assert.match(html, new RegExp(`<title>${escapeHtml(`${seoTitle} | ClickPDF`)}</title>`));
       assert.ok(
@@ -539,35 +576,38 @@ test('localized tool route matrix keeps only complete, source-checked locale pai
       assert.equal(breadcrumb?.itemListElement?.[1]?.item, localizedUrl);
       assert.equal(breadcrumb?.itemListElement?.[1]?.name, tool.localizedTitles[locale].title);
 
-      const expectedLocales = Object.keys(localeData.tools).length
-        ? Object.keys(contentByLocale).filter((candidateLocale) =>
-            Boolean(contentByLocale[candidateLocale].tools[toolId]),
-          )
-        : [];
+      const expectedLocales = indexable ? tool.humanReviewedLocales : [];
       const alternates = new Map(
         [...html.matchAll(/<link rel=["']alternate["'] hreflang=["']([^"']+)["'] href=["']([^"']+)["']/g)]
           .map((match) => [match[1], match[2]]),
       );
-      assert.equal(alternates.get('en'), `${siteOrigin}/tools/${tool.slug}/`);
-      for (const alternateLocale of expectedLocales) {
-        assert.equal(
-          alternates.get(alternateLocale),
-          `${siteOrigin}/${alternateLocale}/tools/${tool.slug}/`,
-          `${localizedUrl} reciprocally lists ${alternateLocale}`,
-        );
+      if (indexable) {
+        assert.equal(alternates.get('en'), `${siteOrigin}/tools/${tool.slug}/`);
+        for (const alternateLocale of expectedLocales) {
+          assert.equal(
+            alternates.get(alternateLocale),
+            `${siteOrigin}/${alternateLocale}/tools/${tool.slug}/`,
+            `${localizedUrl} reciprocally lists reviewed locale ${alternateLocale}`,
+          );
+        }
+        assert.equal(alternates.get('x-default'), `${siteOrigin}/tools/${tool.slug}/`);
       }
-      assert.equal(alternates.get('x-default'), `${siteOrigin}/tools/${tool.slug}/`);
-      assert.equal(alternates.size, expectedLocales.length + 2);
-      assert.ok(sitemap.includes(`hreflang="${locale}" href="${localizedUrl}"`));
+      assert.equal(alternates.size, indexable ? expectedLocales.length + 2 : 0);
+      assert.equal(sitemap.includes(`href="${localizedUrl}"`), indexable);
 
       for (const match of main.matchAll(/<a\b[^>]*href=["']([^"'#]+)["']/gi)) {
         const href = match[1];
         if (!href.startsWith('/')) continue;
         const target = new URL(href, siteOrigin);
         if (target.pathname !== '/' && !target.pathname.endsWith('/')) target.pathname += '/';
+        const targetIsGatedToolRoute = /^\/[a-z]{2}\/tools\/([^/]+)\/$/.test(target.pathname) &&
+          tools.some((targetTool) =>
+            target.pathname === `/${target.pathname.split('/')[1]}/tools/${targetTool.slug}/` &&
+            !targetTool.humanReviewedLocales.includes(target.pathname.split('/')[1]),
+          );
         assert.ok(
-          sitemapUrlSet.has(target.toString()),
-          `${localizedUrl} links to a discovered internal route: ${target.pathname}`,
+          targetIsGatedToolRoute || sitemapUrlSet.has(target.toString()),
+          `${localizedUrl} links to a sitemap route or an intentionally gated tool route: ${target.pathname}`,
         );
       }
     }
@@ -583,9 +623,12 @@ test('localized tool route matrix keeps only complete, source-checked locale pai
   const englishToolRoutes = routePaths.filter((pathname) => pathname.startsWith('/tools/'));
   const localizedToolRoutes = routePaths.filter((pathname) => !pathname.startsWith('/tools/'));
   assert.equal(englishToolRoutes.length, tools.length);
-  assert.equal(localizedToolRoutes.length, contentPairs.length);
-  assert.equal(routePaths.length, tools.length + contentPairs.length, 'only English and translated routes for public tools are discoverable');
-  assert.equal(tools.length * supportedLanguageCodes.length - routePaths.length, 0, 'all public tool-language routes are discoverable');
+  assert.equal(localizedToolRoutes.length, expectedReviewedPairCount);
+  assert.equal(
+    routePaths.length,
+    tools.length + expectedReviewedPairCount,
+    'only English and human-reviewed translated routes are indexable',
+  );
 
   assert.match(
     routeParserSource,
@@ -601,13 +644,13 @@ test('five targeted localized tool clusters have accessible crawlable language l
   const allLocales = supportedLanguageCodes;
   const localizedTargets = new Map();
   const incomingNavigationLinks = new Map();
-  const expectedCanonicalAlternates = (slug) => new Map([
-    ...supportedLanguageCodes.map((locale) => [
-      locale,
-      `${siteOrigin}/${locale === 'en' ? '' : `${locale}/`}tools/${slug}/`,
+  const expectedCanonicalAlternates = (tool, locale) => tool.humanReviewedLocales.includes(locale) ? new Map([
+    ...['en', ...tool.humanReviewedLocales].map((alternateLocale) => [
+      alternateLocale,
+      `${siteOrigin}/${alternateLocale === 'en' ? '' : `${alternateLocale}/`}tools/${tool.slug}/`,
     ]),
-    ['x-default', `${siteOrigin}/tools/${slug}/`],
-  ]);
+    ['x-default', `${siteOrigin}/tools/${tool.slug}/`],
+  ]) : new Map();
   const readAnchorAttributes = (html) => [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((match) => {
     const getAttribute = (name) => match[1].match(new RegExp(`(?:^|\\s)${name}=["']([^"']+)["']`, 'i'))?.[1];
     return {
@@ -666,7 +709,8 @@ test('five targeted localized tool clusters have accessible crawlable language l
           incomingNavigationLinks.set(link.href, (incomingNavigationLinks.get(link.href) || 0) + 1);
         }
       }
-      assert.ok(sitemapUrlSet.has(pageUrl), `${pageUrl} remains in the sitemap`);
+      const indexable = tool.humanReviewedLocales.includes(locale);
+      assert.equal(sitemapUrlSet.has(pageUrl), indexable, `${pageUrl} sitemap inclusion follows QA status`);
 
       const canonical = html.match(/<link rel=["']canonical["'] href=["']([^"']+)["']/i)?.[1];
       assert.equal(canonical, pageUrl, `${pageUrl} keeps its existing canonical URL`);
@@ -674,7 +718,7 @@ test('five targeted localized tool clusters have accessible crawlable language l
         [...html.matchAll(/<link rel=["']alternate["'] hreflang=["']([^"']+)["'] href=["']([^"']+)["']/gi)]
           .map((match) => [match[1], match[2]]),
       );
-      const expectedAlternates = expectedCanonicalAlternates(tool.slug);
+      const expectedAlternates = expectedCanonicalAlternates(tool, locale);
       assert.equal(alternates.size, expectedAlternates.size, `${pageUrl} retains the complete hreflang set`);
       for (const [alternateLocale, alternateUrl] of expectedAlternates) {
         assert.equal(alternates.get(alternateLocale), alternateUrl, `${pageUrl} keeps its ${alternateLocale} alternate`);

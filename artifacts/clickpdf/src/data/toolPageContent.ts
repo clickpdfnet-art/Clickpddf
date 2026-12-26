@@ -361,25 +361,25 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
   },
   crop: {
     introHeading: 'Adjust PDF page margins with the CropBox',
-    intro: 'Apply one 0–25% margin to each side of every page. This changes the visible or printable page area only; it does not remove underlying content or securely redact information.',
+    intro: 'Set one 0–25% margin for all four sides of every page. This adjusts the PDF CropBox, which controls the visible or printable area.',
     stepsHeading: 'How to Crop PDF Margins in Three Steps',
     steps: [
       { step: 1, title: 'Add the PDF files', description: 'Select one or more PDFs whose visible page area you want to adjust.' },
       { step: 2, title: 'Choose a uniform margin', description: 'Set a percentage from 0 to 25. The same amount is applied to all four sides of every page.' },
-      { step: 3, title: 'Save and inspect the copies', description: 'Download the cropped PDF or ZIP and check every page in a PDF viewer.' },
+      { step: 3, title: 'Save and inspect the copies', description: 'Download the separate PDF or ZIP and check the page bounds in a PDF viewer.' },
     ],
     faqs: [
       { question: 'Does cropping erase the content outside the page area?', answer: 'No. The tool updates the PDF CropBox, which controls the visible or printable area. Content outside that box may remain in the file.' },
       { question: 'Can I crop each page by a different amount?', answer: 'No. This tool applies one uniform percentage to all four sides of every page in each selected file.' },
       { question: 'Can cropping securely hide sensitive information?', answer: 'No. Cropping is not redaction and does not guarantee deletion of hidden content. Use a verified redaction tool and check the result before sharing.' },
-      { question: 'What does the margin percentage mean?', answer: 'The selected percentage is measured against each page’s smaller dimension and is removed from each side.' },
+      { question: 'Are cropped PDFs uploaded, and does this page make network requests?', answer: 'Supported document contents are processed in your browser, not sent to ClickPDF document-processing servers. The page may still request code, fonts, workers, images, and enabled third-party services.' },
       { question: 'Will the source PDF be overwritten?', answer: 'No. The tool creates a separate output file and leaves the selected source file unchanged.' },
       { question: 'Can I process several PDFs together?', answer: 'Yes. The tool processes each selected PDF with the same margin and packages multiple results in a ZIP file.' },
     ],
   },
   repair: {
     introHeading: 'Try a best-effort rebuild of a readable PDF',
-    intro: 'The tool asks the PDF parser to load the document in best-effort mode, saves a new copy, and verifies that it can reopen with the same page count. It cannot reconstruct arbitrary damage or missing content.',
+    intro: 'The parser attempts to load the PDF and save a separate copy. The tool checks whether the copy reopens with the same page count.',
     stepsHeading: 'How to Try a Best-Effort PDF Rebuild',
     steps: [
       { step: 1, title: 'Select the PDF', description: 'Choose the document the parser should attempt to read and rebuild.' },
@@ -389,7 +389,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
     faqs: [
       { question: 'Can this tool repair every damaged PDF?', answer: 'No. It performs a best-effort parser rebuild. Some files will fail to load, and successful output is not proof that every object is intact.' },
       { question: 'What does the verification check?', answer: 'It checks that the saved PDF can be reopened and has the same page count as the loaded source. It does not compare every page or embedded object.' },
-      { question: 'Can missing or truncated content be restored?', answer: 'No. A rebuild cannot recreate bytes or page content that are absent from the source file.' },
+      { question: 'Are PDFs selected for repair uploaded, and does this page make network requests?', answer: 'Supported document contents are processed in your browser, not sent to ClickPDF document-processing servers. The page may still request code, fonts, workers, images, and enabled third-party services.' },
       { question: 'Does this work on password-protected PDFs?', answer: 'Encrypted files that cannot be opened by the parser are not repaired. Unlock an authorized file first, then try the operation again.' },
       { question: 'Will the original PDF be overwritten?', answer: 'No. The tool creates a separate rebuilt copy. Keep the source until you have checked the result.' },
       { question: 'Should I rely on a successfully rebuilt PDF without checking it?', answer: 'No. Open the output and verify the pages, text, images, and other important content before relying on it.' },
@@ -397,7 +397,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
   },
   compare: {
     introHeading: 'Compare selectable text from two PDF files',
-    intro: 'Choose the original PDF first and the revised copy second. The browser extracts selectable text page by page and creates a downloadable report. It does not compare visual layout, images, handwriting, or scanned text without OCR.',
+    intro: 'Add the original PDF first and the revised copy second. The tool extracts selectable text page by page and creates a report; it does not compare visual layout or images.',
     stepsHeading: 'How to Compare PDF Text in Three Steps',
     steps: [
       { step: 1, title: 'Select the original PDF', description: 'Add the original document first; it is used as the comparison baseline.' },
@@ -405,7 +405,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       { step: 3, title: 'Download the text report', description: 'Review the page-by-page report and open both PDFs separately to check visual changes.' },
     ],
     faqs: [
-      { question: 'What does Compare PDF check?', answer: 'It compares extracted selectable text page by page, labels matching or different text, and includes the extracted text in a downloadable report.' },
+      { question: 'Are the PDFs I compare uploaded, and does this page make network requests?', answer: 'Supported document contents are processed in your browser, not sent to ClickPDF document-processing servers. The page may still request code, fonts, workers, images, and enabled third-party services.' },
       { question: 'Can it compare scanned pages or handwriting?', answer: 'No. Scanned images and handwriting are not read by this tool. OCR is needed before their text can be compared.' },
       { question: 'Does the report show changes to layout, images, or fonts?', answer: 'No. It checks text only. Open the two PDFs in a viewer to inspect formatting, images, page geometry, and other visual differences.' },
       { question: 'How many PDFs should I select?', answer: 'Select exactly two: the original first and the revised copy second.' },
@@ -415,7 +415,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
   },
   'powerpoint-to-pdf': {
     introHeading: 'Create a basic PDF from selectable PowerPoint text',
-    intro: 'The converter reads selectable text from .pptx slides and places it on new basic 16:9 PDF pages. Original slide artwork, layout, charts, speaker notes, and animations are not preserved. Legacy .ppt files are not supported.',
+    intro: 'The converter extracts selectable text from .pptx slides and lays it out on new basic 16:9 PDF pages. It does not preserve the original slide design or support legacy .ppt files.',
     stepsHeading: 'How to Convert PPTX Text to a Basic PDF',
     steps: [
       { step: 1, title: 'Select a .pptx file', description: 'Choose a PowerPoint Open XML presentation. Save older .ppt files as .pptx before using this tool.' },
@@ -423,7 +423,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       { step: 3, title: 'Save and review the PDF', description: 'Download the PDF, then check its text, page sequence, and omissions before sharing it.' },
     ],
     faqs: [
-      { question: 'Does the PDF look like the original PowerPoint?', answer: 'No. It is a basic text-only reconstruction. Original slide positions, images, charts, colors, themes, notes, and animations are not reproduced.' },
+      { question: 'Are my PowerPoint files uploaded, and does this page make network requests?', answer: 'Supported document contents are processed in your browser, not sent to ClickPDF document-processing servers. The page may still request code, fonts, workers, images, and enabled third-party services.' },
       { question: 'Which PowerPoint files are supported?', answer: 'The tool accepts .pptx files. Legacy binary .ppt files must be saved as .pptx first.' },
       { question: 'Are all slide text and objects preserved?', answer: 'Selectable text is extracted, but only a limited amount of slide text is placed on each new page. Images and other slide objects are not included.' },
       { question: 'Can text in the output PDF be selected?', answer: 'The generated text is selectable when it is supported by the built-in PDF font. Unsupported characters cause the conversion to stop instead of silently replacing them.' },
