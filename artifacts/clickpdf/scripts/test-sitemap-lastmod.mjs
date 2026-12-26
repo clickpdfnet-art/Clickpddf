@@ -8,6 +8,7 @@ import {
   getSitemapContentDates,
   normalizeContentDate,
 } from './sitemap-content-dates.mjs';
+import { readActiveToolRegistry } from './static-tool-registry.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const appDir = path.resolve(scriptDir, '..');
@@ -15,6 +16,7 @@ const sitemapPath = path.join(appDir, 'public/sitemap.xml');
 const blogDir = path.join(appDir, 'src/blogs');
 const sitemap = await readFile(sitemapPath, 'utf8');
 const urlBlocks = sitemap.match(/  <url>[\s\S]*?<\/url>/g) || [];
+const activeTools = await readActiveToolRegistry(appDir);
 
 function frontmatter(markdown) {
   const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
@@ -71,7 +73,15 @@ test('sitemap content dates come from source modifications, never build time', a
   const toolBlocks = urlBlocks.filter((block) =>
     /<loc>https:\/\/www\.clickpdf\.net\/(?:[a-z]{2}\/)?tools\//.test(block),
   );
-  assert.equal(toolBlocks.length, 526, 'all current tool routes and the catalog remain present');
+  const reviewedLocalizedRouteCount = activeTools.reduce(
+    (count, tool) => count + tool.humanReviewedLocales.length,
+    0,
+  );
+  assert.equal(
+    toolBlocks.length,
+    activeTools.length + reviewedLocalizedRouteCount + 1,
+    'English routes, reviewed localized routes, and the tools catalog remain present',
+  );
   for (const block of toolBlocks) {
     assert.match(block, new RegExp(`<lastmod>${sourceDates.tools}</lastmod>`));
   }
@@ -113,18 +123,18 @@ test('lastmod correction preserves the current sitemap URL and hreflang surface'
   const alternates = hreflangPairs(sitemap);
   const hash = (items) => createHash('sha256').update(items.join('\n')).digest('hex');
 
-  assert.equal(locations.length, 767);
+  assert.equal(locations.length, 267);
   assert.equal(new Set(locations).size, locations.length);
   assert.equal(
     hash(locations),
-    '91a150fbe7ede037a4b71ad31d16d009a3f2f7223a1c612e83c10be828923992',
-    'all sitemap URL entries and their order remain unchanged',
+    'dc029cd3ad50cf490f9cd98732471b3329c2ccc333cb1b748303cdd386daaef3',
+    'sitemap locations include only reviewed localized tool routes',
   );
-  assert.equal(alternates.length, 16632);
+  assert.equal(alternates.length, 5132);
   assert.equal(
     hash(alternates),
-    '060b1ae94b74554d0f76b32638972b070fc181417ad8b23860f3d2044b500053',
-    'all hreflang links remain unchanged',
+    '54df289b8490df85525cec70435b7e8eca6e054395c3c130857ec0eb8d888188',
+    'hreflang sets omit unreviewed localized tool routes',
   );
   assert.ok(locations.every((location) => new URL(location).origin === 'https://www.clickpdf.net'));
   const locationSet = new Set(locations);

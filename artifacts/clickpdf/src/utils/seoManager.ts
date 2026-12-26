@@ -1,7 +1,12 @@
 import { SeoMetaConfig, BlogPost } from '../types';
 import { getToolSeoInfo, ToolSeoInfo } from '../data/toolSeoData';
 import { PUBLIC_PDF_TOOLS } from '../data/toolsData';
-import { getLocalizedToolPageSeoContent, getToolPageSeoLabels, getToolPageSeoLanguages } from '../data/toolPageSeoContent';
+import {
+  getLocalizedToolPageSeoContent,
+  getToolPageSeoLabels,
+  getToolPageSeoLanguages,
+  isToolPageSeoIndexable,
+} from '../data/toolPageSeoContent';
 import type { Language } from '../i18n/translations';
 
 export const DEFAULT_SEO_CONFIG: SeoMetaConfig = {
@@ -73,6 +78,8 @@ export function saveSeoConfig(config: SeoMetaConfig): void {
 
 export function applySeoConfigToDom(config: SeoMetaConfig): void {
   if (typeof document === 'undefined') return;
+
+  setMetaTag('name', 'robots', 'index,follow');
 
   // 1. Title
   if (config.title) {
@@ -159,10 +166,14 @@ export function applyToolSeo(
 
   // 5. Canonical Link
   updateCanonicalUrl(canonicalUrl);
-  const alternates = getToolPageSeoLanguages(toolSeo.toolId).map((locale) => ({
-    locale,
-    url: `${origin}${locale === 'en' ? '' : `/${locale}`}/tools/${toolSeo.slug}/`,
-  }));
+  const indexable = isToolPageSeoIndexable(toolSeo.toolId, activeLanguage);
+  setMetaTag('name', 'robots', indexable ? 'index,follow' : 'noindex,follow');
+  const alternates = indexable
+    ? getToolPageSeoLanguages(toolSeo.toolId).map((locale) => ({
+        locale,
+        url: `${origin}${locale === 'en' ? '' : `/${locale}`}/tools/${toolSeo.slug}/`,
+      }))
+    : [];
   setAlternateLanguageLinks(alternates);
 
   // 6. Schema.org JSON-LD Structured Data (SoftwareApplication + HowTo + FAQPage)
@@ -182,6 +193,7 @@ export function applyStandaloneToolSchema(
   const pageUrl = canonicalizeClickPdfUrl(canonicalUrl);
   removeHomeFaqJsonLdSchema();
   removeHomeSiteJsonLdSchema();
+  setMetaTag('name', 'robots', 'index,follow');
   setPageJsonLdSchema({
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',

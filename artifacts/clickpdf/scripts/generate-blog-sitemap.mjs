@@ -13,12 +13,10 @@ const llmsFullPath = path.join(appDir, 'public', 'llms-full.txt');
 const blogDir = path.join(appDir, 'src', 'blogs');
 const watermarkMapPath = path.join(appDir, 'src', 'data', 'blogWatermarkMap.json');
 const legalPagesPath = path.join(appDir, 'src', 'data', 'legalPages.json');
-const toolSeoTranslationsPath = path.join(appDir, 'src', 'i18n', 'toolSeoContentTranslations.json');
 const baseUrl = 'https://www.clickpdf.net';
 const defaultCoverImage = 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80';
 const blogWatermarkMap = JSON.parse(await readFile(watermarkMapPath, 'utf8'));
 const legalPages = JSON.parse(await readFile(legalPagesPath, 'utf8'));
-const toolSeoTranslations = JSON.parse(await readFile(toolSeoTranslationsPath, 'utf8'));
 
 function getArticlePath(meta) {
   const candidate = typeof meta.routepath === 'string' ? meta.routepath.trim() : '';
@@ -102,6 +100,9 @@ for (const fileName of markdownFiles) {
   const raw = await readFile(path.join(blogDir, fileName), 'utf8');
   const meta = readFrontmatter(raw);
   if (!meta.slug || !meta.title) continue;
+  if (/-ja-ja$/i.test(meta.slug)) {
+    throw new Error(`Malformed Japanese blog slug in ${fileName}: ${meta.slug}`);
+  }
   const articlePath = getArticlePath(meta);
   const coverSource = meta.coverimage || meta.image || defaultCoverImage;
   articles.push({
@@ -254,9 +255,9 @@ const blogUrlBlocks = articles.map((article) => {
 
 const toolUrlEntries = activeTools.flatMap((tool) => {
   const englishUrl = `${baseUrl}/tools/${encodeURIComponent(tool.slug)}/`;
-  const localizedLocales = Object.entries(toolSeoTranslations)
-    .filter(([locale, localeData]) => Boolean(localeData?.tools?.[tool.id] && tool.localizedTitles?.[locale]))
-    .map(([locale]) => locale);
+  const localizedLocales = tool.humanReviewedLocales.filter(
+    (locale) => Boolean(tool.localizedSeoContent?.[locale] && tool.localizedTitles?.[locale]),
+  );
   const alternateUrls = [
     { locale: 'en', url: englishUrl },
     ...localizedLocales.map((locale) => ({

@@ -148,13 +148,19 @@ export default {
       canonicalPath = aliasDestination;
     }
 
-    if (!canonicalPath && !isToolRoute && decodedPath && !decodedPath.endsWith('/')) {
+    if (!canonicalPath && !isToolRoute && decodedPath) {
       const blogRouteKey = `/${decodedPath.replace(/^\/+|\/+$/g, '')}`;
-      if (PUBLIC_STATIC_PAGE_PATHS.has(blogRouteKey)) {
+      if (PUBLIC_STATIC_PAGE_PATHS.has(blogRouteKey) && !decodedPath.endsWith('/')) {
         canonicalPath = `${blogRouteKey}/`;
-      } else {
+      } else if (!decodedPath.endsWith('/') || blogRouteKey.startsWith('/blog/')) {
         const routeMap = await getBlogRouteMap(url, env);
-        canonicalPath = routeMap?.[blogRouteKey] || null;
+        const mappedBlogPath = routeMap?.[blogRouteKey] || null;
+        const mappedUrlPath = mappedBlogPath
+          ? new URL(mappedBlogPath, url.origin).pathname
+          : null;
+        if (mappedUrlPath && mappedUrlPath !== url.pathname) {
+          canonicalPath = mappedBlogPath;
+        }
       }
     }
 

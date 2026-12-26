@@ -276,17 +276,6 @@ export const BASE_PDF_TOOLS: PDFTool[] = [
     multiFile: true
   },
   {
-    id: 'pdf-to-pdfa',
-    title: 'PDF to PDF/A',
-    description: 'Format your document into ISO-standardized archival format for long-term storage.',
-    extendedDescription: 'Prepare documents for long-term legal archival adhering to international ISO 19005 PDF/A standards for permanent preservation.',
-    category: 'security',
-    iconName: 'Archive',
-    accentColor: 'from-slate-700 to-slate-900',
-    acceptedFileTypes: '.pdf,application/pdf',
-    multiFile: true
-  },
-  {
     id: 'repair',
     title: 'Repair PDF',
     description: 'Try a best-effort parser rebuild for a PDF that can still be partially read. Recovery is not guaranteed.',

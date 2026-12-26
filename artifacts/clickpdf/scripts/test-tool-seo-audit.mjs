@@ -31,6 +31,7 @@ test('all public tool pages retain SEO metadata and canonical links', async () =
   );
   const seoById = new Map(Object.values(seoSource).map((entry) => [entry.toolId, entry]));
 
+  assert.equal(seoById.has('pdf-to-pdfa'), false, 'unavailable PDF/A has no SEO source entry');
   const activeById = new Map(tools.map((tool) => [tool.id, tool]));
   const titleValues = new Set();
   const descriptionValues = new Set();
@@ -89,7 +90,11 @@ test('all public tool pages retain SEO metadata and canonical links', async () =
     const h1s = [...main.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
     assert.equal(h1s.length, 1, `${tool.slug} has exactly one static H1`);
     assert.equal(textContent(h1s[0][1]), tool.name, `${tool.slug} H1 matches the registry`);
-    assert.match(main, /id=["']seo-tool-overview["']/, `${tool.slug} includes its page-specific overview`);
+    if (tool.introHeading && tool.intro) {
+      assert.match(main, /id=["']seo-tool-intro["']/, `${tool.slug} includes its page-specific introduction`);
+    } else {
+      assert.match(main, /id=["']seo-tool-overview["']/, `${tool.slug} includes its page-specific overview`);
+    }
     assert.ok((main.match(/<details>/g) || []).length > 0, `${tool.slug} keeps visible FAQ content`);
 
     const expectedRelatedHrefs = (tool.relatedToolIds || []).map((relatedId) => {
@@ -106,4 +111,46 @@ test('all public tool pages retain SEO metadata and canonical links', async () =
     'utf8',
   );
   assert.match(sectionSource, /href=\{relatedToolHref\(relTool\.id\)\}/, 'hydrated related-tool cards use crawlable anchors');
+});
+
+test('content-limited tool pages render concise introductions and privacy disclosures', async () => {
+  const toolIds = ['crop', 'repair', 'compare', 'powerpoint-to-pdf'];
+  const tools = await readActiveToolRegistry(appDir);
+  const sectionSource = await readFile(
+    path.join(appDir, 'src', 'components', 'ToolSeoContentSection.tsx'),
+    'utf8',
+  );
+  assert.doesNotMatch(
+    sectionSource,
+    /<h2[^>]*>\s*\{toolName\}\s*<\/h2>/,
+    'the interactive SEO section does not repeat the workspace tool heading',
+  );
+
+  for (const id of toolIds) {
+    const tool = tools.find((candidate) => candidate.id === id);
+    assert.ok(tool, `${id} remains in the public registry`);
+    assert.ok(tool.introHeading && tool.intro, `${id} has a specific introduction`);
+    assert.ok(tool.privacyHighlight, `${id} has a privacy and network disclosure`);
+    assert.equal(tool.steps.length, 3, `${id} has a complete three-step how-to`);
+    assert.equal(tool.faqs.length, 6, `${id} has six focused FAQs`);
+    assert.ok(tool.faqs.some((faq) => /uploaded.*network requests/i.test(faq.question)), `${id} has a direct privacy/network FAQ`);
+
+    const html = await readFile(
+      path.join(distDir, 'tools', tool.slug, 'index.html'),
+      'utf8',
+    );
+    const main = html.match(/<main\b(?=[^>]*\bid=["']seo-static-content["'])[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+    assert.ok(main, `${id} has static fallback content`);
+    assert.ok(main.includes(tool.introHeading), `${id} renders its specific introduction heading`);
+    assert.ok(main.includes(tool.intro), `${id} renders its specific introduction`);
+    assert.ok(main.includes(tool.privacyHighlight), `${id} renders its privacy/network disclosure`);
+    assert.ok(
+      tool.faqs.some((faq) => main.includes(faq.question) && /uploaded.*network requests/i.test(faq.question)),
+      `${id} renders its direct privacy/network FAQ`,
+    );
+    assert.ok(
+      !main.includes('Selected files are processed locally in your browser; performance depends on browser support and available device memory.'),
+      `${id} does not repeat the generic quick-answer boilerplate`,
+    );
+  }
 });

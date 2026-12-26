@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import ts from 'typescript';
+import { isHumanReviewedToolSeoTranslation } from '../src/data/toolSeoQa.mjs';
 
 function propertyName(property, source) {
   const name = property.name;
@@ -105,8 +106,9 @@ export async function readActiveToolRegistry(appDir) {
   const translationsPath = path.join(appDir, 'src', 'i18n', 'translations.ts');
   const missingTranslationsPath = path.join(appDir, 'src', 'i18n', 'missingToolTranslations.ts');
   const toolSeoTranslationsPath = path.join(appDir, 'src', 'i18n', 'toolSeoContentTranslations.json');
+  const toolSeoQaPath = path.join(appDir, 'src', 'i18n', 'toolSeoTranslationQa.json');
   const pluginDir = path.join(appDir, 'src', 'tools', 'plugins');
-  const [baseTools, hiddenValue, seoObject, privacyTranslations, faqTemplateText, toolPageContent, toolTranslations, missingToolTranslations, toolSeoTranslationsText] = await Promise.all([
+  const [baseTools, hiddenValue, seoObject, privacyTranslations, faqTemplateText, toolPageContent, toolTranslations, missingToolTranslations, toolSeoTranslationsText, toolSeoQaText] = await Promise.all([
     readTypeScriptExport(toolsPath, 'BASE_PDF_TOOLS'),
     readTypeScriptExport(toolsPath, 'HIDDEN_TOOL_IDS'),
     readTypeScriptExport(seoPath, 'TOOL_SEO_REGISTRY'),
@@ -116,9 +118,21 @@ export async function readActiveToolRegistry(appDir) {
     readTypeScriptExport(translationsPath, 'TOOL_TRANSLATIONS'),
     readTypeScriptExport(missingTranslationsPath, 'MISSING_TOOL_TRANSLATIONS'),
     readFile(toolSeoTranslationsPath, 'utf8'),
+    readFile(toolSeoQaPath, 'utf8'),
   ]);
   const faqTemplates = JSON.parse(faqTemplateText);
   const toolSeoTranslations = JSON.parse(toolSeoTranslationsText);
+  const toolSeoQa = JSON.parse(toolSeoQaText);
+  if (!Array.isArray(toolSeoQa.entries)) {
+    throw new Error('The localized tool SEO QA ledger must contain an entries array.');
+  }
+  const humanReviewedLocalesByTool = new Map();
+  for (const entry of toolSeoQa.entries) {
+    if (!isHumanReviewedToolSeoTranslation(entry)) continue;
+    const locales = humanReviewedLocalesByTool.get(entry.tool) || [];
+    locales.push(entry.locale);
+    humanReviewedLocalesByTool.set(entry.tool, locales);
+  }
 
   if (
     !Array.isArray(baseTools) ||
@@ -227,11 +241,17 @@ export async function readActiveToolRegistry(appDir) {
       overviewHeading: seo.overviewHeading || '',
       overview: seo.overview || '',
       secondaryOverview: seo.secondaryOverview || '',
+      introHeading: pageContent?.introHeading || '',
+      intro: pageContent?.intro || '',
+      privacyHighlight: seo.privacyHighlight || '',
       shortDescription: tool.description || '',
       privacySummary,
       privacySummaries,
       localizedTitles,
       localizedSeoContent,
+      humanReviewedLocales: (humanReviewedLocalesByTool.get(tool.id) || []).filter(
+        (locale) => Boolean(localizedSeoContent[locale] && localizedTitles[locale]),
+      ),
       stepsHeading: pageContent?.stepsHeading || seo.stepsHeading,
       steps: pageContent?.steps || seo.steps,
       faqs: pageContent?.faqs || (tool.id === 'edit-metadata' && seo.faqs?.length

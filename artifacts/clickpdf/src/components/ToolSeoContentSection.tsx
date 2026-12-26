@@ -62,6 +62,10 @@ export const ToolSeoContentSection: React.FC<ToolSeoContentSectionProps> = ({
   const toolPrivacyCopy = getToolPrivacyCopy(language, tool.id);
   const isEnglishSeoPage = language === 'en';
   const isEnglishMetadataPage = tool.id === 'edit-metadata' && language === 'en';
+  const introHeading = specificContent?.introHeading || (isEnglishSeoPage ? seoInfo.introHeading : '');
+  const intro = specificContent?.intro || (isEnglishSeoPage ? seoInfo.intro : '');
+  const hasIntro = Boolean(introHeading && intro);
+  const privacyHighlight = isEnglishSeoPage ? seoInfo.privacyHighlight : '';
   const relatedToolHref = (toolId: string) => {
     const path = getToolCanonicalPath(toolId);
     const localizedPath = language !== 'en' && hasLocalizedToolPageSeoContent(toolId, language)
@@ -147,15 +151,17 @@ export const ToolSeoContentSection: React.FC<ToolSeoContentSectionProps> = ({
     <article className="w-full mt-12 pt-10 border-t border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100">
       {/* 1. Tool Overview & In-Browser Privacy Hero Section */}
       <div className="max-w-4xl mx-auto space-y-8">
-        <section
-          aria-label={copy.quickAnswerLabel}
-          className="rounded-xl border border-indigo-100 dark:border-indigo-900/70 bg-indigo-50/60 dark:bg-indigo-950/30 px-5 py-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"
-        >
-          <p>
-            <strong className="text-slate-900 dark:text-white">{copy.quickAnswerLabel}:</strong>{' '}
-            {isEnglishMetadataPage ? tool.description : getToolDescription(tool)}
-          </p>
-        </section>
+        {!hasIntro && (
+          <section
+            aria-label={copy.quickAnswerLabel}
+            className="rounded-xl border border-indigo-100 dark:border-indigo-900/70 bg-indigo-50/60 dark:bg-indigo-950/30 px-5 py-4 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"
+          >
+            <p>
+              <strong className="text-slate-900 dark:text-white">{copy.quickAnswerLabel}:</strong>{' '}
+              {isEnglishMetadataPage ? tool.description : getToolDescription(tool)}
+            </p>
+          </section>
+        )}
 
         {/* Keyword-Rich Heading and Badges */}
         <div className="text-center space-y-3">
@@ -172,32 +178,31 @@ export const ToolSeoContentSection: React.FC<ToolSeoContentSectionProps> = ({
             )}
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            {toolName}
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            {toolPrivacyCopy.summary}
+          <p
+            aria-label={privacyHighlight ? 'Privacy and network requests' : undefined}
+            className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed"
+          >
+            {privacyHighlight || toolPrivacyCopy.summary}
           </p>
         </div>
 
-        {specificContent?.introHeading && specificContent.intro && (
+        {hasIntro && (
           <section
-            aria-labelledby="localized-tool-intro-heading"
+            aria-labelledby="tool-intro-heading"
             className="rounded-xl border border-slate-200 bg-white p-5 text-sm leading-relaxed text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300"
           >
             <h3
-              id="localized-tool-intro-heading"
+              id="tool-intro-heading"
               className="mb-2 text-sm font-bold text-slate-900 dark:text-white"
             >
-              {specificContent.introHeading}
+              {introHeading}
             </h3>
-            <p>{specificContent.intro}</p>
+            <p>{intro}</p>
           </section>
         )}
 
         {/* Supplemental metadata guidance */}
-        {isEnglishSeoPage && (
+        {isEnglishSeoPage && !hasIntro && (
           <div className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-900/50 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800">
             <h4 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-2 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-indigo-500" />

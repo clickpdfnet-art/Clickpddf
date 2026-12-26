@@ -32,6 +32,8 @@ export interface ToolSeoInfo {
   overview: string;
   secondaryOverview: string;
   privacyHighlight: string;
+  introHeading?: string;
+  intro?: string;
   stepsHeading: string;
   steps: ToolHowToStep[];
   faqs: ToolFaq[];
@@ -942,61 +944,6 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
       { title: 'Browser-Based Processing', desc: 'Supported files are processed in your browser; page resources and enabled third-party services may still make network requests.', iconName: 'Shield' }
     ],
     relatedToolIds: ['rotate', 'organize', 'compress', 'split']
-  },
-
-  'pdf-to-pdfa': {
-    slug: 'pdf-to-pdfa',
-    toolId: 'pdf-to-pdfa',
-    aliases: ['pdfa', 'pdf-to-pdfa', 'archival-pdf', 'iso-19005'],
-    h1Title: 'Convert PDF to PDF/A Online — ISO Archival Standards Free',
-    metaTitle: 'PDF to PDF/A Converter Free – ISO Archival Format in Browser | ClickPDF',
-    metaDescription: 'Convert documents to ISO 19005 PDF/A archival format online for free with browser-based processing. Review the output for your archival requirements.',
-    keywords: 'pdf to pdfa, convert pdf to pdf/a online free, iso 19005 pdf, legal archival pdf, client side pdfa converter',
-    targetKeywords: ['pdf to pdfa', 'convert pdf to pdf/a', 'pdf/a converter free', 'archival pdf'],
-    badge: 'ISO 19005 Compliance',
-    overviewHeading: 'Ensure Long-Term Digital Preservation for Decades',
-    overview: 'Legal mandates, government agencies, and corporate compliance departments require PDF/A format for official document archiving. PDF/A guarantees that documents can be accurately reproduced decades into the future by enforcing embedded fonts and color space profiles.',
-    secondaryOverview: 'ClickPDF validates and formats your document to ISO 19005 specifications directly inside your web browser, ensuring compliance without transmitting confidential records to third-party services.',
-    privacyHighlight: 'Browser-Based Archival: Supported files are processed in your browser rather than sent to ClickPDF document-processing servers. This does not guarantee against device or account risks; page resources and enabled third-party services may still make requests.',
-    stepsHeading: 'How to Convert to ISO PDF/A',
-    steps: [
-      {
-        step: 1,
-        title: 'Upload Document',
-        description: 'Drop your standard PDF into the archival converter.'
-      },
-      {
-        step: 2,
-        title: 'Select Conformance Level',
-        description: 'Choose PDF/A-1b or PDF/A-2b based on your institutional guidelines.'
-      },
-      {
-        step: 3,
-        title: 'Download PDF/A Archive',
-        description: 'Save your standardized archival file ready for official submission.'
-      }
-    ],
-    faqs: [
-      {
-        question: 'What is the main difference between standard PDF and PDF/A?',
-        answer: 'PDF/A bans features that could prevent future reading, such as external font links, encryption, and audio/video, ensuring the document renders identically forever.'
-      },
-      {
-        question: 'Will courts and government portals accept this PDF/A file?',
-        answer: 'Yes! The generated file embeds standard PDF/A identification metadata matching ISO specifications.'
-      },
-      {
-        question: 'Is the conversion performed on a remote server?',
-        answer: 'No. The conversion executes entirely within your browser’s local JavaScript engine.'
-      }
-    ],
-    benefits: [
-      { title: 'ISO 19005 Standard', desc: 'Compliant with international digital preservation guidelines.', iconName: 'Award' },
-      { title: 'Long-Term Reproducibility', desc: 'Guarantees font and layout rendering for decades to come.', iconName: 'Clock' },
-      { title: 'No External Processing', desc: 'Zero data transfer to third-party processors or cloud queues.', iconName: 'Lock' },
-      { title: 'Legal & Court Ready', desc: 'Approved for legal discovery and municipal records filing.', iconName: 'CheckCircle' }
-    ],
-    relatedToolIds: ['edit-metadata', 'protect', 'repair', 'compress']
   },
 
   repair: {

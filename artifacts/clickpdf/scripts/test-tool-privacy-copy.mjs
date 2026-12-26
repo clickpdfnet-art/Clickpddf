@@ -17,6 +17,12 @@ const expectedToolIds = [
   'word-to-excel', 'excel-to-pdf', 'sign',
 ];
 const newlyEnabledToolIds = ['crop', 'compare', 'repair', 'powerpoint-to-pdf'];
+const escapeHtml = (value) => String(value)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
 
 const englishExpected = {
   merge: 'Combines selected PDF files in the order you choose. Review links, forms, and annotations in the merged file because interactive features can vary by source document.',
@@ -129,7 +135,19 @@ assert.ok(getCopy('ur', 'crop').summary, 'Generated localized privacy copy must 
 
 const componentSource = await readFile(path.join(appDir, 'src/components/ToolSeoContentSection.tsx'), 'utf8');
 assert.match(componentSource, /getToolPrivacyCopy\(language,\s*tool\.id\)/);
-assert.match(componentSource, /\{toolPrivacyCopy\.summary\}/);
+assert.match(
+  componentSource,
+  /\{privacyHighlight \|\| toolPrivacyCopy\.summary\}/,
+  'the shared privacy area prefers the tool-specific highlight and falls back to translated privacy copy',
+);
+assert.match(componentSource, /const hasIntro = Boolean\(introHeading && intro\)/);
+assert.match(componentSource, /\{!hasIntro && \(/, 'the generic quick answer is used only when there is no dedicated introduction');
+assert.match(
+  componentSource,
+  /\{hasIntro && \([\s\S]*?aria-labelledby="tool-intro-heading"[\s\S]*?\{introHeading\}[\s\S]*?\{intro\}/,
+  'dedicated introduction heading and body render together when both are available',
+);
+assert.match(componentSource, /privacyHighlight = isEnglishSeoPage \? seoInfo\.privacyHighlight : ''/);
 assert.doesNotMatch(componentSource, /toolPrivacyCopy\.disclosure/);
 assert.doesNotMatch(componentSource, /copy\.privacySummary/);
 assert.doesNotMatch(componentSource, /copy\.aboutToolSummary/);
@@ -140,13 +158,22 @@ assert.doesNotMatch(componentSource, /isEnglishMetadataPage\s*\?\s*seoInfo\.meta
 
 const activeTools = await readActiveToolRegistry(appDir);
 assert.deepEqual(activeTools.map((tool) => tool.id).sort(), [...expectedToolIds, ...newlyEnabledToolIds].sort());
+assert.ok(!activeTools.some((tool) => tool.id === 'pdf-to-pdfa'), 'PDF/A remains hidden without an implementation');
 const oldGenericParagraph = 'Your document is processed locally in your browser. The page may still load standard resources and enabled third-party services, such as ads.';
 const removedDisclosure = 'The page may still load standard resources and enabled third-party services, including ads.';
 for (const tool of activeTools) {
   assert.equal(tool.privacySummary, englishExpected[tool.id], `${tool.id} static registry summary differs from English source.`);
   const htmlPath = path.join(appDir, 'dist/public/tools', tool.slug, 'index.html');
   const html = await readFile(htmlPath, 'utf8');
-  assert.ok(html.includes(tool.privacySummary), `${tool.slug} static fallback is missing its tool-specific summary.`);
+  const expectedPrivacyCopy = tool.privacyHighlight || tool.privacySummary;
+  assert.ok(
+    html.includes(escapeHtml(expectedPrivacyCopy)),
+    `${tool.slug} static fallback is missing its preferred privacy highlight or summary fallback.`,
+  );
+  if (tool.introHeading && tool.intro) {
+    assert.ok(html.includes(escapeHtml(tool.introHeading)), `${tool.slug} static fallback is missing its intro heading.`);
+    assert.ok(html.includes(escapeHtml(tool.intro)), `${tool.slug} static fallback is missing its intro body.`);
+  }
   assert.ok(!html.includes(removedDisclosure), `${tool.slug} still contains the removed resource disclosure.`);
   assert.ok(!html.includes(oldGenericParagraph), `${tool.slug} still contains the repeated generic paragraph.`);
 }

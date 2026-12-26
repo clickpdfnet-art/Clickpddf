@@ -1,5 +1,7 @@
 import type { Language } from '../i18n/translations';
 import localizedContentSource from '../i18n/toolSeoContentTranslations.json';
+import toolSeoTranslationQaSource from '../i18n/toolSeoTranslationQa.json';
+import { isHumanReviewedToolSeoTranslation } from './toolSeoQa.mjs';
 import { TOOL_PAGE_CONTENT, type ToolPageContent } from './toolPageContent';
 
 export interface ToolPageSeoLabels {
@@ -25,7 +27,29 @@ interface LocalizedToolLocale {
   tools: Record<string, LocalizedToolContent>;
 }
 
+interface ToolSeoTranslationQaEntry {
+  tool: string;
+  locale: Language;
+  status: string;
+  humanReviewed: boolean;
+}
+
+interface ToolSeoTranslationQaLedger {
+  entries: ToolSeoTranslationQaEntry[];
+}
+
 const localizedToolContent = localizedContentSource as Partial<Record<Language, LocalizedToolLocale>>;
+const qaEntriesByPair = new Map(
+  (toolSeoTranslationQaSource as ToolSeoTranslationQaLedger).entries.map((entry) => [
+    `${entry.tool}:${entry.locale}`,
+    entry,
+  ]),
+);
+
+export function isToolPageSeoIndexable(toolId: string, language: Language): boolean {
+  if (language === 'en') return true;
+  return isHumanReviewedToolSeoTranslation(qaEntriesByPair.get(`${toolId}:${language}`));
+}
 
 export function getLocalizedToolPageSeoContent(
   toolId: string,
@@ -55,7 +79,9 @@ export function getToolPageSeoLabels(language: Language): ToolPageSeoLabels | un
 
 export function getToolPageSeoLanguages(toolId: string): Language[] {
   const locales = Object.entries(localizedToolContent)
-    .filter(([, content]) => Boolean(content?.tools[toolId]))
+    .filter(([language, content]) =>
+      Boolean(content?.tools[toolId]) && isToolPageSeoIndexable(toolId, language as Language),
+    )
     .map(([language]) => language as Language);
   return ['en', ...locales.filter((language) => language !== 'en')];
 }
