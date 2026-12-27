@@ -120,7 +120,7 @@ test('localized SEO titles distinguish the seven duplicate pairs without changin
     { id: 'split', locales: ['es', 'pt'], titles: ['Dividir PDF por páginas y rangos', 'Dividir PDF por páginas ou intervalos'] },
     { id: 'compress', locales: ['es', 'pt'], titles: ['Comprimir PDF para reducir el tamaño', 'Comprimir PDF para reduzir o tamanho'] },
     { id: 'protect', locales: ['es', 'pt'], titles: ['Proteger PDF en formato ClickPDF', 'Proteger PDF no formato ClickPDF'] },
-    { id: 'unlock', locales: ['es', 'pt'], titles: ['Desbloquear PDF protegido con contraseña', 'Desbloquear PDF protegido por senha'] },
+    { id: 'unlock', locales: ['es', 'pt'], titles: ['Abrir archivos protegidos por ClickPDF', 'Abrir arquivos protegidos pela ClickPDF'] },
     { id: 'repair', locales: ['es', 'pt'], titles: ['Intentar reparar un PDF dañado', 'Tentar reparar um PDF danificado'] },
     { id: 'compare', locales: ['es', 'pt'], titles: ['Comparar el texto de dos archivos PDF', 'Comparar o texto de dois arquivos PDF'] },
     { id: 'sign', locales: ['fr', 'no'], titles: ['Signer un PDF avec une signature visuelle', 'Signer PDF med en synlig signatur'] },

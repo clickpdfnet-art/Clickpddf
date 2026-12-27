@@ -822,6 +822,16 @@ test('all public routes keep localized heads, verified article metadata, heading
 
   const llms = await readFile(path.join(publicDir, 'llms.txt'), 'utf8');
   const llmsFull = await readFile(path.join(publicDir, 'llms-full.txt'), 'utf8');
+  assert.match(
+    llms,
+    /Protect PDF Online.*ClickPDF Protect creates an encrypted wrapper, not standard PDF password protection\. Normal readers cannot open its contents; use ClickPDF Unlock\./,
+    'the machine-readable tool description explains the ClickPDF-specific format and reader limitation',
+  );
+  assert.doesNotMatch(
+    `${llms}\n${llmsFull}`,
+    /Zero-Knowledge Architecture|Brute-Force Resistant|strictly complies with ISO 32000|ISO 32000 standard adherence/i,
+    'machine-readable copy excludes unsupported security and standards claims',
+  );
   assert.doesNotMatch(
     `${llms}\n${llmsFull}`,
     /selected files are processed locally in the browser instead of being uploaded/i,
