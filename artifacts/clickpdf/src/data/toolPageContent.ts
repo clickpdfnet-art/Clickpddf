@@ -39,19 +39,18 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
     ],
   },
   split: {
-    stepsHeading: 'How to Split a PDF into Selected Pages',
+    stepsHeading: 'How to Split a PDF',
     steps: [
-      { step: 1, title: 'Choose the source PDF', description: 'Open the PDF you want to divide in the Split PDF workspace.' },
-      { step: 2, title: 'Choose pages or ranges', description: 'Enter the page numbers or ranges to extract, or select the option that splits the document into individual pages.' },
-      { step: 3, title: 'Create and save the results', description: 'Run the split, then download the resulting PDF files individually or in the offered ZIP package.' },
+      { step: 1, title: 'Add PDF files', description: 'Choose one or more PDFs from your device.' },
+      { step: 2, title: 'Choose pages to extract', description: 'Enter page numbers or ranges such as 1-3, 5, or select the option to create a separate PDF for every page in a ZIP.' },
+      { step: 3, title: 'Split and review', description: 'Create the PDF or ZIP, then open the downloaded files to check the pages and form values.' },
     ],
     faqs: [
-      { question: 'Can I extract pages that are not next to each other?', answer: 'Yes. Enter the page numbers or ranges supported by the page-selection control, then review the selection before processing.' },
-      { question: 'How do I make a separate PDF for every page?', answer: 'Choose the split-every-page mode if it is available in the workspace. The tool creates separate page files, which can be downloaded together as a ZIP.' },
-      { question: 'Will the extracted pages stay in their original order?', answer: 'The output follows the selected page sequence. Check the page list before splitting if you need a particular order.' },
-      { question: 'Does splitting a scanned PDF add searchable text?', answer: 'No. Splitting separates existing pages; it does not run OCR. Scanned pages remain scans unless you process them with an OCR tool separately.' },
-      { question: 'Are the pages removed from my original document?', answer: 'No. Splitting creates new output files and does not overwrite the source PDF.' },
-      { question: 'What can slow down a large page extraction?', answer: 'Long PDFs and large page images can use substantial device memory. Processing speed depends on the file, browser, and available memory.' },
+      { question: 'How do I enter pages or ranges?', answer: 'Enter positive page numbers or ranges separated by commas, such as 1-3, 5. Pages are numbered from 1, and the output follows the order you enter. Empty input, zero, text, backwards ranges, and pages past the end of a PDF are rejected.' },
+      { question: 'Can I save each page as its own PDF?', answer: 'Yes. Select “Create one PDF per page and download them as a ZIP.” The archive contains a one-page PDF for each page; when you select multiple source files, each file has its own folder.' },
+      { question: 'What happens to filled forms and bookmarks?', answer: 'Filled form values stay visible because they are flattened into the page, but fields are no longer editable. Bookmarks are not kept. The original PDF is unchanged.' },
+      { question: 'Why can’t I split a password-protected or damaged PDF?', answer: 'Encrypted PDFs cannot be opened by Split PDF. Remove the password in a trusted PDF app first. If a file is damaged or cannot be read, try opening and re-saving it in a PDF app.' },
+      { question: 'How many pages or files can I split at once?', answer: 'There is no fixed page-count or file-size cap. The browser and device need memory for the source and output PDFs, especially when creating a ZIP for every page. If processing fails or the tab slows down, try fewer or smaller files.' },
     ],
   },
   compress: {

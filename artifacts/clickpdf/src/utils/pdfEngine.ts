@@ -3,6 +3,7 @@ import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { initPdfWorker } from './pdfWorkerSetup';
 import { runPdfBackground } from './pdfBackground';
 import { downloadFile } from './downloadFile';
+import { splitPdfFile } from './pdfSplitEngine.mjs';
 import {
   readSafeArrayBuffer,
   yieldToMainThread,
@@ -59,36 +60,7 @@ export async function mergePdfFiles(
   return await mergedPdf.save({ useObjectStreams: true });
 }
 
-/**
- * Split a PDF file by extracting selected page numbers (1-indexed).
- */
-export async function splitPdfFile(file: File, pageNumbersToKeep: number[]): Promise<Uint8Array> {
-  let arrayBuffer: ArrayBuffer | null = null;
-  try {
-    arrayBuffer = await file.arrayBuffer();
-  } catch {
-    arrayBuffer = await readSafeArrayBuffer(file);
-  }
-  const pdf = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
-  arrayBuffer = null; // Free raw ArrayBuffer memory immediately
-  const newPdf = await PDFDocument.create();
-
-  const totalPages = pdf.getPageCount();
-  // Filter valid 0-indexed page numbers
-  let indices = pageNumbersToKeep
-    .map(p => p - 1)
-    .filter(idx => idx >= 0 && idx < totalPages);
-
-  // If page numbers are out of range for this document, safely fallback to first page
-  if (indices.length === 0) {
-    indices = [0];
-  }
-
-  const copiedPages = await newPdf.copyPages(pdf, indices);
-  copiedPages.forEach(p => newPdf.addPage(p));
-
-  return await newPdf.save({ useObjectStreams: true });
-}
+export { splitPdfFile };
 
 export interface PageRotationMap {
   [pageNumber: number]: number; // pageNumber (1-indexed) -> rotation in degrees to add (+90, -90, +180, etc.)

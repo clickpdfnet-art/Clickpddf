@@ -24,12 +24,12 @@ Key capabilities: Browser-Based File Processing; Page content and size; File ord
 Typical workflow: Add the PDF files: Select at least two PDF documents from your device or drop them into the merge workspace. → Set the document order: Drag files into sequence or use the available sort controls before combining them. → Merge and review: Create and download the combined PDF. Check its page order, links, and any other interactive items you need.
 Common questions: What if a PDF is password-protected or will not open? | Are forms, links, and bookmarks copied? | Can I combine pages with different sizes? | How many files can I merge, and what if it runs out of memory? | Does merging change my original PDFs?
 
-### Split PDF Online — Extract Pages or Page Ranges
+### Split PDFs by Page or Range
 URL: https://www.clickpdf.net/tools/split-pdf/
-Description: Split a PDF online by page range or export separate pages. Review the results; processing time depends on the file and device.
-Key capabilities: Custom Range Syntax; Page Range Selection; ZIP Batch Download; Browser File Processing
-Typical workflow: Choose the source PDF: Open the PDF you want to divide in the Split PDF workspace. → Choose pages or ranges: Enter the page numbers or ranges to extract, or select the option that splits the document into individual pages. → Create and save the results: Run the split, then download the resulting PDF files individually or in the offered ZIP package.
-Common questions: Can I extract pages that are not next to each other? | How do I make a separate PDF for every page? | Will the extracted pages stay in their original order? | Does splitting a scanned PDF add searchable text? | Are the pages removed from my original document? | What can slow down a large page extraction?
+Description: Split PDF pages by range or make one PDF per page in a ZIP. Filled values stay visible, but fields are no longer editable; bookmarks are not kept.
+Key capabilities: Page selection; One PDF per page; Page content and size; Browser processing
+Typical workflow: Add PDF files: Choose one or more PDFs from your device. → Choose pages to extract: Enter page numbers or ranges such as 1-3, 5, or select the option to create a separate PDF for every page in a ZIP. → Split and review: Create the PDF or ZIP, then open the downloaded files to check the pages and form values.
+Common questions: How do I enter pages or ranges? | Can I save each page as its own PDF? | What happens to filled forms and bookmarks? | Why can’t I split a password-protected or damaged PDF? | How many pages or files can I split at once?
 
 ### Compress PDF Online — Choose Compression Settings
 URL: https://www.clickpdf.net/tools/compress-pdf/

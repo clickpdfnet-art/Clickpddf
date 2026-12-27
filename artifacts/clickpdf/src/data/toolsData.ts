@@ -17,8 +17,8 @@ export const BASE_PDF_TOOLS: PDFTool[] = [
   {
     id: 'split',
     title: 'Split PDF',
-    description: 'Separate pages or extract specific page ranges into standalone PDF files.',
-    extendedDescription: 'Select custom page ranges (e.g., 1-5, 8, 11-14) or extract every page into separate PDF files directly in your browser without data uploads.',
+    description: 'Extract selected PDF pages or save one PDF per page in a ZIP.',
+    extendedDescription: 'Enter page numbers or ranges such as 1-3, 5, or create a separate PDF for every page in a ZIP. Invalid page selections are rejected.',
     category: 'organize',
     iconName: 'Scissors',
     badge: 'Essential',
