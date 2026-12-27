@@ -8,7 +8,7 @@ category: Panduan Mahasiswa
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Gabungkan foto tugas tulisan tangan menjadi satu PDF yang mudah dibaca di ponsel Anda. Atur urutan halaman, periksa kejelasan, dan siapkan berkas untuk pengumpulan universitas.
 seoTitle: Gabungkan Foto Tugas Tulisan Tangan ke PDF di Ponsel

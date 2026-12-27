@@ -8,7 +8,7 @@ category: Guides pour les étudiants
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Méthodes pratiques pour réduire la taille des fichiers PDF de devoirs à moins de 2 Mo pour les portails LMS universitaires tout en vérifiant la lisibilité, la qualité d'image et les règles d'upload.
 seoTitle: Réduire la taille des devoirs PDF sous 2 Mo pour LMS

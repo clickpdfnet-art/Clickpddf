@@ -8,7 +8,7 @@ category: أدلة الطلاب
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 دقيقة قراءة
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: طرق عملية لتقليل حجم ملف واجب PDF إلى أقل من 2 ميجابايت لبوابات نظام إدارة التعلم بالجامعة مع التحقق من القابلية للقراءة وجودة الصور وقواعد التحميل.
 seoTitle: تقليل حجم واجب PDF إلى أقل من 2 ميجابايت لتحميلات نظام LMS

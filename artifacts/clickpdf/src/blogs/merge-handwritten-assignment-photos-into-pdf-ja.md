@@ -9,7 +9,7 @@ category: 学生向けガイド
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: 手書き課題の写真をスマートフォンで読みやすい1つのPDFにまとめます。ページの順序整理、画質の確認、大学提出用ファイルの準備方法を解説します。
 seoTitle: スマホで手書き課題の写真をPDFにまとめて整理する方法完全ガイド

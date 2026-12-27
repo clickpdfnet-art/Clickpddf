@@ -8,7 +8,7 @@ routepath: /blog/pdf-merge-vs-reorder-hi/
 category: उत्पादकता
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: जानें कि अलग PDF फ़ाइलों को कब जोड़ना है और एक ही PDF के पेजों का क्रम कब बदलना है।
 seotitle: PDF जोड़ें या क्रम बदलें? सही टूल | ClickPDF
 seodescription: अलग-अलग PDF फ़ाइलों को जोड़ने और एक PDF के पेजों का क्रम बदलने का अंतर जानें, फिर साझा करने से पहले परिणाम की जाँच करें।

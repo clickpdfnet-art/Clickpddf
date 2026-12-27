@@ -9,7 +9,7 @@ category: Guide per studenti
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Metti in ordine copertina, compito, riferimenti e appendici, unisci i PDF e verifica il documento prima della consegna.
 seotitle: Come unire PDF per un compito universitario | ClickPDF
 seodescription: Scopri come unire PDF per un compito universitario, ordinare copertina e riferimenti e controllare il file finale prima della consegna.

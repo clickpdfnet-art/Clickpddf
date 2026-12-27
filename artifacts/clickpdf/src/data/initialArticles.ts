@@ -9,7 +9,7 @@ export const INITIAL_ARTICLES: BlogPost[] = [
     category: 'Privacy and Security',
     date: 'March 28, 2026',
     readTime: '5 min read',
-    author: 'Asad Tariq, Security Engineer',
+    author: 'ClickPDF Editorial Team',
     coverImage: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80',
     excerpt: 'Traditional converters may send files to remote processing services. Learn how supported ClickPDF tools process files in your browser, and what page-level network requests and offline limits mean.',
     content: `Some online PDF converters send selected files to remote servers for processing. Upload, retention, and deletion practices vary by provider, so review the provider's terms before using it for sensitive documents. Browser-based processing can reduce exposure to remote document processors when file contents stay in the browser.
@@ -33,7 +33,7 @@ Browser-based file processing can reduce exposure to external document processor
     category: 'Productivity',
     date: 'April 02, 2026',
     readTime: '4 min read',
-    author: 'ClickPDF Editorial Desk',
+    author: 'ClickPDF Editorial Team',
     coverImage: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80',
     excerpt: 'A step-by-step workflow for combining multi-page contracts, appendices, and identity records into unified, professional submissions that meet strict clerk requirements.',
     content: `Few things are more frustrating than having an immigration visa application, a court submission, or a mortgage packet rejected because of document formatting mistakes. Official portals often enforce strict submission guidelines, and submitting a disorderly collection of attachments is the fastest way to delay an approval.
@@ -55,7 +55,7 @@ Taking just a few minutes to organize your page order, correct orientations, and
     category: 'Document Safety',
     date: 'April 05, 2026',
     readTime: '6 min read',
-    author: 'Document Forensics Lab',
+    author: 'ClickPDF Editorial Team',
     coverImage: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80',
     excerpt: 'Learn the visual principles of applying diagonal watermarks to investor decks, draft manuscripts, and internal audits to deter unauthorized leaks.',
     content: `When sharing preliminary financial estimates, unreleased product drafts, or confidential investor presentations, keeping control of your material is always a challenge. While strict legal agreements establish rules, a well placed visual watermark adds an immediate psychological safeguard that reminds recipients they are holding private property.
@@ -75,7 +75,7 @@ A thoughtful watermark protects your ideas while signaling to partners, investor
     category: 'Creative Design',
     date: 'April 06, 2026',
     readTime: '4 min read',
-    author: 'Sarah Jenkins, Creative Director',
+    author: 'ClickPDF Editorial Team',
     coverImage: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80',
     excerpt: 'Turn smartphone photography, architectural renderings, and design mockups into uniform PDF portfolios with true aspect ratios and zero distortion.',
     content: `Photographers, architects, interior designers, and visual artists frequently need to share work samples with clients and prospective employers. While online galleries are great, clients in corporate environments almost always request a single downloadable PDF portfolio they can review in boardrooms or forward to decision makers.
@@ -95,7 +95,7 @@ Lastly, pay attention to overall file weight. Modern smartphones and mirrorless 
     category: 'Document Workflow',
     date: 'April 07, 2026',
     readTime: '5 min read',
-    author: 'ClickPDF Research Group',
+    author: 'ClickPDF Editorial Team',
     coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80',
     excerpt: 'Unlock static scans, receipts, and historical records with browser-based optical character recognition that transforms flat images into live, copyable text.',
     content: `Almost every office has a drawer or folder full of scanned receipts, legacy contracts, or typed memos saved as flat PDF images. Because these documents are essentially pictures of paper rather than digital text, you cannot search through them, highlight key passages, or copy quotes into emails.
@@ -110,23 +110,19 @@ Once extracted, you can instantly copy contract clauses, export clean plain text
   },
   {
     id: 'art-6',
-    title: 'Demystifying PDF Passwords and Zero-Knowledge Encryption',
+    title: 'PDF Passwords and ClickPDF Protection: How They Differ',
     slug: 'demystifying-pdf-passwords-encryption',
     category: 'Security Architecture',
     date: 'April 08, 2026',
     readTime: '5 min read',
-    author: 'Khurram Shah, Cryptography Analyst',
+    author: 'ClickPDF Editorial Team',
     coverImage: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80',
-    excerpt: 'Understand how AES-256 client-side cryptography protects confidential financial and legal files without relying on server-side master keys.',
-    content: `Protecting sensitive financial forecasts or private agreements requires understanding how PDF encryption actually works. Many people assume all password protection is identical, but the underlying mechanism makes a tremendous difference.
+    excerpt: 'ClickPDF Protect encrypts PDF bytes in the browser and saves them in a ClickPDF-specific wrapper, not standard PDF password encryption.',
+    content: `PDF applications implement password protection in different ways. ClickPDF Protect does not add a standard PDF open password. It encrypts the original PDF bytes with AES-256-GCM in the browser and stores them in a ClickPDF-specific wrapper.
 
-Standard commercial encryption often relies on vendor servers to apply locks, meaning the service provider possesses master keys and temporary access to your unencrypted files. If that company experiences an internal breach or receives a subpoena, your documents could be exposed.
+The output includes a PDF cover page, but normal PDF readers cannot open the protected original contents. Use ClickPDF Unlock with the correct password to restore the original PDF. The default key derivation uses PBKDF2-SHA-256 with 100,000 iterations; security also depends on the password and the device.
 
-Browser-based encryption approaches security differently. When the supported tool protects a PDF using the browser's native Web Crypto standard, AES-256 processing runs in the browser using key-derivation rounds. The password and file are not sent to ClickPDF document-processing servers; the page may still request resources, ads, or enabled third-party services.
-
-The trade-off of true zero-knowledge protection is responsibility. Because there is no back door, forgotten passwords cannot be recovered through a reset link. When securing mission-critical files, pairing your password with a helpful contextual hint or storing it in a trusted password vault ensures authorized parties can always access the data.
-
-Browser-based encryption can reduce exposure to remote document processors, but it does not eliminate all security risks or guarantee compliance. Consider device security, password handling, page resources, and your organization's requirements.`
+The selected file and password are processed in the browser rather than sent to ClickPDF document-processing servers. The page may still request resources, ads, or enabled third-party services. ClickPDF cannot recover a forgotten password.`
   }
 ];
 

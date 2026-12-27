@@ -5,7 +5,7 @@ routepath: /how-to-combine-pdfs-for-a-college-assignment/
 category: Student Guides
 date: October 28, 2026
 dateModified: 2026-10-28
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: A practical guide to ordering, merging, and checking assignment PDFs before college submission.
 seotitle: How to Combine PDFs for a College Assignment | ClickPDF
 seodescription: Learn how to combine PDFs for a college assignment: order the cover page, references, and appendices, merge files, then review the PDF before submitting.

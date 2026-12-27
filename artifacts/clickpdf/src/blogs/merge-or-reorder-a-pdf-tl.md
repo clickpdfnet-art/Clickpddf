@@ -8,7 +8,7 @@ routepath: /blog/pagsamahin-o-isaayos-pdf-tl/
 category: Produktibidad
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Alamin kung kailan pagsasamahin ang magkakahiwalay na PDF at kung kailan babaguhin ang ayos ng mga pahina sa iisang PDF.
 seotitle: Pagsamahin o Ayusin ang PDF? | ClickPDF
 seodescription: Alamin ang pagkakaiba ng pagsasama ng magkakahiwalay na PDF at pagbabago ng ayos ng pahina sa iisang file, at suriin ang resulta bago ibahagi.

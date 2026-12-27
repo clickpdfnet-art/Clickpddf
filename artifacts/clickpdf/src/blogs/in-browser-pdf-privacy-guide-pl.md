@@ -8,8 +8,7 @@ category: Prywatność i bezpieczeństwo
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: Dowiedz się, jak obsługiwane narzędzia ClickPDF przetwarzają pliki w przeglądarce, jakie są ograniczenia tego rozwiązania i dlaczego zasoby strony mogą nadal korzystać z sieci.
 seoTitle: Dlaczego przetwarzanie ClickPDF w przeglądarce jest bezpiecz

@@ -8,7 +8,7 @@ category: طلباء کے لیے گائیڈز
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 منٹ
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: اپنے فون پر ہاتھ سے لکھے ہوئے اسائنمنٹ کی تصاویر کو ایک قابلِ مطالعہ پی ڈی ایف میں ضم کریں۔ صفحات کی ترتیب درست کریں، وضاحت چیک کریں، اور یونیورسٹی میں جمع کروانے کے لیے فائل تیار کریں۔
 seoTitle: موبائل پر ہاتھ سے لکھے گئے اسائنمنٹ کی تصاویر کو پی ڈی ایف م

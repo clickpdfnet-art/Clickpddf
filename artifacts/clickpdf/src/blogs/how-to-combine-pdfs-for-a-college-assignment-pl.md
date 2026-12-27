@@ -9,7 +9,7 @@ category: Poradniki dla studentów
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Ułóż stronę tytułową, pracę, bibliografię i załączniki, połącz pliki PDF i sprawdź dokument przed oddaniem.
 seotitle: Jak połączyć pliki PDF do pracy na studia | ClickPDF
 seodescription: Dowiedz się, jak połączyć PDF-y do pracy na studia, uporządkować stronę tytułową i bibliografię oraz sprawdzić plik przed oddaniem.

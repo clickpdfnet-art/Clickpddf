@@ -9,7 +9,7 @@ category: 学生指南
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: 按顺序整理封面、作业、参考文献和附录，合并 PDF 后再检查最终文件。
 seotitle: 如何为大学作业合并 PDF 文件并检查提交内容 | ClickPDF
 seodescription: 了解如何为大学作业合并 PDF，并按顺序排列封面、正文、参考文献和附录。提交前检查页面是否齐全、内容是否清晰，并确认文件符合学校的大小与格式要求。若文件超过限制，可考虑压缩，压缩后再次检查文字、图表和手写内容是否清楚，并按课程要求选择提交格式。

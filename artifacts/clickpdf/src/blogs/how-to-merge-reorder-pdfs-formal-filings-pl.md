@@ -8,7 +8,7 @@ category: Produktywność
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: Przewodnik krok po kroku, jak łączyć wielostronicowe umowy, załączniki i dokumenty tożsamości w jednolite, profesjonalne wnioski spełniające surowe wymagania urzędowe.
 seoTitle: Łączenie plików PDF dla wiz, sądów i podatków | ClickPDF

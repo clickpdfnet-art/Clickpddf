@@ -27,7 +27,7 @@
       "readTime": "{minutes} min read · Knowledge Base",
       "closeModal": "Close",
       "technicalHighlights": "Technical Highlights & Guarantees",
-      "privacyNote": "100% Client-Side In-Browser Execution · Zero Server Telemetry · ISO 32000 Compliant",
+      "privacyNote": "Supported files are processed in-browser · Page network requests may still occur",
       "copied": "Copied!",
       "copyAnswer": "Copy Answer",
       "closeArticle": "Close Article"
@@ -55,7 +55,7 @@
       "noMatchDescription": "مختلف تلاش کی اصطلاحات آزمائیں جیسے اپ لوڈ، رازداری، یا محفوظ۔",
       "noMatchTitle": "کوئی مماثل سوال نہیں ملا",
       "officialDocumentation": "آفیشل ClickPDF دستاویزات اور جوابات",
-      "privacyNote": "100% کلائنٹ سائیڈ ان-براؤزر ایگزیکیوشن · زیرو سرور ٹیلی میٹری · ISO 32000 کے مطابق",
+      "privacyNote": "معاونت یافتہ فائلیں براؤزر میں پروسیس ہوتی ہیں · صفحے کی نیٹ ورک درخواستیں پھر بھی ہو سکتی ہیں",
       "readFullPage": "پورا صفحہ پڑھیں",
       "readMore": "مزید پڑھیں",
       "readTime": "{minutes} منٹ کا مطالعہ · نالج بیس",
@@ -128,36 +128,6 @@
           "سخت RAM ڈیٹا آئسولیشن",
           "صفر انتظار کی قطاروں کے ساتھ فوری پروسیسنگ"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "کیا ترمیم شدہ پی ڈی ایف اعلیٰ معیار کو برقرار رکھیں گے اور ایڈوب ایکروبیٹ میں کام کریں گے؟",
-        "answer": "بالکل۔ ClickPDF پی ڈی ایف دستاویزات کے لیے بین الاقوامی معیار ISO 32000 کی سختی سے تعمیل کرتا ہے۔ ویکٹر شکلیں، ایمبیڈڈ فونٹس، امیج ریزولوشنز، بک مارکس، اور فارم کے ڈھانچے کرکرا رہتے ہیں اور Adobe Acrobat Reader، macOS Preview، موبائل پی ڈی ایف ویورز، اور کمرشل پرنٹ ڈرائیورز کے ساتھ مکمل طور پر مطابقت رکھتے ہیں۔",
-        "categoryLabel": "معیار اور کوالٹی",
-        "highlights": [
-          "سخت ISO 32000 پی ڈی ایف معیار کی تعمیل",
-          "ویکٹر فونٹس اور ہائی ریزولوشن امیجز کو محفوظ رکھتا ہے",
-          "Adobe Acrobat اور تمام معیاری پی ڈی ایف ریڈرز کے ساتھ 100% مطابقت"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "کلائنٹ سائیڈ پی ڈی ایف انکرپشن اور پاس ورڈ پروٹیکشن کیسے کام کرتی ہے؟",
-        "answer": "پاس ورڈ پروٹیکشن لاگو کرتے وقت، ClickPDF آپ کے براؤزر کے بلٹ ان Web Crypto API کا استعمال کرتے ہوئے معیاری پی ڈی ایف کریپٹوگرافک سائفرز کا استعمال کرتا ہے۔ انکرپشن کیز آپ کے ڈیوائس کی میموری میں عارضی طور پر تیار اور لاگو کی جاتی ہیں، جس کا مطلب ہے کہ نہ تو ClickPDF اور نہ ہی کسی درمیانی شخص کے پاس کوئی ماسٹر کی، بیک ڈور، یا ریکوری تک رسائی ہے۔",
-        "categoryLabel": "رازداری اور سیکورٹی",
-        "highlights": [
-          "معیاری کریپٹوگرافک سائفر جنریشن",
-          "کوئی بیک ڈور یا بیرونی کلیدی ذخیرہ نہیں",
-          "فائل جنریشن سے پہلے مقامی طور پر پاس ورڈ لاگو کیا جاتا ہے"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "کون سے ڈیوائسز اور ویب براؤزرز ClickPDF کے ذریعے مکمل طور پر معاون ہیں؟",
-        "answer": "ClickPDF گوگل کروم، موزیلا فائر فاکس، ایپل سفاری، مائیکروسافٹ ایج، بریو، اور اوپیرا سمیت تمام جدید ویب براؤزرز پر بغیر کسی رکاوٹ کے کام کرتا ہے۔ یہ ڈیسک ٹاپ کمپیوٹرز، لیپ ٹاپس، آئی پیڈز، ٹیبلٹس، اور اسمارٹ فونز کے لیے بہتر بنایا گیا ہے، جو ونڈوز، میک او ایس، لینکس، اینڈرائیڈ، اور آئی او ایس پر بغیر کسی سافٹ ویئر کی تنصیب کے تیز، نجی دستاویز کی ایڈیٹنگ کو فعال کرتا ہے۔",
-        "categoryLabel": "مطابقت اور ڈیوائسز",
-        "highlights": [
-          "کروم، سفاری، فائر فاکس، ایج اور بریو کے ساتھ مطابقت پذیر",
-          "ڈیسک ٹاپ، ٹیبلٹ اور موبائل پر مکمل ریسپانسیو",
-          "ونڈوز، میک او ایس، لینکس، آئی او ایس اور اینڈرائیڈ پر چلتا ہے"
-        ]
       }
     }
   },
@@ -182,7 +152,7 @@
       "noMatchDescription": "विभिन्न खोज शब्दों को आज़माएं जैसे अपलोड, गोपनीयता, या सुरक्षित।",
       "noMatchTitle": "कोई मेल खाने वाले प्रश्न नहीं मिले",
       "officialDocumentation": "आधिकारिक ClickPDF दस्तावेज़ और उत्तर",
-      "privacyNote": "100% क्लाइंट-साइड इन-ब्राउज़र निष्पादन · शून्य सर्वर टेलीमेट्री · ISO 32000 अनुरूप",
+      "privacyNote": "समर्थित फ़ाइलें ब्राउज़र में प्रोसेस होती हैं · पेज के नेटवर्क अनुरोध फिर भी हो सकते हैं",
       "readFullPage": "पूरा पृष्ठ पढ़ें",
       "readMore": "और पढ़ें",
       "readTime": "{minutes} मिनट का पढ़ना · नॉलेज बेस",
@@ -255,36 +225,6 @@
           "सख्त RAM डेटा आइसोलेशन",
           "शून्य प्रतीक्षा कतारों के साथ तत्काल प्रसंस्करण"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "क्या संशोधित पीडीएफ उच्च गुणवत्ता बनाए रखेंगे और एडोब एक्रोबेट में काम करेंगे?",
-        "answer": "बिल्कुल। ClickPDF पीडीएफ दस्तावेजों के लिए अंतरराष्ट्रीय मानक ISO 32000 का सख्ती से पालन करता है। वेक्टर आकार, एम्बेडेड फोंट, छवि रिज़ॉल्यूशन, बुकमार्क और फॉर्म संरचनाएं स्पष्ट रहती हैं और Adobe Acrobat Reader, macOS Preview, मोबाइल पीडीएफ व्यूअर और वाणिज्यिक प्रिंट ड्राइवरों के साथ पूरी तरह से संगत हैं।",
-        "categoryLabel": "मानक और गुणवत्ता",
-        "highlights": [
-          "सख्त ISO 32000 पीडीएफ मानक अनुपालन",
-          "वेक्टर फोंट और उच्च-रिज़ॉल्यूशन छवियों को संरक्षित करता है",
-          "Adobe Acrobat और सभी मानक पीडीएफ रीडर के साथ 100% संगत"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "क्लाइंट-साइड पीडीएफ एन्क्रिप्शन और पासवर्ड सुरक्षा कैसे काम करती है?",
-        "answer": "पासवर्ड सुरक्षा लागू करते समय, ClickPDF आपके ब्राउज़र के इन-बिल्ट Web Crypto API का उपयोग करके मानक पीडीएफ क्रिप्टोग्राफिक सिफर का उपयोग करता है। एन्क्रिप्शन कुंजियाँ आपके डिवाइस की मेमोरी में अस्थायी रूप से उत्पन्न और लागू की जाती हैं, जिसका अर्थ है कि न तो ClickPDF और न ही किसी मध्यस्थ के पास कोई मास्टर कुंजी, बैकडोर या रिकवरी एक्सेस है।",
-        "categoryLabel": "गोपनीयता और सुरक्षा",
-        "highlights": [
-          "मानक क्रिप्टोग्राफिक सिफर पीढ़ी",
-          "कोई बैकडोर या बाहरी कुंजी रिपॉजिटरी नहीं",
-          "फ़ाइल निर्माण से पहले पासवर्ड स्थानीय रूप से लागू किया गया"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "कौन से डिवाइस और वेब ब्राउज़र ClickPDF द्वारा पूरी तरह समर्थित हैं?",
-        "answer": "ClickPDF Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave और Opera सहित सभी आधुनिक वेब ब्राउज़रों पर निर्बाध रूप से काम करता है। इसे डेस्कटॉप कंप्यूटर, लैपटॉप, iPads, टैबलेट और स्मार्टफोन के लिए अनुकूलित किया गया है, जो विंडोज़, macOS, लिनक्स, एंड्रॉइड और iOS पर बिना किसी सॉफ़्टवेयर इंस्टॉलेशन के तेज़, निजी दस्तावेज़ संपादन को सक्षम बनाता है।",
-        "categoryLabel": "अनुकूलता और उपकरण",
-        "highlights": [
-          "Chrome, Safari, Firefox, Edge और Brave के साथ संगत",
-          "डेस्कटॉप, टैबलेट और मोबाइल पर पूरी तरह से उत्तरदायी",
-          "विंडोज़, macOS, लिनक्स, iOS और एंड्रॉइड पर चलता है"
-        ]
       }
     }
   },
@@ -309,7 +249,7 @@
       "noMatchDescription": "جرب مصطلحات بحث مختلفة مثل تحميل، خصوصية، أو آمن.",
       "noMatchTitle": "لم يتم العثور على أسئلة مطابقة",
       "officialDocumentation": "وثائق وإجابات ClickPDF الرسمية",
-      "privacyNote": "تنفيذ بنسبة 100% داخل المتصفح من جهة العميل · صفر قياس عن بعد للخادم · متوافق مع ISO 32000",
+      "privacyNote": "تُعالج الملفات المدعومة في المتصفح · وقد تظل الصفحة تجري طلبات عبر الشبكة",
       "readFullPage": "قراءة الصفحة كاملة",
       "readMore": "اقرأ المزيد",
       "readTime": "{minutes} دقيقة قراءة · قاعدة المعرفة",
@@ -382,36 +322,6 @@
           "عزل صارم لبيانات RAM",
           "معالجة فورية بدون طوابير انتظار"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "هل ستحافظ ملفات PDF المعدلة على جودة عالية وتعمل في Adobe Acrobat؟",
-        "answer": "بالتأكيد. تلتزم ClickPDF بصرامة بالمعيار الدولي ISO 32000 لوثائق PDF. تظل الأشكال المتجهة والخطوط المضمنة ودقة الصور والإشارات المرجعية وهياكل النماذج واضحة ومتوافقة تماماً مع Adobe Acrobat Reader وmacOS Preview وعارضي ملفات PDF على الأجهزة المحمولة وبرامج تشغيل الطباعة التجارية.",
-        "categoryLabel": "المعايير والجودة",
-        "highlights": [
-          "الامتثال الصارم لمعيار ISO 32000 لـ PDF",
-          "يحافظ على الخطوط المتجهة والصور عالية الدقة",
-          "متوافق بنسبة 100% مع Adobe Acrobat وجميع قارئات PDF القياسية"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "كيف يعمل تشفير ملفات PDF وحماية كلمة المرور من جهة العميل؟",
-        "answer": "عند تطبيق حماية كلمة المرور، تستخدم ClickPDF تشفيرات PDF التشفيرية القياسية باستخدام واجهة برمجة تطبيقات Web Crypto المدمجة في متصفحك. يتم إنشاء مفاتيح التشفير وتطبيقها بشكل مؤقت في ذاكرة جهازك، مما يعني أنه لا يوجد لدى ClickPDF أو أي وسيط أي مفتاح رئيسي أو باب خلفي أو وصول للاسترداد.",
-        "categoryLabel": "الخصوصية والأمان",
-        "highlights": [
-          "توليد تشفير قياسي",
-          "لا توجد أبواب خلفية أو مستودعات مفاتيح خارجية",
-          "يتم تطبيق كلمة المرور محلياً قبل إنشاء الملف"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "ما هي الأجهزة ومتصفحات الويب المدعومة بالكامل بواسطة ClickPDF؟",
-        "answer": "تعمل ClickPDF بسلاسة عبر جميع متصفحات الويب الحديثة بما في ذلك Google Chrome وMozilla Firefox وApple Safari وMicrosoft Edge وBrave وOpera. تم تحسينها لأجهزة الكمبيوتر المكتبية وأجهزة الكمبيوتر المحمولة وiPads والأجهزة اللوحية والهواتف الذكية، مما يتيح تحرير المستندات بشكل سريع وخاص على Windows وmacOS وLinux وAndroid وiOS دون الحاجة إلى تثبيت أي برامج.",
-        "categoryLabel": "التوافق والأجهزة",
-        "highlights": [
-          "متوافق مع Chrome وSafari وFirefox وEdge وBrave",
-          "متجاوب بالكامل على سطح المكتب والأجهزة اللوحية والهواتف المحمولة",
-          "يعمل على Windows وmacOS وLinux وiOS وAndroid"
-        ]
       }
     }
   },
@@ -436,7 +346,7 @@
       "noMatchDescription": "尝试其他搜索词，例如上传、隐私或安全。",
       "noMatchTitle": "未找到匹配的问题",
       "officialDocumentation": "官方 ClickPDF 文档与解答",
-      "privacyNote": "100% 客户端浏览器内执行 · 零服务器遥测 · 符合 ISO 32000 标准",
+      "privacyNote": "受支持的文件在浏览器中处理 · 网页仍可能发出网络请求",
       "readFullPage": "阅读全文",
       "readMore": "阅读更多",
       "readTime": "{minutes} 分钟阅读 · 知识库",
@@ -509,36 +419,6 @@
           "严格的 RAM 数据隔离",
           "即时处理，零等待队列"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "修改后的 PDF 能否保持高质量并与 Adobe Acrobat 兼容？",
-        "answer": "绝对可以。ClickPDF 严格遵守 PDF 文档的国际 ISO 32000 标准。矢量形状、嵌入字体、图像分辨率、书签和表单结构都能保持清晰，并与 Adobe Acrobat Reader、macOS Preview、移动 PDF 查看器和商用打印驱动程序完全兼容。",
-        "categoryLabel": "标准与质量",
-        "highlights": [
-          "严格遵守 ISO 32000 PDF 标准",
-          "保留矢量字体和高分辨率图像",
-          "与 Adobe Acrobat 及所有标准 PDF 阅读器 100% 兼容"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "客户端 PDF 加密和密码保护是如何工作的？",
-        "answer": "应用密码保护时，ClickPDF 会使用您浏览器内置的 Web Crypto API 采用标准的 PDF 加密密码技术。加密密钥在您设备的内存中临时生成并应用，这意味着 ClickPDF 或任何中介机构都没有主密钥、后门或恢复访问权限。",
-        "categoryLabel": "隐私与安全",
-        "highlights": [
-          "标准加密密码生成",
-          "无后门或外部密钥库",
-          "密码在文件生成前在本地应用"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "ClickPDF 完全支持哪些设备和 Web 浏览器？",
-        "answer": "ClickPDF 可在所有现代 Web 浏览器上无缝运行，包括 Google Chrome、Mozilla Firefox、Apple Safari、Microsoft Edge、Brave 和 Opera。它针对台式机、笔记本电脑、iPad、平板电脑和智能手机进行了优化，无需安装任何软件即可在 Windows、macOS、Linux、Android 和 iOS 上实现快速、私密的文档编辑。",
-        "categoryLabel": "兼容性与设备",
-        "highlights": [
-          "兼容 Chrome、Safari、Firefox、Edge 和 Brave",
-          "在台式机、平板电脑和手机上完全响应",
-          "可在 Windows、macOS、Linux、iOS 和 Android 上运行"
-        ]
       }
     }
   },
@@ -563,7 +443,7 @@
       "noMatchDescription": "アップロード、プライバシー、安全などの別の検索語を試してください。",
       "noMatchTitle": "一致する質問が見つかりません",
       "officialDocumentation": "公式ClickPDFドキュメントと回答",
-      "privacyNote": "100%クライアントサイドのブラウザ内実行 · サーバーテレメトリゼロ · ISO 32000準拠",
+      "privacyNote": "対応ファイルはブラウザ内で処理 · ページは通信を行う場合があります",
       "readFullPage": "フルページを読む",
       "readMore": "もっと読む",
       "readTime": "{minutes}分で読めます · ナレッジベース",
@@ -636,36 +516,6 @@
           "厳格なRAMデータ分離",
           "待ち行列なしの即時処理"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "編集後のPDFは高品質を維持し、Adobe Acrobatで動作しますか？",
-        "answer": "もちろんです。ClickPDFは、PDFドキュメントの国際規格であるISO 32000に厳格に準拠しています。ベクター図形、埋め込みフォント、画像解像度、ブックマーク、フォーム構造は鮮明に保たれ、Adobe Acrobat Reader、macOS Preview、モバイル用PDFビューア、商用プリントドライバと完全に互換性があります。",
-        "categoryLabel": "標準と品質",
-        "highlights": [
-          "ISO 32000 PDF規格への厳格な準拠",
-          "ベクターフォントと高解像度画像を維持",
-          "Adobe Acrobatおよびすべての標準的なPDFリーダーと100%互換"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "クライアントサイドでのPDF暗号化とパスワード保護はどのように機能しますか？",
-        "answer": "パスワード保護を適用する際、ClickPDFはブラウザ内蔵のWeb Crypto APIを使用して標準のPDF暗号化方式を採用しています。暗号化キーはデバイスのメモリ内で一時的に生成・適用されるため、ClickPDFや第三者がマスターキーやバックドア、復旧アクセス権を持つことはありません。",
-        "categoryLabel": "プライバシーとセキュリティ",
-        "highlights": [
-          "標準的な暗号化方式の生成",
-          "バックドアや外部キーリポジトリは一切なし",
-          "ファイル生成前にパスワードをローカルで適用"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "どのデバイスやWebブラウザがClickPDFで完全にサポートされていますか？",
-        "answer": "ClickPDFは、Google Chrome、Mozilla Firefox、Apple Safari、Microsoft Edge、Brave、Operaなど、すべての最新Webブラウザでシームレスに動作します。デスクトップPC、ノートPC、iPad、タブレット、スマートフォン向けに最適化されており、ソフトウェアのインストール不要で、Windows、macOS、Linux、Android、iOS上で高速かつプライベートなドキュメント編集が可能です。",
-        "categoryLabel": "互換性とデバイス",
-        "highlights": [
-          "Chrome、Safari、Firefox、Edge、Braveに対応",
-          "デスクトップ、タブレット、モバイルで完全レスポンシブ",
-          "Windows、macOS、Linux、iOS、Androidで動作"
-        ]
       }
     }
   },
@@ -690,7 +540,7 @@
       "noMatchDescription": "Subukan ang ibang mga search term gaya ng upload, privacy, o safe.",
       "noMatchTitle": "Walang nakitang tugmang tanong",
       "officialDocumentation": "Opisyal na Dokumentasyon at Sagot ng ClickPDF",
-      "privacyNote": "100% Client-Side In-Browser Execution · Zero Server Telemetry · ISO 32000 Compliant",
+      "privacyNote": "Pinoproseso sa browser ang mga suportadong file · Maaari pa ring magkaroon ng network request ang page",
       "readFullPage": "Basahin ang buong pahina",
       "readMore": "Magbasa Pa",
       "readTime": "{minutes} min read · Knowledge Base",
@@ -763,36 +613,6 @@
           "Mahigpit na RAM data isolation",
           "Instant processing na may zero wait queues"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Ang mga binagong PDF ba ay mananatiling mataas ang kalidad at gagana sa Adobe Acrobat?",
-        "answer": "Siyempre. Ang ClickPDF ay mahigpit na sumusunod sa internasyonal na pamantayang ISO 32000 para sa mga PDF document. Ang mga vector shape, embedded font, resolution ng imahe, bookmark, at istruktura ng form ay nananatiling malinaw at ganap na compatible sa Adobe Acrobat Reader, macOS Preview, mga mobile PDF viewer, at mga commercial print driver.",
-        "categoryLabel": "Pamantayan at Kalidad",
-        "highlights": [
-          "Mahigpit na pagsunod sa pamantayang ISO 32000 PDF",
-          "Pinapanatili ang mga vector font at high-resolution na imahe",
-          "100% compatible sa Adobe Acrobat at lahat ng standard na PDF reader"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Paano gumagana ang client-side PDF encryption at password protection?",
-        "answer": "Kapag naglalapat ng password protection, gumagamit ang ClickPDF ng mga standard na PDF cryptographic cipher gamit ang built-in na Web Crypto API ng iyong browser. Ang mga encryption key ay pansamantalang nililikha at inilalapat sa memory ng iyong device, na nangangahulugang walang master key, backdoor, o recovery access ang ClickPDF o sinumang intermediary.",
-        "categoryLabel": "Privacy at Seguridad",
-        "highlights": [
-          "Standard na paglikha ng cryptographic cipher",
-          "Walang mga backdoor o external key repository",
-          "Inilalapat ang password nang lokal bago ang file generation"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Anong mga device at web browser ang ganap na suportado ng ClickPDF?",
-        "answer": "Ang ClickPDF ay gumagana nang walang aberya sa lahat ng modernong web browser kabilang ang Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave, at Opera. Ito ay optimized para sa mga desktop computer, laptop, iPad, tablet, at smartphone, na nagbibigay-daan sa mabilis at pribadong pag-edit ng dokumento sa Windows, macOS, Linux, Android, at iOS nang walang kinakailangang pag-install ng software.",
-        "categoryLabel": "Compatibility at Devices",
-        "highlights": [
-          "Compatible sa Chrome, Safari, Firefox, Edge at Brave",
-          "Fully responsive sa Desktop, Tablet, at Mobile",
-          "Gumagana sa Windows, macOS, Linux, iOS at Android"
-        ]
       }
     }
   },
@@ -817,7 +637,7 @@
       "noMatchDescription": "Versuchen Sie andere Suchbegriffe wie Upload, Datenschutz oder sicher.",
       "noMatchTitle": "Keine passenden Fragen gefunden",
       "officialDocumentation": "Offizielle ClickPDF-Dokumentation & Antworten",
-      "privacyNote": "100% clientseitige In-Browser-Ausführung · Null Server-Telemetrie · ISO 32000 konform",
+      "privacyNote": "Unterstützte Dateien werden im Browser verarbeitet · Seitenanfragen können trotzdem auftreten",
       "readFullPage": "Vollständige Seite lesen",
       "readMore": "Mehr lesen",
       "readTime": "{minutes} Min. Lesezeit · Wissensdatenbank",
@@ -890,36 +710,6 @@
           "Strikte RAM-Datenisolierung",
           "Sofortige Verarbeitung ohne Warteschlangen"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Behalten bearbeitete PDFs ihre hohe Qualität und funktionieren sie in Adobe Acrobat?",
-        "answer": "Absolut. ClickPDF hält sich strikt an den internationalen Standard ISO 32000 für PDF-Dokumente. Vektorformen, eingebettete Schriftarten, Bildauflösungen, Lesezeichen und Formularstrukturen bleiben gestochen scharf und sind vollständig kompatibel mit Adobe Acrobat Reader, macOS Preview, mobilen PDF-Viewern und kommerziellen Druckertreibern.",
-        "categoryLabel": "Standard & Qualität",
-        "highlights": [
-          "Strikte Einhaltung des ISO 32000 PDF-Standards",
-          "Bewahrt Vektorschriften und hochauflösende Bilder",
-          "100% kompatibel mit Adobe Acrobat und allen Standard-PDF-Readern"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Wie funktioniert die clientseitige PDF-Verschlüsselung und der Passwortschutz?",
-        "answer": "Beim Anwenden eines Passwortschutzes verwendet ClickPDF standardmäßige kryptografische PDF-Chiffren unter Nutzung der in Ihren Browser integrierten Web Crypto API. Die Verschlüsselungsschlüssel werden temporär im Speicher Ihres Geräts generiert und angewendet, was bedeutet, dass weder ClickPDF noch ein Vermittler über einen Hauptschlüssel, eine Hintertür oder Zugriff zur Wiederherstellung verfügen.",
-        "categoryLabel": "Datenschutz & Sicherheit",
-        "highlights": [
-          "Generierung standardisierter kryptografischer Chiffren",
-          "Keine Hintertüren oder externen Schlüsselspeicher",
-          "Passwort wird lokal vor der Dateigenerierung angewendet"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Welche Geräte und Webbrowser werden von ClickPDF vollständig unterstützt?",
-        "answer": "ClickPDF funktioniert nahtlos in allen modernen Webbrowsern, einschließlich Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave und Opera. Es ist für Desktop-Computer, Laptops, iPads, Tablets und Smartphones optimiert und ermöglicht schnelle, private Dokumentenbearbeitung unter Windows, macOS, Linux, Android und iOS ohne die Notwendigkeit einer Softwareinstallation.",
-        "categoryLabel": "Kompatibilität & Geräte",
-        "highlights": [
-          "Kompatibel mit Chrome, Safari, Firefox, Edge & Brave",
-          "Vollständig responsiv auf Desktop, Tablet und Mobilgeräten",
-          "Läuft auf Windows, macOS, Linux, iOS & Android"
-        ]
       }
     }
   },
@@ -944,7 +734,7 @@
       "noMatchDescription": "Essayez différents termes de recherche comme upload, confidentialité ou sûr.",
       "noMatchTitle": "Aucune question correspondante trouvée",
       "officialDocumentation": "Documentation & Réponses officielles ClickPDF",
-      "privacyNote": "Exécution 100% côté client dans le navigateur · Zéro télémétrie serveur · Conforme à la norme ISO 32000",
+      "privacyNote": "Les fichiers compatibles sont traités dans le navigateur · La page peut encore effectuer des requêtes réseau",
       "readFullPage": "Lire la page complète",
       "readMore": "Lire la suite",
       "readTime": "{minutes} min de lecture · Base de connaissances",
@@ -1017,36 +807,6 @@
           "Isolation stricte des données RAM",
           "Traitement instantané sans files d'attente"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Les PDF modifiés conserveront-ils une haute qualité et fonctionneront-ils dans Adobe Acrobat ?",
-        "answer": "Absolument. ClickPDF respecte strictement la norme internationale ISO 32000 pour les documents PDF. Les formes vectorielles, les polices intégrées, la résolution des images, les signets et les structures de formulaire restent nets et entièrement compatibles avec Adobe Acrobat Reader, macOS Preview, les lecteurs PDF mobiles et les pilotes d'impression commerciaux.",
-        "categoryLabel": "Standard et Qualité",
-        "highlights": [
-          "Strict respect de la norme PDF ISO 32000",
-          "Préserve les polices vectorielles et les images haute résolution",
-          "100% compatible avec Adobe Acrobat et tous les lecteurs PDF standard"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Comment fonctionnent le chiffrement PDF côté client et la protection par mot de passe ?",
-        "answer": "Lors de l'application d'une protection par mot de passe, ClickPDF utilise des chiffrements cryptographiques PDF standard via l'API Web Crypto intégrée à votre navigateur. Les clés de chiffrement sont générées et appliquées temporairement dans la mémoire de votre appareil, ce qui signifie que ni ClickPDF ni aucun intermédiaire ne dispose de clé maîtresse, de porte dérobée ou d'accès de récupération.",
-        "categoryLabel": "Confidentialité et Sécurité",
-        "highlights": [
-          "Génération de chiffrements cryptographiques standard",
-          "Aucune porte dérobée ni référentiel de clés externe",
-          "Mot de passe appliqué localement avant la génération du fichier"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Quels appareils et navigateurs Web sont entièrement pris en charge par ClickPDF ?",
-        "answer": "ClickPDF fonctionne de manière transparente sur tous les navigateurs Web modernes, y compris Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave et Opera. Il est optimisé pour les ordinateurs de bureau, les ordinateurs portables, les iPad, les tablettes et les smartphones, permettant une édition de documents rapide et privée sous Windows, macOS, Linux, Android et iOS sans aucune installation de logiciel.",
-        "categoryLabel": "Compatibilité et Appareils",
-        "highlights": [
-          "Compatible avec Chrome, Safari, Firefox, Edge et Brave",
-          "Entièrement responsive sur ordinateur, tablette et mobile",
-          "Fonctionne sur Windows, macOS, Linux, iOS et Android"
-        ]
       }
     }
   },
@@ -1071,7 +831,7 @@
       "noMatchDescription": "Pruebe diferentes términos de búsqueda como upload, privacidad o seguro.",
       "noMatchTitle": "No se encontraron preguntas coincidentes",
       "officialDocumentation": "Documentación y respuestas oficiales de ClickPDF",
-      "privacyNote": "Ejecución 100% en el navegador (lado cliente) · Cero telemetría de servidor · Cumple con ISO 32000",
+      "privacyNote": "Los archivos compatibles se procesan en el navegador · La página aún puede hacer solicitudes de red",
       "readFullPage": "Leer página completa",
       "readMore": "Leer más",
       "readTime": "{minutes} min de lectura · Base de conocimientos",
@@ -1144,36 +904,6 @@
           "Aislamiento estricto de datos en RAM",
           "Procesamiento instantáneo sin colas de espera"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "¿Los PDF modificados mantendrán una alta calidad y funcionarán en Adobe Acrobat?",
-        "answer": "Absolutamente. ClickPDF cumple estrictamente con el estándar internacional ISO 32000 para documentos PDF. Las formas vectoriales, las fuentes integradas, la resolución de las imágenes, los marcadores y las estructuras de formulario permanecen nítidos y son totalmente compatibles con Adobe Acrobat Reader, macOS Preview, visores de PDF móviles y controladores de impresión comerciales.",
-        "categoryLabel": "Estándar y Calidad",
-        "highlights": [
-          "Cumplimiento estricto del estándar PDF ISO 32000",
-          "Preserva fuentes vectoriales e imágenes de alta resolución",
-          "100% compatible con Adobe Acrobat y todos los lectores PDF estándar"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "¿Cómo funciona el cifrado de PDF y la protección con contraseña del lado del cliente?",
-        "answer": "Al aplicar protección con contraseña, ClickPDF emplea cifrados criptográficos PDF estándar utilizando la API Web Crypto integrada en su navegador. Las claves de cifrado se generan y aplican de forma temporal en la memoria de su dispositivo, lo que significa que ni ClickPDF ni ningún intermediario tiene una clave maestra, puerta trasera o acceso de recuperación.",
-        "categoryLabel": "Privacidad y Seguridad",
-        "highlights": [
-          "Generación de cifrados criptográficos estándar",
-          "Sin puertas traseras ni repositorios de claves externos",
-          "La contraseña se aplica localmente antes de la generación del archivo"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "¿Qué dispositivos y navegadores web son totalmente compatibles con ClickPDF?",
-        "answer": "ClickPDF funciona a la perfección en todos los navegadores web modernos, incluidos Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave y Opera. Está optimizado para ordenadores de escritorio, portátiles, iPads, tabletas y teléfonos inteligentes, lo que permite una edición de documentos rápida y privada en Windows, macOS, Linux, Android e iOS sin necesidad de instalar software.",
-        "categoryLabel": "Compatibilidad y Dispositivos",
-        "highlights": [
-          "Compatible con Chrome, Safari, Firefox, Edge y Brave",
-          "Totalmente adaptable en escritorio, tableta y móvil",
-          "Funciona en Windows, macOS, Linux, iOS y Android"
-        ]
       }
     }
   },
@@ -1198,7 +928,7 @@
       "noMatchDescription": "Prova diversi termini di ricerca come upload, privacy o sicuro.",
       "noMatchTitle": "Nessuna domanda corrispondente trovata",
       "officialDocumentation": "Documentazione e risposte ufficiali ClickPDF",
-      "privacyNote": "Esecuzione 100% lato client nel browser · Zero telemetria del server · Conforme allo standard ISO 32000",
+      "privacyNote": "I file supportati sono elaborati nel browser · La pagina può comunque effettuare richieste di rete",
       "readFullPage": "Leggi la pagina intera",
       "readMore": "Leggi altro",
       "readTime": "{minutes} min di lettura · Knowledge Base",
@@ -1271,36 +1001,6 @@
           "Rigoroso isolamento dei dati RAM",
           "Elaborazione immediata senza code di attesa"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "I PDF modificati manterranno un'alta qualità e funzioneranno in Adobe Acrobat?",
-        "answer": "Assolutamente sì. ClickPDF rispetta rigorosamente lo standard internazionale ISO 32000 per i documenti PDF. Le forme vettoriali, i caratteri incorporati, la risoluzione delle immagini, i segnalibri e le strutture dei moduli rimangono nitidi e sono completamente compatibili con Adobe Acrobat Reader, macOS Preview, i visualizzatori PDF mobili e i driver di stampa commerciali.",
-        "categoryLabel": "Standard e Qualità",
-        "highlights": [
-          "Rigorosa conformità allo standard PDF ISO 32000",
-          "Preserva i caratteri vettoriali e le immagini ad alta risoluzione",
-          "100% compatibile con Adobe Acrobat e tutti i lettori PDF standard"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Come funzionano la crittografia PDF lato client e la protezione tramite password?",
-        "answer": "Quando si applica la protezione tramite password, ClickPDF impiega crittografie PDF standard utilizzando l'API Web Crypto integrata nel browser. Le chiavi di crittografia vengono generate e applicate temporaneamente nella memoria del dispositivo, il che significa che né ClickPDF né alcun intermediario dispone di chiavi master, backdoor o accessi di ripristino.",
-        "categoryLabel": "Privacy e Sicurezza",
-        "highlights": [
-          "Generazione di crittografia standard",
-          "Nessuna backdoor o archivio di chiavi esterno",
-          "Password applicata localmente prima della generazione del file"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Quali dispositivi e browser web sono completamente supportati da ClickPDF?",
-        "answer": "ClickPDF funziona perfettamente su tutti i moderni browser web, inclusi Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave e Opera. È ottimizzato per computer desktop, laptop, iPad, tablet e smartphone, consentendo una modifica rapida e privata dei documenti su Windows, macOS, Linux, Android e iOS senza necessità di installazione di software.",
-        "categoryLabel": "Compatibilità e Dispositivi",
-        "highlights": [
-          "Compatibile con Chrome, Safari, Firefox, Edge e Brave",
-          "Completamente responsive su desktop, tablet e mobile",
-          "Funziona su Windows, macOS, Linux, iOS e Android"
-        ]
       }
     }
   },
@@ -1325,7 +1025,7 @@
       "noMatchDescription": "Prøv andre søkeord som opplasting, personvern eller sikker.",
       "noMatchTitle": "Ingen samsvarende spørsmål funnet",
       "officialDocumentation": "Offisiell ClickPDF-dokumentasjon og svar",
-      "privacyNote": "100 % klientbasert utførelse i nettleseren · Ingen servertelemetri · ISO 32000-kompatibel",
+      "privacyNote": "Filer som støttes, behandles i nettleseren · Siden kan fortsatt gjøre nettverksforespørsler",
       "readFullPage": "Les hele siden",
       "readMore": "Les mer",
       "readTime": "{minutes} min lesing · Kunnskapsbase",
@@ -1398,36 +1098,6 @@
           "Streng RAM-datisolering",
           "Umiddelbar behandling uten ventekøer"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Vil modifiserte PDF-er opprettholde høy kvalitet og fungere i Adobe Acrobat?",
-        "answer": "Absolutt. ClickPDF overholder strengt den internasjonale standarden ISO 32000 for PDF-dokumenter. Vektorformer, innebygde fonter, bildeoppløsninger, bokmerker og skjema-strukturer forblir skarpe og er fullt kompatible med Adobe Acrobat Reader, macOS Preview, mobile PDF-visere og kommersielle skriverdrivere.",
-        "categoryLabel": "Standard og Kvalitet",
-        "highlights": [
-          "Streng overholdelse av ISO 32000 PDF-standard",
-          "Bevarer vektorfonter og høyoppløselige bilder",
-          "100% kompatibel med Adobe Acrobat og alle standard PDF-lesere"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Hvordan fungerer klientside PDF-kryptering og passordbeskyttelse?",
-        "answer": "Når du bruker passordbeskyttelse, bruker ClickPDF standard PDF-kryptografiske chifre ved hjelp av nettleserens innebygde Web Crypto API. Krypteringsnøklene genereres og brukes midlertidig i enhetens minne, noe som betyr at verken ClickPDF eller noen tredjepart har hovednøkkel, bakdør eller tilgang til gjenoppretting.",
-        "categoryLabel": "Personvern og Sikkerhet",
-        "highlights": [
-          "Generering av standard kryptografiske chifre",
-          "Ingen bakdører eller eksterne nøkkelarkiver",
-          "Passord brukes lokalt før filgenerering"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Hvilke enheter og nettlesere støttes fullt ut av ClickPDF?",
-        "answer": "ClickPDF fungerer sømløst på alle moderne nettlesere, inkludert Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave og Opera. Det er optimalisert for stasjonære datamaskiner, bærbare datamaskiner, iPader, nettbrett og smarttelefoner, noe som muliggjør rask, privat dokumentredigering på Windows, macOS, Linux, Android og iOS uten behov for programvareinstallasjon.",
-        "categoryLabel": "Kompatibilitet og Enheter",
-        "highlights": [
-          "Kompatibel med Chrome, Safari, Firefox, Edge og Brave",
-          "Fullt responsiv på stasjonær, nettbrett og mobil",
-          "Kjører på Windows, macOS, Linux, iOS og Android"
-        ]
       }
     }
   },
@@ -1452,7 +1122,7 @@
       "noMatchDescription": "Tente termos de pesquisa diferentes, como upload, privacidade ou seguro.",
       "noMatchTitle": "Nenhuma pergunta correspondente encontrada",
       "officialDocumentation": "Documentação Oficial e Respostas do ClickPDF",
-      "privacyNote": "Execução 100% no lado do cliente no navegador · Zero telemetria de servidor · Em conformidade com ISO 32000",
+      "privacyNote": "Arquivos compatíveis são processados no navegador · A página ainda pode fazer solicitações de rede",
       "readFullPage": "Ler página completa",
       "readMore": "Leia mais",
       "readTime": "{minutes} min de leitura · Base de Conhecimento",
@@ -1525,36 +1195,6 @@
           "Isolamento estrito de dados de RAM",
           "Processamento instantâneo sem filas de espera"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Os PDFs modificados manterão alta qualidade e funcionarão no Adobe Acrobat?",
-        "answer": "Absolutamente. O ClickPDF cumpre rigorosamente o padrão internacional ISO 32000 para documentos PDF. Formas vetoriais, fontes incorporadas, resoluções de imagem, marcadores e estruturas de formulário permanecem nítidos e totalmente compatíveis com o Adobe Acrobat Reader, macOS Preview, visualizadores de PDF móveis e drivers de impressão comerciais.",
-        "categoryLabel": "Padrão e Qualidade",
-        "highlights": [
-          "Rigorosa conformidade com o padrão PDF ISO 32000",
-          "Preserva fontes vetoriais e imagens de alta resolução",
-          "100% compatível com o Adobe Acrobat e todos os leitores de PDF padrão"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Como funciona a criptografia de PDF e proteção por senha no lado do cliente?",
-        "answer": "Ao aplicar proteção por senha, o ClickPDF emprega cifras criptográficas de PDF padrão usando a API Web Crypto integrada ao seu navegador. As chaves de criptografia são geradas e aplicadas temporariamente na memória do seu dispositivo, o que significa que nem o ClickPDF nem qualquer intermediário possuem chaves mestras, backdoors ou acesso de recuperação.",
-        "categoryLabel": "Privacidade e Segurança",
-        "highlights": [
-          "Geração de cifras criptográficas padrão",
-          "Sem backdoors ou repositórios de chaves externos",
-          "Senha aplicada localmente antes da geração do arquivo"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Quais dispositivos e navegadores da web são totalmente suportados pelo ClickPDF?",
-        "answer": "O ClickPDF funciona perfeitamente em todos os navegadores da web modernos, incluindo Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave e Opera. É otimizado para computadores desktop, laptops, iPads, tablets e smartphones, permitindo a edição rápida e privada de documentos no Windows, macOS, Linux, Android e iOS sem a necessidade de instalação de software.",
-        "categoryLabel": "Compatibilidade e Dispositivos",
-        "highlights": [
-          "Compatível com Chrome, Safari, Firefox, Edge e Brave",
-          "Totalmente responsivo em desktops, tablets e celulares",
-          "Executa no Windows, macOS, Linux, iOS e Android"
-        ]
       }
     }
   },
@@ -1579,7 +1219,7 @@
       "noMatchDescription": "Попробуйте другие поисковые запросы, например: загрузка, конфиденциальность или безопасность.",
       "noMatchTitle": "Вопросы не найдены",
       "officialDocumentation": "Официальная документация и ответы ClickPDF",
-      "privacyNote": "100% выполнение на стороне клиента в браузере · Отсутствие телеметрии сервера · Соответствует ISO 32000",
+      "privacyNote": "Поддерживаемые файлы обрабатываются в браузере · Страница всё ещё может отправлять сетевые запросы",
       "readFullPage": "Читать всю страницу",
       "readMore": "Читать далее",
       "readTime": "{minutes} мин чтения · База знаний",
@@ -1652,36 +1292,6 @@
           "Строгая изоляция данных в RAM",
           "Мгновенная обработка без очередей ожидания"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Будут ли измененные PDF-файлы сохранять высокое качество и работать в Adobe Acrobat?",
-        "answer": "Безусловно. ClickPDF строго соответствует международному стандарту ISO 32000 для PDF-документов. Векторные фигуры, встроенные шрифты, разрешение изображений, закладки и структуры форм остаются четкими и полностью совместимы с Adobe Acrobat Reader, macOS Preview, мобильными PDF-просмотрщиками и коммерческими драйверами печати.",
-        "categoryLabel": "Стандарт и качество",
-        "highlights": [
-          "Строгое соответствие стандарту PDF ISO 32000",
-          "Сохранение векторных шрифтов и изображений высокого разрешения",
-          "100% совместимость с Adobe Acrobat и всеми стандартными программами для чтения PDF"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Как работает шифрование PDF и защита паролем на стороне клиента?",
-        "answer": "При применении защиты паролем ClickPDF использует стандартные криптографические шифры PDF, используя встроенный в ваш браузер Web Crypto API. Ключи шифрования генерируются и применяются временно в памяти вашего устройства, что означает, что ни ClickPDF, ни какой-либо посредник не имеют мастер-ключа, бэкдора или доступа для восстановления.",
-        "categoryLabel": "Конфиденциальность и безопасность",
-        "highlights": [
-          "Генерация стандартных криптографических шифров",
-          "Отсутствие бэкдоров или внешних хранилищ ключей",
-          "Пароль применяется локально перед генерацией файла"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Какие устройства и веб-браузеры полностью поддерживаются ClickPDF?",
-        "answer": "ClickPDF бесперебойно работает во всех современных веб-браузерах, включая Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave и Opera. Он оптимизирован для настольных компьютеров, ноутбуков, планшетов iPad, планшетов и смартфонов, обеспечивая быстрое и конфиденциальное редактирование документов в Windows, macOS, Linux, Android и iOS без необходимости установки программного обеспечения.",
-        "categoryLabel": "Совместимость и устройства",
-        "highlights": [
-          "Совместимость с Chrome, Safari, Firefox, Edge и Brave",
-          "Полная адаптивность на настольных компьютерах, планшетах и мобильных устройствах",
-          "Работает на Windows, macOS, Linux, iOS и Android"
-        ]
       }
     }
   },
@@ -1706,7 +1316,7 @@
       "noMatchDescription": "업로드, 개인정보 보호, 안전 등 다른 검색어를 시도해 보세요.",
       "noMatchTitle": "일치하는 질문 없음",
       "officialDocumentation": "공식 ClickPDF 문서 및 답변",
-      "privacyNote": "100% 클라이언트 측 브라우저 실행 · 서버 텔레메트리 없음 · ISO 32000 준수",
+      "privacyNote": "지원되는 파일은 브라우저에서 처리됩니다 · 페이지에서 네트워크 요청이 발생할 수 있습니다",
       "readFullPage": "전체 페이지 읽기",
       "readMore": "더 보기",
       "readTime": "{minutes}분 읽기 · 지식 베이스",
@@ -1779,36 +1389,6 @@
           "엄격한 RAM 데이터 격리",
           "대기열 없는 즉각적인 처리"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "수정된 PDF는 고품질을 유지하며 Adobe Acrobat에서 작동하나요?",
-        "answer": "물론입니다. ClickPDF는 PDF 문서에 대한 국제 표준인 ISO 32000을 엄격히 준수합니다. 벡터 모양, 포함된 글꼴, 이미지 해상도, 책갈피 및 양식 구조는 선명하게 유지되며 Adobe Acrobat Reader, macOS Preview, 모바일 PDF 뷰어 및 상업용 인쇄 드라이버와 완벽하게 호환됩니다.",
-        "categoryLabel": "표준 및 품질",
-        "highlights": [
-          "ISO 32000 PDF 표준 엄격 준수",
-          "벡터 글꼴 및 고해상도 이미지 보존",
-          "Adobe Acrobat 및 모든 표준 PDF 리더와 100% 호환"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "클라이언트 측 PDF 암호화 및 비밀번호 보호는 어떻게 작동하나요?",
-        "answer": "비밀번호 보호를 적용할 때 ClickPDF는 브라우저에 내장된 Web Crypto API를 사용하여 표준 PDF 암호화 암호를 사용합니다. 암호화 키는 장치의 메모리에서 일시적으로 생성되고 적용되므로 ClickPDF나 중개자는 마스터 키, 백도어 또는 복구 액세스 권한을 갖지 않습니다.",
-        "categoryLabel": "개인정보 보호 및 보안",
-        "highlights": [
-          "표준 암호화 암호 생성",
-          "백도어 또는 외부 키 저장소 없음",
-          "파일 생성 전 비밀번호 로컬 적용"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "어떤 장치와 웹 브라우저가 ClickPDF를 완벽하게 지원하나요?",
-        "answer": "ClickPDF는 Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave, Opera를 포함한 모든 최신 웹 브라우저에서 원활하게 작동합니다. 데스크톱 컴퓨터, 노트북, iPad, 태블릿 및 스마트폰에 최적화되어 있어 소프트웨어 설치 없이 Windows, macOS, Linux, Android 및 iOS에서 빠르고 비공개적인 문서 편집이 가능합니다.",
-        "categoryLabel": "호환성 및 장치",
-        "highlights": [
-          "Chrome, Safari, Firefox, Edge 및 Brave와 호환",
-          "데스크톱, 태블릿, 모바일에서 완벽하게 반응",
-          "Windows, macOS, Linux, iOS 및 Android에서 실행"
-        ]
       }
     }
   },
@@ -1833,7 +1413,7 @@
       "noMatchDescription": "Yükleme, gizlilik veya güvenli gibi farklı arama terimleri deneyin.",
       "noMatchTitle": "Eşleşen soru bulunamadı",
       "officialDocumentation": "Resmi ClickPDF Belgeleri ve Yanıtları",
-      "privacyNote": "%100 İstemci Tarafında Tarayıcıda Çalıştırma · Sıfır Sunucu Telemetrisi · ISO 32000 Uyumlu",
+      "privacyNote": "Desteklenen dosyalar tarayıcıda işlenir · Sayfa yine de ağ istekleri gönderebilir",
       "readFullPage": "Sayfanın tamamını oku",
       "readMore": "Daha Fazla Oku",
       "readTime": "{minutes} dk okuma · Bilgi Bankası",
@@ -1906,36 +1486,6 @@
           "Sıkı RAM veri izolasyonu",
           "Bekleme kuyrukları olmadan anında işleme"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Değiştirilen PDF'ler yüksek kaliteyi koruyacak ve Adobe Acrobat'ta çalışacak mı?",
-        "answer": "Kesinlikle. ClickPDF, PDF belgeleri için uluslararası ISO 32000 standardına sıkı sıkıya bağlıdır. Vektör şekilleri, gömülü yazı tipleri, görüntü çözünürlükleri, yer imleri ve form yapıları net kalır ve Adobe Acrobat Reader, macOS Preview, mobil PDF görüntüleyicileri ve ticari baskı sürücüleri ile tam uyumludur.",
-        "categoryLabel": "Standart ve Kalite",
-        "highlights": [
-          "ISO 32000 PDF standardına sıkı uyum",
-          "Vektör yazı tiplerini ve yüksek çözünürlüklü görüntüleri korur",
-          "Adobe Acrobat ve tüm standart PDF okuyucularla %100 uyumlu"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "İstemci tarafı PDF şifreleme ve parola koruması nasıl çalışır?",
-        "answer": "Parola koruması uygularken, ClickPDF tarayıcınızın yerleşik Web Crypto API'sini kullanarak standart PDF kriptografik şifreleme yöntemlerini kullanır. Şifreleme anahtarları cihazınızın belleğinde geçici olarak oluşturulur ve uygulanır; bu da ne ClickPDF'in ne de herhangi bir aracının ana anahtara, arka kapıya veya kurtarma erişimine sahip olmadığı anlamına gelir.",
-        "categoryLabel": "Gizlilik ve Güvenlik",
-        "highlights": [
-          "Standart kriptografik şifreleme üretimi",
-          "Arka kapı veya harici anahtar deposu yok",
-          "Parola, dosya oluşturulmadan önce yerel olarak uygulanır"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "ClickPDF tarafından hangi cihazlar ve web tarayıcıları tam olarak desteklenmektedir?",
-        "answer": "ClickPDF, Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave ve Opera dahil olmak üzere tüm modern web tarayıcılarında sorunsuz çalışır. Masaüstü bilgisayarlar, dizüstü bilgisayarlar, iPad'ler, tabletler ve akıllı telefonlar için optimize edilmiştir; Windows, macOS, Linux, Android ve iOS'ta yazılım kurulumu gerektirmeden hızlı ve özel belge düzenlemeyi mümkün kılar.",
-        "categoryLabel": "Uyumluluk ve Cihazlar",
-        "highlights": [
-          "Chrome, Safari, Firefox, Edge ve Brave ile uyumlu",
-          "Masaüstü, Tablet ve Mobilde tam duyarlı",
-          "Windows, macOS, Linux, iOS ve Android'de çalışır"
-        ]
       }
     }
   },
@@ -1960,7 +1510,7 @@
       "noMatchDescription": "Probeer andere zoektermen zoals upload, privacy of veilig.",
       "noMatchTitle": "Geen overeenkomende vragen gevonden",
       "officialDocumentation": "Officiële ClickPDF Documentatie en Antwoorden",
-      "privacyNote": "100% Client-Side browser uitvoering · Geen server-telemetrie · ISO 32000 compliant",
+      "privacyNote": "Ondersteunde bestanden worden in de browser verwerkt · De pagina kan nog netwerkverzoeken doen",
       "readFullPage": "Volledige pagina lezen",
       "readMore": "Lees meer",
       "readTime": "{minutes} min leestijd · Kennisbank",
@@ -2033,36 +1583,6 @@
           "Strikte RAM-gegevensisolatie",
           "Onmiddellijke verwerking zonder wachtrijen"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Behouden aangepaste PDF's een hoge kwaliteit en werken ze in Adobe Acrobat?",
-        "answer": "Absoluut. ClickPDF voldoet strikt aan de internationale ISO 32000-standaard voor PDF-documenten. Vectoren, ingesloten lettertypen, beeldresoluties, bladwijzers en formulierstructuren blijven scherp en zijn volledig compatibel met Adobe Acrobat Reader, macOS Preview, mobiele PDF-viewers en commerciële printerstuurprogramma's.",
-        "categoryLabel": "Standaard & Kwaliteit",
-        "highlights": [
-          "Strikte naleving van de ISO 32000 PDF-standaard",
-          "Behoudt vectorlettertypen en afbeeldingen met hoge resolutie",
-          "100% compatibel met Adobe Acrobat en alle standaard PDF-readers"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Hoe werken client-side PDF-versleuteling en wachtwoordbeveiliging?",
-        "answer": "Bij het toepassen van wachtwoordbeveiliging gebruikt ClickPDF standaard cryptografische PDF-cijfers via de ingebouwde Web Crypto API van uw browser. De versleutelingssleutels worden tijdelijk gegenereerd en toegepast in het geheugen van uw apparaat, wat betekent dat noch ClickPDF noch enige tussenpersoon beschikt over een hoofdsleutel, achterdeur of hersteltoegang.",
-        "categoryLabel": "Privacy & Beveiliging",
-        "highlights": [
-          "Genereren van standaard cryptografische cijfers",
-          "Geen achterdeuren of externe sleutelopslag",
-          "Wachtwoord wordt lokaal toegepast vóór het genereren van het bestand"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Welke apparaten en webbrowsers worden volledig ondersteund door ClickPDF?",
-        "answer": "ClickPDF werkt naadloos op alle moderne webbrowsers, waaronder Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave en Opera. Het is geoptimaliseerd voor desktopcomputers, laptops, iPads, tablets en smartphones, waardoor snelle, privé-documentbewerking op Windows, macOS, Linux, Android en iOS mogelijk is zonder dat er software hoeft te worden geïnstalleerd.",
-        "categoryLabel": "Compatibiliteit & Apparaten",
-        "highlights": [
-          "Compatibel met Chrome, Safari, Firefox, Edge en Brave",
-          "Volledig responsive op desktop, tablet en mobiel",
-          "Werkt op Windows, macOS, Linux, iOS en Android"
-        ]
       }
     }
   },
@@ -2087,7 +1607,7 @@
       "noMatchDescription": "Wypróbuj inne terminy wyszukiwania, takie jak przesyłanie, prywatność lub bezpieczeństwo.",
       "noMatchTitle": "Nie znaleziono pasujących pytań",
       "officialDocumentation": "Oficjalna dokumentacja i odpowiedzi ClickPDF",
-      "privacyNote": "100% wykonywania po stronie klienta w przeglądarce · Brak telemetrii serwerowej · Zgodność z ISO 32000",
+      "privacyNote": "Obsługiwane pliki są przetwarzane w przeglądarce · Strona może nadal wysyłać żądania sieciowe",
       "readFullPage": "Przeczytaj całą stronę",
       "readMore": "Czytaj więcej",
       "readTime": "{minutes} min czytania · Baza wiedzy",
@@ -2160,36 +1680,6 @@
           "Ścisła izolacja danych RAM",
           "Natychmiastowe przetwarzanie bez kolejek oczekiwania"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Czy zmodyfikowane pliki PDF utrzymają wysoką jakość i będą działać w Adobe Acrobat?",
-        "answer": "Absolutnie. ClickPDF ściśle przestrzega międzynarodowego standardu ISO 32000 dla dokumentów PDF. Kształty wektorowe, osadzone czcionki, rozdzielczości obrazu, zakładki i struktury formularzy pozostają wyraźne i są w pełni kompatybilne z Adobe Acrobat Reader, macOS Preview, mobilnymi przeglądarkami PDF i komercyjnymi sterownikami drukarek.",
-        "categoryLabel": "Standard i Jakość",
-        "highlights": [
-          "Ścisłe przestrzeganie standardu PDF ISO 32000",
-          "Zachowuje czcionki wektorowe i obrazy w wysokiej rozdzielczości",
-          "100% kompatybilny z Adobe Acrobat i wszystkimi standardowymi czytnikami PDF"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Jak działa szyfrowanie PDF i ochrona hasłem po stronie klienta?",
-        "answer": "Podczas stosowania ochrony hasłem, ClickPDF wykorzystuje standardowe szyfry kryptograficzne PDF przy użyciu wbudowanego w przeglądarkę interfejsu Web Crypto API. Klucze szyfrujące są generowane i stosowane tymczasowo w pamięci urządzenia, co oznacza, że ani ClickPDF, ani żaden pośrednik nie posiada klucza głównego, tylnej furtki ani dostępu do odzyskiwania.",
-        "categoryLabel": "Prywatność i Bezpieczeństwo",
-        "highlights": [
-          "Generowanie standardowych szyfrów kryptograficznych",
-          "Brak tylnych furtek lub zewnętrznych repozytoriów kluczy",
-          "Hasło stosowane lokalnie przed wygenerowaniem pliku"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Jakie urządzenia i przeglądarki internetowe są w pełni obsługiwane przez ClickPDF?",
-        "answer": "ClickPDF działa płynnie we wszystkich nowoczesnych przeglądarkach internetowych, w tym Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave i Opera. Jest zoptymalizowany pod kątem komputerów stacjonarnych, laptopów, iPadów, tabletów i smartfonów, umożliwiając szybką i prywatną edycję dokumentów w systemach Windows, macOS, Linux, Android i iOS bez konieczności instalowania oprogramowania.",
-        "categoryLabel": "Kompatybilność i Urządzenia",
-        "highlights": [
-          "Kompatybilny z Chrome, Safari, Firefox, Edge i Brave",
-          "W pełni responsywny na komputerach, tabletach i urządzeniach mobilnych",
-          "Działa w systemach Windows, macOS, Linux, iOS i Android"
-        ]
       }
     }
   },
@@ -2214,7 +1704,7 @@
       "noMatchDescription": "Prova andra söktermer som uppladdning, integritet eller säkerhet.",
       "noMatchTitle": "Inga matchande frågor hittades",
       "officialDocumentation": "Officiell ClickPDF-dokumentation och svar",
-      "privacyNote": "100% klientbaserad körning i webbläsaren · Ingen servertelemetri · ISO 32000-kompatibel",
+      "privacyNote": "Filer som stöds behandlas i webbläsaren · Sidan kan fortfarande göra nätverksförfrågningar",
       "readFullPage": "Läs hela sidan",
       "readMore": "Läs mer",
       "readTime": "{minutes} min läsning · Kunskapsbas",
@@ -2287,36 +1777,6 @@
           "Strikt RAM-datisolering",
           "Omedelbar bearbetning utan väntköer"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Kommer modifierade PDF:er att behålla hög kvalitet och fungera i Adobe Acrobat?",
-        "answer": "Absolut. ClickPDF följer strikt den internationella standarden ISO 32000 för PDF-dokument. Vektorformer, inbäddade teckensnitt, bildupplösningar, bokmärken och formulärstrukturer förblir skarpa och är helt kompatibla med Adobe Acrobat Reader, macOS Preview, mobila PDF-visare och kommersiella skrivardrivrutiner.",
-        "categoryLabel": "Standard och Kvalitet",
-        "highlights": [
-          "Strikt efterlevnad av ISO 32000 PDF-standard",
-          "Bevarar vektor-typsnitt och högupplösta bilder",
-          "100% kompatibel med Adobe Acrobat och alla standard-PDF-läsare"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Hur fungerar klientsidan för PDF-kryptering och lösenordsskydd?",
-        "answer": "När du använder lösenordsskydd använder ClickPDF standardiserade kryptografiska PDF-chiffer med hjälp av webbläsarens inbyggda Web Crypto API. Krypteringsnycklarna genereras och används tillfälligt i enhetens minne, vilket innebär att varken ClickPDF eller någon mellanhand har någon huvudnyckel, bakdörr eller åtkomst till återställning.",
-        "categoryLabel": "Integritet och Säkerhet",
-        "highlights": [
-          "Generering av standardiserade kryptografiska chiffer",
-          "Inga bakdörrar eller externa nyckellager",
-          "Lösenord tillämpas lokalt före filgenerering"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Vilka enheter och webbläsare stöds fullt ut av ClickPDF?",
-        "answer": "ClickPDF fungerar sömlöst i alla moderna webbläsare inklusive Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave och Opera. Det är optimerat för stationära datorer, bärbara datorer, iPads, surfplattor och smartphones, vilket möjliggör snabb och privat dokumentredigering på Windows, macOS, Linux, Android och iOS utan att programvara behöver installeras.",
-        "categoryLabel": "Kompatibilitet och Enheter",
-        "highlights": [
-          "Kompatibel med Chrome, Safari, Firefox, Edge och Brave",
-          "Helt responsiv på stationära datorer, surfplattor och mobiler",
-          "Körs på Windows, macOS, Linux, iOS och Android"
-        ]
       }
     }
   },
@@ -2341,7 +1801,7 @@
       "noMatchDescription": "Coba istilah pencarian lain seperti unggah, privasi, atau aman.",
       "noMatchTitle": "Tidak ada pertanyaan yang cocok",
       "officialDocumentation": "Dokumentasi & Jawaban Resmi ClickPDF",
-      "privacyNote": "100% Eksekusi Sisi Klien di Browser · Nol Telemetri Server · Sesuai ISO 32000",
+      "privacyNote": "File yang didukung diproses di browser · Halaman tetap dapat membuat permintaan jaringan",
       "readFullPage": "Baca halaman lengkap",
       "readMore": "Baca Selengkapnya",
       "readTime": "{minutes} menit baca · Basis Pengetahuan",
@@ -2414,36 +1874,6 @@
           "Isolasi data RAM yang ketat",
           "Pemrosesan instan tanpa antrean tunggu"
         ]
-      },
-      "pdf-standard-quality": {
-        "question": "Apakah PDF yang dimodifikasi akan tetap mempertahankan kualitas tinggi dan berfungsi di Adobe Acrobat?",
-        "answer": "Tentu saja. ClickPDF mematuhi standar internasional ISO 32000 untuk dokumen PDF secara ketat. Bentuk vektor, font yang disematkan, resolusi gambar, bookmark, dan struktur formulir tetap tajam dan sepenuhnya kompatibel dengan Adobe Acrobat Reader, macOS Preview, penampil PDF seluler, dan driver cetak komersial.",
-        "categoryLabel": "Standar & Kualitas",
-        "highlights": [
-          "Kepatuhan ketat terhadap standar PDF ISO 32000",
-          "Mempertahankan font vektor dan gambar resolusi tinggi",
-          "100% kompatibel dengan Adobe Acrobat dan semua pembaca PDF standar"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Bagaimana enkripsi PDF sisi klien dan perlindungan kata sandi bekerja?",
-        "answer": "Saat menerapkan perlindungan kata sandi, ClickPDF menggunakan sandi kriptografi PDF standar menggunakan API Web Crypto bawaan browser Anda. Kunci enkripsi dihasilkan dan diterapkan sementara di memori perangkat Anda, yang berarti baik ClickPDF maupun perantara mana pun tidak memiliki kunci master, pintu belakang, atau akses pemulihan.",
-        "categoryLabel": "Privasi & Keamanan",
-        "highlights": [
-          "Pembuatan sandi kriptografi standar",
-          "Tidak ada pintu belakang atau repositori kunci eksternal",
-          "Kata sandi diterapkan secara lokal sebelum pembuatan file"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Perangkat dan browser web mana yang didukung sepenuhnya oleh ClickPDF?",
-        "answer": "ClickPDF bekerja dengan lancar di semua browser web modern termasuk Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave, dan Opera. Ini dioptimalkan untuk komputer desktop, laptop, iPad, tablet, dan ponsel cerdas, memungkinkan pengeditan dokumen yang cepat dan pribadi di Windows, macOS, Linux, Android, dan iOS tanpa perlu instalasi perangkat lunak.",
-        "categoryLabel": "Kompatibilitas & Perangkat",
-        "highlights": [
-          "Kompatibel dengan Chrome, Safari, Firefox, Edge & Brave",
-          "Responsif penuh pada Desktop, Tablet, dan Seluler",
-          "Berjalan di Windows, macOS, Linux, iOS & Android"
-        ]
       }
     }
   },
@@ -2468,7 +1898,7 @@
       "noMatchDescription": "Hãy thử các cụm từ tìm kiếm khác như tải lên, quyền riêng tư hoặc an toàn.",
       "noMatchTitle": "Không tìm thấy câu hỏi phù hợp",
       "officialDocumentation": "Tài liệu & Câu trả lời chính thức của ClickPDF",
-      "privacyNote": "100% thực thi phía máy khách trong trình duyệt · Không gửi đo từ xa về máy chủ · Tuân thủ ISO 32000",
+      "privacyNote": "Tệp được hỗ trợ xử lý trong trình duyệt · Trang vẫn có thể gửi yêu cầu mạng",
       "readFullPage": "Đọc toàn bộ trang",
       "readMore": "Đọc thêm",
       "readTime": "{minutes} phút đọc · Cơ sở kiến thức",
@@ -2540,36 +1970,6 @@
           "Tính toán WebAssembly cục bộ",
           "Cách ly dữ liệu RAM nghiêm ngặt",
           "Xử lý tức thì mà không cần hàng đợi chờ"
-        ]
-      },
-      "pdf-standard-quality": {
-        "question": "Các PDF đã chỉnh sửa có duy trì chất lượng cao và hoạt động trong Adobe Acrobat không?",
-        "answer": "Chắc chắn rồi. ClickPDF tuân thủ nghiêm ngặt tiêu chuẩn quốc tế ISO 32000 cho tài liệu PDF. Các hình dạng vector, phông chữ được nhúng, độ phân giải hình ảnh, dấu trang và cấu trúc biểu mẫu vẫn giữ được độ sắc nét và hoàn toàn tương thích với Adobe Acrobat Reader, macOS Preview, các trình xem PDF trên thiết bị di động và các trình điều khiển máy in thương mại.",
-        "categoryLabel": "Tiêu chuẩn và Chất lượng",
-        "highlights": [
-          "Tuân thủ nghiêm ngặt tiêu chuẩn PDF ISO 32000",
-          "Bảo toàn phông chữ vector và hình ảnh có độ phân giải cao",
-          "Tương thích 100% với Adobe Acrobat và tất cả các trình đọc PDF tiêu chuẩn"
-        ]
-      },
-      "client-side-encryption": {
-        "question": "Mã hóa PDF phía máy khách và bảo vệ bằng mật khẩu hoạt động như thế nào?",
-        "answer": "Khi áp dụng bảo vệ bằng mật khẩu, ClickPDF sử dụng các mật mã mật mã PDF tiêu chuẩn thông qua API Web Crypto tích hợp sẵn trong trình duyệt của bạn. Các khóa mã hóa được tạo và áp dụng tạm thời trong bộ nhớ của thiết bị, nghĩa là cả ClickPDF hay bất kỳ trung gian nào đều không có khóa chính, cửa sau hoặc quyền truy cập khôi phục.",
-        "categoryLabel": "Quyền riêng tư và Bảo mật",
-        "highlights": [
-          "Tạo mật mã mật mã tiêu chuẩn",
-          "Không có cửa sau hoặc kho lưu trữ khóa bên ngoài",
-          "Mật khẩu được áp dụng cục bộ trước khi tạo tệp"
-        ]
-      },
-      "supported-platforms-devices": {
-        "question": "Những thiết bị và trình duyệt web nào được ClickPDF hỗ trợ đầy đủ?",
-        "answer": "ClickPDF hoạt động liền mạch trên tất cả các trình duyệt web hiện đại bao gồm Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave và Opera. Nó được tối ưu hóa cho máy tính để bàn, máy tính xách tay, iPad, máy tính bảng và điện thoại thông minh, cho phép chỉnh sửa tài liệu nhanh chóng và riêng tư trên Windows, macOS, Linux, Android và iOS mà không cần cài đặt phần mềm.",
-        "categoryLabel": "Khả năng tương thích và Thiết bị",
-        "highlights": [
-          "Tương thích với Chrome, Safari, Firefox, Edge và Brave",
-          "Phản hồi đầy đủ trên Máy tính để bàn, Máy tính bảng và Di động",
-          "Chạy trên Windows, macOS, Linux, iOS và Android"
         ]
       }
     }

@@ -8,8 +8,7 @@ category: क्रिएटिव डिज़ाइन
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 मिनट का लेख
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: स्मार्टफ़ोन फ़ोटोग्राफ़ी, आर्किटेक्चरल रेंडरिंग और डिज़ाइन मॉकअप को सही आस्पेक्ट रेशियो और बिना किसी विकृति के एक समान PDF पोर्टफोलियो में बदलें।
 seoTitle: PDF फोटो पोर्टफोलियो बनाएं | ClickPDF

@@ -5,7 +5,7 @@ routepath: /reduce-pdf-assignment-file-size/
 category: Student Guides
 date: October 24, 2026
 dateModified: 2026-10-24
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Practical ways to reduce PDF assignment file size below 2MB for university LMS portals while checking readability, image quality, and upload rules.
 seotitle: Reduce PDF Assignment Size Below 2MB for LMS Uploads
 seodescription: Learn how to reduce PDF assignment file size below 2MB for university LMS portals using browser tools, image optimization, and practical PDF compression tips.

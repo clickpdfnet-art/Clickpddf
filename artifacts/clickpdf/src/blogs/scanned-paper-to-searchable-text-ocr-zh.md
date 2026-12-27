@@ -8,7 +8,7 @@ category: 文档工作流
 date: April 07, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: ClickPDF Research Group
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: 利用基于浏览器的光学字符识别功能解锁静态扫描件、收据和历史记录，将平面图像转换为活动且可复制的文本。
 seoTitle: 通过 OCR 让扫描的 PDF 文件支持全文搜索 | ClickPDF

@@ -8,7 +8,7 @@ category: Öğrenci Rehberleri
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 dk okuma
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Üniversite LMS portalları için PDF ödev dosya boyutunu 2MB altına düşürmenin; okunabilirlik, görüntü kalitesi ve yükleme kuralları ile beraber pratik yolları.
 seoTitle: LMS Yüklemeleri için PDF Ödev Boyutunu 2MB Altına Düşürün

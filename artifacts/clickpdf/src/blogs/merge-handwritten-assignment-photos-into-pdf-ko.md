@@ -8,7 +8,7 @@ category: 학생 가이드
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5분 분량
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: 휴대폰에서 손글씨 과제 사진을 읽기 쉬운 하나의 PDF로 병합하세요. 페이지 순서를 정리하고, 선명도를 확인하며, 대학 제출용 파일을 준비하세요.
 seoTitle: 모바일에서 손글씨 과제 사진을 하나의 PDF로 병합하는 법

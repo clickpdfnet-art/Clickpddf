@@ -8,7 +8,7 @@ category: Üretkenlik
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: Çok sayfalı sözleşmeleri, ekleri ve kimlik kayıtlarını katı memur gereksinimlerini karşılayan birleşik, profesyonel dosyalara dönüştürmek için adım adım iş akışı.
 seoTitle: Vize, Mahkeme ve Vergi İşlemleri İçin PDF Birleştir | ClickP

@@ -8,8 +8,7 @@ category: Thiết kế sáng tạo
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: Biến ảnh điện thoại thông minh, bản vẽ kiến trúc và bản mẫu thiết kế thành danh mục PDF đồng nhất với tỷ lệ khung hình gốc và không bị méo.
 seoTitle: Tạo danh mục ảnh PDF | ClickPDF

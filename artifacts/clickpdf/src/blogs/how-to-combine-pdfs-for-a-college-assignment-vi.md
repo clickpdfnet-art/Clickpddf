@@ -9,7 +9,7 @@ category: Hướng dẫn cho sinh viên
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Sắp xếp trang bìa, bài làm, tài liệu tham khảo và phụ lục, gộp các tệp PDF rồi kiểm tra trước khi nộp.
 seotitle: Cách gộp PDF cho bài tập đại học | ClickPDF
 seodescription: Tìm hiểu cách gộp PDF cho bài tập đại học, sắp xếp trang bìa và tài liệu tham khảo. Kiểm tra trang, độ rõ nét, dung lượng và định dạng trước khi nộp.

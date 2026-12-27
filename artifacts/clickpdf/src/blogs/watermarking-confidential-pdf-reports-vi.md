@@ -8,7 +8,7 @@ category: Bảo mật Tài liệu
 date: April 05, 2026
 dateModified: 2026-10-27
 readTime: 6 min read
-author: Document Forensics Lab
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80
 summary: Tìm hiểu các nguyên tắc trực quan khi áp dụng dấu bản quyền chéo lên các bản thuyết trình nhà đầu tư, bản thảo và kiểm toán nội bộ để ngăn chặn rò rỉ trái phép.
 seoTitle: Đóng dấu Bản quyền Báo cáo PDF Nhạy cảm | ClickPDF

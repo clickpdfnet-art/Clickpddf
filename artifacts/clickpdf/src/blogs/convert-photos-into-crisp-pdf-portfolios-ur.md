@@ -8,8 +8,7 @@ category: تخلیقی ڈیزائن
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 منٹ کا مطالعہ
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: اپنے اسمارٹ فون کی فوٹوگرافی، آرکیٹیکچرل رینڈرنگز، اور ڈیزائن کے نمونوں کو درست تناسب اور بغیر کسی بگاڑ کے یکساں پی ڈی ایف پورٹ فولیو میں تبدیل کریں۔
 seoTitle: پی ڈی ایف فوٹو پورٹ فولیو بنائیں | ClickPDF

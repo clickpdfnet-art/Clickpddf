@@ -8,8 +8,7 @@ category: गोपनीयता और सुरक्षा
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 मिनट का समय
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: जानें कि ClickPDF के समर्थित टूल ब्राउज़र में फ़ाइलों को कैसे प्रोसेस करते हैं, इस तरीके की सीमाएँ क्या हैं और पेज संसाधन नेटवर्क का उपयोग क्यों कर सकते हैं।
 seoTitle: इन-ब्राउज़र पीडीएफ़ प्रोसेसिंग मौलिक रूप से सुरक्षित है

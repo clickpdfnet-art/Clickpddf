@@ -9,7 +9,7 @@ category: 学生向けガイド
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: 表紙、課題本文、参考文献、付録を順番に並べてPDFを結合し、提出前に仕上がりを確認します。
 seotitle: 大学の課題用にPDFを結合する方法と提出前の確認 | ClickPDF
 seodescription: 大学の課題用PDFを結合し、表紙、本文、参考文献、付録を正しい順に並べる方法を紹介します。提出前にページの抜けや読みやすさを確認し、ファイルサイズや形式の条件に合わせて圧縮が必要かも確認しましょう。授業の提出条件に沿ってファイル名や容量も確認できます。

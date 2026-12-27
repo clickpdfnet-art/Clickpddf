@@ -8,7 +8,7 @@ category: أدلة الطلاب
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 دقائق
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: ادمج صور واجباتك المكتوبة بخط اليد في ملف PDF واحد قابل للقراءة على هاتفك. نظم ترتيب الصفحات، تحقق من الوضوح، وقم بإعداد الملف للتقديم الجامعي.
 seoTitle: دمج صور الواجبات المكتوبة بخط اليد في ملف PDF على الجوال

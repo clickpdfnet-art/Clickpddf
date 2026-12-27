@@ -8,7 +8,7 @@ category: 学生指南
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 分钟
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: 在手机上将手写作业照片合并为一份可读的 PDF。整理页面顺序、检查清晰度，并为大学提交准备好文件。
 seoTitle: 在手机上将手写作业照片合并为高质量的 PDF 文件完整指南完整指南

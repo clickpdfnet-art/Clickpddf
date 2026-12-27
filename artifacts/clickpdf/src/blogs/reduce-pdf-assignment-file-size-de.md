@@ -8,7 +8,7 @@ category: Studierenden-Guides
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Praktische Methoden, um die Dateigröße von PDF-Hausarbeiten für Universitäts-LMS-Portale unter 2MB zu reduzieren, unter Berücksichtigung von Lesbarkeit, Bildqualität und Upload-Regeln.
 seoTitle: PDF-Hausarbeit unter 2MB für LMS-Uploads verkleinern

@@ -5,7 +5,7 @@ routepath: /merge-or-reorder-a-pdf/
 category: Productivity
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: A simple guide to choosing between combining separate PDF files and changing the order of pages inside one PDF.
 seotitle: Merge or Reorder a PDF? | ClickPDF
 seodescription: Learn when to combine separate PDF files, when to change page order inside one PDF, and how to review the final document before sharing it.

@@ -8,8 +8,7 @@ category: Privacy and Security
 date: March 28, 2026
 dateModified: 2026-10-25
 readTime: 5 min read
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: Learn how supported ClickPDF tools process files in the browser, the limits of this approach, and why page resources may still use the network.
 seoDescription: Learn how browser-based PDF tools process files on your device, and what data may still be sent by webpage resources and enabled third-party services.

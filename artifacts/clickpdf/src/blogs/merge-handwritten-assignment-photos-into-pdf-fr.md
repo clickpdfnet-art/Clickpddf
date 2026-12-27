@@ -8,7 +8,7 @@ category: Guides pour étudiants
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Fusionnez vos photos de devoirs manuscrits en un seul PDF lisible sur votre téléphone. Organisez l'ordre des pages, vérifiez la clarté et préparez un fichier pour l'université.
 seoTitle: Fusionner des photos de devoirs manuscrits en PDF sur mobile

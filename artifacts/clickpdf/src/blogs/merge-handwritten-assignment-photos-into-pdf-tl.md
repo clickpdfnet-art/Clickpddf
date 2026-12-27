@@ -8,7 +8,7 @@ category: Gabay para sa mga Estudyante
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Pagsamahin ang mga larawan ng sulat-kamay na takdang-aralin sa isang nababasang PDF sa iyong telepono. Ayusin ang pagkakasunod-sunod, suriin ang kalinawan, at ihanda ang file para sa submission sa unibersidad.
 seoTitle: Pagsamahin ang mga Larawan ng Sulat-kamay na Takdang-aralin

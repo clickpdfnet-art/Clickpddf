@@ -8,7 +8,7 @@ category: दस्तावेज़ वर्कफ़्लो
 date: April 07, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: ClickPDF Research Group
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: ब्राउज़र-आधारित ऑप्टिकल कैरेक्टर रिकग्निशन के साथ स्थिर स्कैन, रसीदों और ऐतिहासिक अभिलेखों को अनलॉक करें जो फ्लैट छवियों को सक्रिय, कॉपी करने योग्य टेक्स्ट में बदल देता है।
 seoTitle: स्कैन की गई PDF को OCR के साथ खोजने योग्य बनाएं | ClickPDF

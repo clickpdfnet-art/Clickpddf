@@ -8,7 +8,7 @@ category: Studienratgeber
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 Min. Lesezeit
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Fügen Sie handschriftliche Aufgabenfotos auf dem Handy zu einem lesbaren PDF zusammen. Sortieren Sie die Seiten, prüfen Sie die Lesbarkeit und bereiten Sie die Datei für die Uni vor.
 seoTitle: Handschriftliche Aufgabenfotos auf dem Handy als PDF speiche

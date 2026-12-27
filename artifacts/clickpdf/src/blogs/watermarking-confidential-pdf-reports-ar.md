@@ -8,7 +8,7 @@ category: أمن المستندات
 date: April 05, 2026
 dateModified: 2026-10-27
 readTime: 6 min read
-author: Document Forensics Lab
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80
 summary: تعرف على المبادئ البصرية لوضع علامات مائية قطرية على عروض المستثمرين والمسودات لردع التسريبات غير المصرح بها.
 seoTitle: استراتيجيات وضع العلامة المائية على تقارير PDF الحساسة | Cli

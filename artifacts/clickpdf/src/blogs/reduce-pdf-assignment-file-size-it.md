@@ -8,7 +8,7 @@ category: Guide per studenti
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Metodi pratici per ridurre la dimensione del file PDF di un compito a meno di 2 MB per i portali LMS universitari, verificando la leggibilità, la qualità dell'immagine e le regole di caricamento.
 seoTitle: Ridurre dimensioni PDF compito a meno di 2 MB per LMS

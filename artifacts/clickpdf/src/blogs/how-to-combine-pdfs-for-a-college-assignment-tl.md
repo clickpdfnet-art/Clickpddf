@@ -9,7 +9,7 @@ category: Mga Gabay para sa Estudyante
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Ayusin ang cover page, assignment, references, at mga appendix, pagsamahin ang mga PDF, at suriin ang file bago isumite.
 seotitle: Pagsamahin ang mga PDF para sa College Assignment | ClickPDF
 seodescription: Alamin kung paano pagsamahin ang mga PDF para sa college assignment, ayusin ang cover page at references, at suriin ang file bago isumite.

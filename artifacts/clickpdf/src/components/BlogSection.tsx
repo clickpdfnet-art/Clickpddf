@@ -152,7 +152,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
         toolId = 'protect';
         toolUrl = '/tools/protect-pdf-password/';
         toolTitle = 'AES-256 PDF Protect Tool';
-        ctaText = 'Password-Protect PDF with Zero-Knowledge';
+        ctaText = 'Protect PDF in ClickPDF Format';
       } else if (textCorpus.includes('photo') || textCorpus.includes('image') || textCorpus.includes('portfolio')) {
         toolId = 'jpg-to-pdf';
         toolUrl = '/tools/image-to-pdf/';

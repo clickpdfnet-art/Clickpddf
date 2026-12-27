@@ -8,7 +8,7 @@ category: Productividad
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: Un flujo de trabajo paso a paso para combinar contratos multipágina, apéndices y registros de identidad en presentaciones unificadas y profesionales que cumplen con los estrictos requisitos de los funcionarios.
 seoTitle: Combinar PDFs para visados, tribunales y impuestos | ClickPD

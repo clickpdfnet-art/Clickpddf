@@ -8,8 +8,7 @@ category: التصميم الإبداعي
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 دقائق للقراءة
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: حوّل صور الهاتف الذكي، والتصاميم المعمارية، ونماذج التصميم إلى محافظ PDF موحدة بنسب عرض حقيقية وبدون أي تشويه.
 seoTitle: إنشاء محافظ صور وكتيبات PDF احترافية بسهولة | ClickPDF

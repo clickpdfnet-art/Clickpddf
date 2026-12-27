@@ -8,8 +8,7 @@ category: Креативный дизайн
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 мин чтения
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: Превращайте фотографии со смартфона, архитектурные рендеры и дизайн-макеты в единообразные PDF-портфолио с сохранением пропорций и без искажений.
 seoTitle: Создание PDF-портфолио из фотографий | ClickPDF

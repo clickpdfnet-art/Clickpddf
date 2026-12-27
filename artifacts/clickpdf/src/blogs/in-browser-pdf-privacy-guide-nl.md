@@ -8,8 +8,7 @@ category: Privacy en Beveiliging
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 min lezen
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: Ontdek hoe ondersteunde ClickPDF-tools bestanden in de browser verwerken, welke grenzen deze aanpak heeft en waarom paginabronnen nog steeds het netwerk kunnen gebruiken.
 seoTitle: Waarom ClickPDF PDF-verwerking in de browser veiliger is

@@ -8,7 +8,7 @@ routepath: /blog/pdf-habchigi-vs-page-sunseo-ko/
 category: 생산성
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: 여러 PDF 파일을 합칠 때와 하나의 PDF 안에서 페이지 순서를 바꿀 때를 구분해 보세요.
 seotitle: PDF 병합 또는 페이지 정리, 어떤 도구가 맞을까요? | ClickPDF
 seodescription: 여러 PDF 파일을 하나로 병합하는 작업과 한 PDF 안의 페이지 순서를 바꾸는 작업의 차이를 알아보세요. 상황에 맞는 도구를 선택하고 공유하기 전에 최종 문서를 열어 페이지 순서와 필요한 내용이 모두 올바른지 확인하세요.

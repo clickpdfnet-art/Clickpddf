@@ -8,7 +8,7 @@ routepath: /blog/damj-aw-tarteeb-safahat-pdf-ar/
 category: الإنتاجية
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: تعرّف على وقت دمج ملفات PDF المنفصلة ووقت تغيير ترتيب الصفحات داخل ملف واحد.
 seotitle: دمج PDF أم إعادة ترتيب الصفحات؟ | ClickPDF
 seodescription: تعرّف على الفرق بين دمج ملفات PDF منفصلة وتغيير ترتيب الصفحات داخل ملف واحد. تعرّف على الأداة المناسبة وراجع النتيجة قبل مشاركتها.

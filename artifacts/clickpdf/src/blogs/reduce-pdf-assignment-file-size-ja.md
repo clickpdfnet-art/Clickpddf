@@ -9,7 +9,7 @@ category: 学生向けガイド
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: 大学のLMSポータルでPDF課題を2MB以下に抑えるための実践的な方法。可読性、画質、アップロードルールの確認方法を解説します。
 seoTitle: LMS提出用PDF課題を2MB以下に圧縮する方法を解説完全ガイド

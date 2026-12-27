@@ -8,7 +8,7 @@ routepath: /blog/fusionner-pdf-ou-reorganiser-pages-fr/
 category: Productivité
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Découvrez quand réunir plusieurs fichiers PDF et quand modifier l’ordre des pages d’un seul PDF.
 seotitle: Fusionner ou réorganiser un PDF ? | ClickPDF
 seodescription: Découvrez la différence entre fusionner plusieurs PDF et réorganiser les pages d’un seul fichier, puis vérifiez le résultat avant de le partager.

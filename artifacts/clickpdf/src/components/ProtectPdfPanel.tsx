@@ -68,7 +68,7 @@ export const ProtectPdfPanel: React.FC<ProtectPdfPanelProps> = ({
             </span>
             <span className="text-slate-300 dark:text-slate-700">·</span>
             <span className="text-xs text-slate-500 dark:text-slate-400">
-              AES-256-GCM / 250k PBKDF2
+              AES-256-GCM / 100k PBKDF2
             </span>
           </div>
           <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-0.5">
@@ -215,16 +215,16 @@ export const ProtectPdfPanel: React.FC<ProtectPdfPanelProps> = ({
         {/* Security architecture highlights */}
         <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-            Zero-Knowledge Security Architecture
+            ClickPDF-Specific Protection Format
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-600 dark:text-slate-300">
             <div className="flex items-start gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-              <span><strong>Hardware-Accelerated:</strong> Powered by W3C Web Cryptography API (`crypto.subtle`).</span>
+              <span>              <strong>Browser Web Crypto:</strong> Uses the Web Cryptography API (`crypto.subtle`).</span>
             </div>
             <div className="flex items-start gap-2">
               <KeyRound className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
-              <span><strong>Key Derivation:</strong> PBKDF2 with SHA-256 and 250,000 hash iterations.</span>
+              <span><strong>Key Derivation:</strong> PBKDF2 with SHA-256 and 100,000 iterations by default.</span>
             </div>
             <div className="flex items-start gap-2">
               <Lock className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
@@ -232,7 +232,7 @@ export const ProtectPdfPanel: React.FC<ProtectPdfPanelProps> = ({
             </div>
             <div className="flex items-start gap-2">
               <FileCode className="w-4 h-4 text-teal-500 shrink-0 mt-0.5" />
-              <span><strong>Dual Output:</strong> Generates Protected PDF and Standalone Offline Vault HTML.</span>
+              <span><strong>Output:</strong> Generates a ClickPDF-specific protected PDF wrapper and standalone vault HTML.</span>
             </div>
           </div>
         </div>

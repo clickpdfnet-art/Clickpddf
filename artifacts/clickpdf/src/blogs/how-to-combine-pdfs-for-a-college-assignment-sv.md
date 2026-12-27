@@ -9,7 +9,7 @@ category: Guider för studenter
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Ordna omslag, uppgift, källor och bilagor, slå ihop PDF-filerna och kontrollera dokumentet innan du lämnar in det.
 seotitle: Så slår du ihop PDF-filer till en högskoleuppgift | ClickPDF
 seodescription: Lär dig slå ihop PDF-filer till en högskoleuppgift, ordna omslag och källor och kontrollera den färdiga filen före inlämning.

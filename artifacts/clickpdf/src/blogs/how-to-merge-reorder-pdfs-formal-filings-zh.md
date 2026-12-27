@@ -8,7 +8,7 @@ category: 生产力
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: 一套分步工作流程，用于将多页合同、附录和身份记录合并为统一、专业的提交文件，满足严格的文书要求。
 seoTitle: 签证、法院及税务申报 PDF 合并工具 | ClickPDF

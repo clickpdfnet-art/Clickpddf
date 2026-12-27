@@ -9,7 +9,7 @@ category: Ratgeber für Studierende
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Bringen Sie Deckblatt, Arbeit, Quellen und erforderliche Anhänge in die richtige Reihenfolge und prüfen Sie die zusammengeführte PDF-Datei.
 seotitle: PDFs für eine Studienarbeit zusammenfügen | ClickPDF
 seodescription: Erfahren Sie, wie Sie PDFs für eine Studienarbeit zusammenfügen, Deckblatt und Quellen ordnen und die fertige Datei vor der Abgabe prüfen.

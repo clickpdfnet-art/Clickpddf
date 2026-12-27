@@ -8,8 +8,7 @@ category: Design criativo
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: Transforme fotos de smartphone, renderizações arquitetônicas e maquetes de design em portfólios PDF uniformes com proporções reais e zero distorção.
 seoTitle: Como criar um portfólio de fotos PDF | ClickPDF

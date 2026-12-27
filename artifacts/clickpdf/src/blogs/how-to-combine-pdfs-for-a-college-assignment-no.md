@@ -9,7 +9,7 @@ category: Studentguider
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Sett forsiden, oppgaven, kildene og vedleggene i riktig rekkefølge, slå sammen PDF-filene og kontroller dokumentet før innlevering.
 seotitle: Slik slår du sammen PDF-er til en studieoppgave | ClickPDF
 seodescription: Lær hvordan du slår sammen PDF-filer til en studieoppgave, sorterer forside og kilder og kontrollerer den ferdige filen før innlevering.

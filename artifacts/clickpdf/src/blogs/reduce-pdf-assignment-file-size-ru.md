@@ -8,7 +8,7 @@ category: Студенческие руководства
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 мин
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Практические способы уменьшения размера PDF-файла задания до 2 МБ для университетских порталов с проверкой читаемости, качества изображений и правил загрузки.
 seoTitle: Уменьшение размера PDF задания до 2 МБ для загрузки в LMS

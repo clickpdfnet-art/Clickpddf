@@ -8,7 +8,7 @@ category: Panduan Mahasiswa
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Cara praktis mengurangi ukuran file PDF tugas di bawah 2 MB untuk portal LMS universitas sambil menjaga keterbacaan, kualitas gambar, dan aturan unggah.
 seoTitle: Kurangi Ukuran PDF di Bawah 2 MB untuk Unggah LMS

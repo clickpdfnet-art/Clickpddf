@@ -1512,7 +1512,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
 
           resultData = res.protectedPdfBytes;
           outputName = res.fileName || `${primary.name.replace(/\.pdf$/i, '')}.protected.pdf`;
-          details = `Encrypted with military-grade AES-256-GCM using Web Crypto API (${res.metadata.iterations.toLocaleString()} PBKDF2 rounds). 100% client-side privacy.`;
+          details = `Created a ClickPDF-specific encrypted PDF wrapper using AES-256-GCM and ${res.metadata.iterations.toLocaleString()} PBKDF2-SHA-256 iterations. Normal PDF readers cannot open the protected contents; use ClickPDF Unlock.`;
           setEncryptedPackageResult(res);
         } else {
           setProcessingStatus(`Encrypting 0 of ${files.length} documents...`);
@@ -1549,7 +1549,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
           setProcessingStatus('Packaging encrypted ZIP archive...');
           resultData = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
           outputName = `protected_documents_${files.length}_files.zip`;
-          details = `Successfully encrypted all ${files.length} documents with Web Crypto AES-256-GCM.`;
+          details = `Created ClickPDF-specific AES-256-GCM protected files for ${files.length} documents.`;
         }
       } else if (tool.id === 'unlock') {
         if (!unlockPassword) {
@@ -1562,7 +1562,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
           const res = await decryptPdfWithWebCrypto(primaryBytes, unlockPassword);
           resultData = res.decryptedBytes;
           outputName = res.originalName || `unlocked_${primary.name.replace(/\.protected/i, '')}`;
-          details = `Successfully decrypted with Web Crypto AES-256-GCM. Original document verified and restored (${(res.originalSize / 1024).toFixed(1)} KB).`;
+          details = `Decrypted the ClickPDF-specific file with Web Crypto AES-256-GCM and restored the original (${(res.originalSize / 1024).toFixed(1)} KB).`;
         } else {
           setProcessingStatus(`Decrypting 0 of ${files.length} documents...`);
           const zip = new JSZip();
@@ -1601,7 +1601,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
           setProcessingStatus('Packaging unlocked ZIP archive...');
           resultData = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
           outputName = `unlocked_documents_${files.length}_files.zip`;
-          details = `Decrypted ${decryptedCount} of ${files.length} documents with Web Crypto AES-256-GCM.`;
+          details = `Decrypted ${decryptedCount} of ${files.length} ClickPDF-specific protected files with Web Crypto AES-256-GCM.`;
         }
       } else if (tool.id === 'pdf-to-word') {
         setWordReports({});
@@ -3002,7 +3002,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                   <p className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                     <span>Browser Web Crypto API (AES-256-GCM)</span>
                     <span className="text-[10px] font-semibold bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded-full border border-rose-200 dark:border-rose-800">
-                      Zero-Knowledge
+                      ClickPDF Format
                     </span>
                   </p>
                   <p className="text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
@@ -3214,7 +3214,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                 <div className="flex-1 text-xs">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-slate-900 dark:text-white text-sm">
-                      100% Client-Side PDF to Word (.docx) Engine
+                      Browser-Based PDF to Word (.docx) Engine
                     </span>
                     <span className="text-[10px] font-semibold bg-blue-100 dark:bg-blue-900/80 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-700">
                       Editable Text + Separate Artwork
@@ -3696,7 +3696,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                   downloadBlob(blob, encryptedPackageResult.vaultFileName || 'secure_vault.html', 'text/html;charset=utf-8');
                 }}
                 className="inline-flex items-center gap-2 px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md transition-all cursor-pointer"
-                title="Download single-file offline HTML vault that any recipient can open to decrypt in any browser"
+                title="Download a standalone HTML vault; opening it requires a browser that supports the Web Crypto API"
               >
                 <FileCode className="w-4 h-4" />
                 <span>Download Standalone Offline Vault (.html)</span>

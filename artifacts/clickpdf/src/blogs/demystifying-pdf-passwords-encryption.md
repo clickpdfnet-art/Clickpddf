@@ -1,6 +1,6 @@
 ---
 id: art-6
-title: Demystifying PDF Passwords and Zero-Knowledge Encryption
+title: PDF Passwords and ClickPDF Protection: How They Differ
 slug: demystifying-pdf-passwords-encryption
 locale: en
 translationGroup: demystifying-pdf-passwords-encryption
@@ -8,22 +8,19 @@ category: Security Architecture
 date: April 08, 2026
 dateModified: 2026-10-19
 readTime: 5 min read
-author: Khurram Shah, Cryptography Analyst
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
-summary: Understand how AES-256 client-side cryptography protects confidential financial and legal files without relying on server-side master keys.
+summary: ClickPDF Protect encrypts the original PDF bytes in the browser with AES-256-GCM and stores them in a ClickPDF-specific wrapper. It does not add standard PDF open-password encryption.
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/
-targetToolTitle: AES-256 Protect PDF Tool
-targetToolCta: Password-Protect PDF with Zero-Knowledge Encryption
+targetToolTitle: Open ClickPDF Protect
+targetToolCta: Open ClickPDF Protect
 ---
 
 Protecting sensitive financial forecasts or private agreements requires understanding how PDF encryption actually works. Many people assume all password protection is identical, but the underlying mechanism makes a tremendous difference.
 
-Standard commercial encryption often relies on vendor servers to apply locks, meaning the service provider possesses master keys and temporary access to your unencrypted files. If that company experiences an internal breach or receives a subpoena, your documents could be exposed.
+ClickPDF Protect encrypts the original PDF bytes in the browser with AES-256-GCM and stores them in a ClickPDF-specific wrapper. It does not add standard PDF open-password encryption.
 
-Browser-based encryption approaches security differently. When the supported tool protects a PDF using the browser's native Web Crypto standard, an AES-256 cipher processes the document in the browser using key derivation rounds. The password and file are not sent to ClickPDF document-processing servers; the page may still request resources, ads, or enabled third-party services.
+The protected file includes a PDF cover, but ordinary PDF readers cannot open its encrypted contents. Use ClickPDF Unlock with the correct password to restore the original. The default key derivation uses PBKDF2-SHA-256 with 100,000 iterations; security also depends on the password and device.
 
-The trade-off of true zero-knowledge protection is responsibility. Because there is no back door, forgotten passwords cannot be recovered through a reset link. When securing mission-critical files, pairing your password with a helpful contextual hint or storing it in a trusted password vault ensures authorized parties can always access the data.
-
-Using robust client-side encryption gives individuals and businesses military-grade security without compromising privacy.
+The selected file and password are processed in the browser rather than sent to ClickPDF document-processing servers. The page may still request resources, ads, or enabled third-party services. ClickPDF cannot recover a forgotten password.

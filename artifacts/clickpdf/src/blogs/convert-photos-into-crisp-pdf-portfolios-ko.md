@@ -8,8 +8,7 @@ category: 창의적인 디자인
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4분 분량
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: 스마트폰 사진, 건축 렌더링, 디자인 목업을 왜곡 없이 정확한 화면 비율의 균일한 PDF 포트폴리오로 전환하세요.
 seoTitle: 전문적인 PDF 사진 포트폴리오 및 룩북 만들기 | ClickPDF

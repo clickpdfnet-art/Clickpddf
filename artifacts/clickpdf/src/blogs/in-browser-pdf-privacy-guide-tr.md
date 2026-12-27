@@ -8,8 +8,7 @@ category: Gizlilik ve Güvenlik
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 dk okuma
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: Desteklenen ClickPDF araçlarının dosyaları tarayıcıda nasıl işlediğini, bu yaklaşımın sınırlarını ve sayfa kaynaklarının neden ağı kullanabileceğini öğrenin.
 seoTitle: ClickPDF Tarayıcı İçi PDF İşleme Neden Temelden Daha Güvenli

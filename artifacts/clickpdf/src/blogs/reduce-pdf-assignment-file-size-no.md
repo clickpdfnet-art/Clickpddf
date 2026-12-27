@@ -8,7 +8,7 @@ category: Studentguider
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Praktiske måter å redusere filstørrelsen på en PDF-oppgave til under 2 MB for universitets-LMS-portaler, samtidig som man sjekker lesbarhet, bildekvalitet og opplastingsregler.
 seoTitle: Reduser PDF-oppgave til under 2 MB for LMS-opplasting

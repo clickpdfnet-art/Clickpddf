@@ -9,7 +9,7 @@ category: Öğrenci Rehberleri
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Kapak, ödev, kaynakça ve ekleri sıraya koyup PDF dosyalarını birleştirin; teslim etmeden önce sonucu kontrol edin.
 seotitle: Üniversite Ödevi İçin PDF Nasıl Birleştirilir? | ClickPDF
 seodescription: Üniversite ödevi için PDF birleştirmeyi, kapak ve kaynakçayı sıralamayı ve teslim öncesi son dosyayı kontrol etmeyi öğrenin.

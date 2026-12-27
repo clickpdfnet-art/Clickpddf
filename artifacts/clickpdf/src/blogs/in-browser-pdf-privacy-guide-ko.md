@@ -8,8 +8,7 @@ category: 개인정보 보호 및 보안
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5분 분량
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: ClickPDF의 지원 도구가 브라우저에서 파일을 처리하는 방법과 그 한계, 페이지 리소스가 네트워크를 사용할 수 있는 이유를 알아보세요.
 seoTitle: ClickPDF 브라우저 내 PDF 처리가 근본적으로 더 안전한 이유

@@ -8,7 +8,7 @@ category: Студенческие гиды
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 мин чтения
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Объедините фотографии рукописных заданий в один читаемый PDF-файл на телефоне. Организуйте порядок страниц, проверьте четкость и подготовьте файл для отправки в университет.
 seoTitle: Как объединить фото рукописных работ в один PDF-файл

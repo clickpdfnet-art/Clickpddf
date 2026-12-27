@@ -8,7 +8,7 @@ category: Productiviteit
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: Een stapsgewijze workflow voor het combineren van contracten van meerdere pagina's, bijlagen en identiteitsbewijzen tot uniforme, professionele inzendingen die voldoen aan strikte eisen.
 seoTitle: PDF's Samenvoegen voor Visa, Rechtbank & Belastingen | Click

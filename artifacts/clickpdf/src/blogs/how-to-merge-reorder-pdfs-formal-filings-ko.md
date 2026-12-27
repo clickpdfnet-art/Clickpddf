@@ -8,7 +8,7 @@ category: 생산성
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: 엄격한 제출 요건을 충족하는 통합된 전문 문서 패키지를 위해 다페이지 계약서, 부록 및 신분 증명서를 결합하는 단계별 워크플로.
 seoTitle: 비자, 법원 및 세무 제출용 PDF 병합 도구 | ClickPDF

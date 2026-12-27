@@ -704,7 +704,7 @@ export const PdfThumbnailPreviewer: React.FC<PdfThumbnailPreviewerProps> = ({
       <div className="px-4 py-2.5 bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-500" />
-          <span>In-browser local engine · 100% Client-Side</span>
+          <span>Browser-based local engine</span>
         </div>
         <div className="flex items-center gap-3">
           {renderProgress.current < renderProgress.total && (

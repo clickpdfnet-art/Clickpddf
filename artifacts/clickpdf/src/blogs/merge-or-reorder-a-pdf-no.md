@@ -8,7 +8,7 @@ routepath: /blog/sla-sammen-eller-endre-pdf-sider-no/
 category: Produktivitet
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Finn ut når du bør slå sammen separate PDF-filer, og når du bør endre siderekkefølgen i én PDF.
 seotitle: Slå sammen eller ordne PDF-sider? | ClickPDF
 seodescription: Lær forskjellen på å slå sammen separate PDF-filer og å endre siderekkefølgen i én PDF, og kontroller resultatet før du deler det.

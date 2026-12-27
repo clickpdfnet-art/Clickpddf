@@ -8,7 +8,7 @@ category: Studentguider
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Praktiska sätt att minska PDF-storleken på inlämningsuppgifter under 2 MB för universitetsportaler, samtidigt som läsbarhet, bildkvalitet och uppladdningsregler kontrolleras.
 seoTitle: Minska PDF-storlek under 2 MB för inlämning i LMS

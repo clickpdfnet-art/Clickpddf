@@ -9,7 +9,7 @@ category: Guides pour étudiants
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Classez la page de garde, le devoir, les références et les annexes avant de réunir les fichiers PDF dans un document vérifié.
 seotitle: Fusionner des PDF pour un devoir universitaire | ClickPDF
 seodescription: Découvrez comment fusionner des PDF pour un devoir universitaire, classer la page de garde et les références, puis vérifier le fichier final.

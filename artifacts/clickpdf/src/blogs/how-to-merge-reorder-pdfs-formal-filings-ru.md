@@ -8,7 +8,7 @@ category: Продуктивность
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: Пошаговое руководство по объединению многостраничных контрактов, приложений и удостоверений личности в единые профессиональные пакеты документов, соответствующие строгим требованиям делопроизводства.
 seoTitle: Объединение PDF для виз, судов и налоговых подач | ClickPDF

@@ -8,7 +8,7 @@ routepath: /blog/obedinit-pdf-ili-izmenit-poryadok-ru/
 category: Продуктивность
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Узнайте, когда нужно объединить отдельные PDF-файлы, а когда — изменить порядок страниц в одном PDF.
 seotitle: Объединить PDF или изменить порядок страниц? | ClickPDF
 seodescription: Узнайте, чем объединение отдельных PDF-файлов отличается от изменения порядка страниц в одном PDF, и проверьте результат перед отправкой.
