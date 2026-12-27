@@ -10,7 +10,7 @@ dateModified: 2026-10-19
 readTime: 5 min read
 author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
-summary: ClickPDF Protect encrypts the original PDF bytes in the browser with AES-256-GCM and stores them in a ClickPDF-specific wrapper. It does not add standard PDF open-password encryption.
+summary: ClickPDF Protect creates a ClickPDF-specific encrypted wrapper, not standard PDF password protection. Normal readers cannot open protected contents.
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/
 targetToolTitle: Open ClickPDF Protect
