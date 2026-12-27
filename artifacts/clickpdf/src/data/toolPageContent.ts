@@ -32,7 +32,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
     ],
     faqs: [
       { question: 'What if a PDF is password-protected or will not open?', answer: 'Merge cannot open encrypted PDFs or damaged files it cannot parse. Unlock a password-protected file in the app that protected it. For a damaged file, try opening and re-saving it in a PDF app. ClickPDF Unlock only opens files created by ClickPDF Protect.' },
-      { question: 'Are forms, links, and bookmarks copied?', answer: 'Filled text and checkbox values are flattened into page content, so they remain visible but are no longer editable. Bookmarks are not copied. External web links were retained in testing; other interactive items can vary, so check the merged PDF.' },
+      { question: 'Are forms, links, and bookmarks copied?', answer: 'Filled text and checkbox values are flattened into page content and stay visible, but the fields are no longer editable. Bookmarks are not kept. External web links were retained in testing; other interactive items can vary, so check the merged PDF.' },
       { question: 'Can I combine pages with different sizes?', answer: 'Yes. Each page keeps its source dimensions, so the merged PDF can contain different page sizes. Check the result in your PDF reader and print preview.' },
       { question: 'How many files can I merge, and what if it runs out of memory?', answer: 'There is no fixed file-count or file-size cap. The browser and device need memory for the source files and output. If processing fails or the tab slows down, close other tabs or merge a smaller group.' },
       { question: 'Does merging change my original PDFs?', answer: 'No. The combined PDF is a separate download. Keep the originals until you have checked the merged copy.' },
