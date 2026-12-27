@@ -114,53 +114,61 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     slug: 'split-pdf',
     toolId: 'split',
     aliases: ['split', 'separate-pdf', 'extract-pdf-pages'],
-    h1Title: 'Split PDF Online — Extract Pages or Page Ranges',
-    metaTitle: 'Split PDF Online: Extract Pages & Ranges | ClickPDF',
-    metaDescription: 'Split a PDF online by page range or export separate pages. Review the results; processing time depends on the file and device.',
+    h1Title: 'Split PDFs by Page or Range',
+    metaTitle: 'Split PDF Pages Online: Ranges or Every Page | ClickPDF',
+    metaDescription: 'Split PDF pages by range or make one PDF per page in a ZIP. Filled values stay visible, but fields are no longer editable; bookmarks are not kept.',
     keywords: 'split PDF online, split PDF by page range, extract PDF pages, separate PDF pages',
     targetKeywords: ['split PDF online', 'split PDF by page range', 'extract PDF pages', 'separate PDF pages'],
-    badge: 'Instant Page Extraction',
+    badge: 'Page extraction',
     overviewHeading: 'Split PDF Pages or Page Ranges',
-    overview: 'Enter page numbers or ranges to extract, or use the available per-page output option. Review the resulting PDFs before sharing and confirm that the selected pages are correct.',
-    secondaryOverview: 'Selected file contents are processed in your browser; the page may still request site resources and enabled services. Processing time and practical file size depend on the document and available device memory.',
-    privacyHighlight: 'Zero Cloud Storage: The original file remains in your device’s local memory. The newly created extract files are packaged directly as standard PDFs ready for immediate download.',
-    stepsHeading: 'How to Split and Extract PDF Pages',
+    overview: 'Choose page numbers or ranges such as 1-3, 5 to create a new PDF, or select the option to save every page as a separate PDF in a ZIP. For multiple files, the same page selection is checked against each PDF and files without those pages receive an error. Page content and dimensions are retained. Filled form values stay visible but fields are no longer editable; bookmarks are not kept. The original PDFs are not changed.',
+    secondaryOverview: 'Selected PDF contents are processed in your browser. The page may still request site resources, ads, and enabled third-party services. Processing capacity depends on the PDF, browser, and available device memory.',
+    privacyHighlight: 'Browser-Based Processing: Selected PDF contents are handled in your browser rather than sent to ClickPDF document-processing servers. The page may still request resources and enabled third-party services.',
+    stepsHeading: 'How to Split a PDF',
     steps: [
       {
         step: 1,
-        title: 'Choose Your PDF Document',
-        description: 'Drop your multi-page PDF into the workspace or browse your local file system.'
+        title: 'Add PDF files',
+        description: 'Choose one or more PDFs from your device.'
       },
       {
         step: 2,
-        title: 'Specify Page Ranges or Extraction Mode',
-        description: 'Type specific page numbers (e.g. 1-4, 7) or choose "Split Every Page" to generate individual single-page documents.'
+        title: 'Choose pages to extract',
+        description: 'Enter page numbers or ranges such as 1-3, 5, or select the option to create a separate PDF for every page in a ZIP.'
       },
       {
         step: 3,
-        title: 'Download Extracted Files',
-        description: 'Click "Split PDF" to generate and download your extracted files individually or as a clean ZIP package.'
+        title: 'Split and review',
+        description: 'Create the PDF or ZIP, then open the downloaded files to check the pages and form values.'
       }
     ],
     faqs: [
       {
-        question: 'Can I extract multiple non-consecutive page ranges at once?',
-        answer: 'Yes! Simply comma-separate your ranges, such as "1-3, 7, 10-15". ClickPDF will extract precisely those pages in your exact requested order.'
+        question: 'How do I enter pages or ranges?',
+        answer: 'Enter positive page numbers or ranges separated by commas, such as 1-3, 5. Pages are numbered from 1, and the output follows the order you enter. Empty input, zero, text, backwards ranges, and pages past the end of a PDF are rejected.'
       },
       {
-        question: 'What happens if I enter an invalid page number?',
-        answer: 'ClickPDF validates your page inputs against the document total before generating, ensuring no broken or missing pages occur.'
+        question: 'Can I save each page as its own PDF?',
+        answer: 'Yes. Select “Create one PDF per page and download them as a ZIP.” The archive contains a one-page PDF for each page; when you select multiple source files, each file has its own folder.'
       },
       {
-        question: 'Can I split password-protected PDFs?',
-        answer: 'If the document is protected with Web Crypto, use our Unlock PDF tool first to decrypt it, then split pages freely.'
+        question: 'What happens to filled forms and bookmarks?',
+        answer: 'Filled form values stay visible because they are flattened into the page, but fields are no longer editable. Bookmarks are not kept. The original PDF is unchanged.'
+      },
+      {
+        question: 'Why can’t I split a password-protected or damaged PDF?',
+        answer: 'Encrypted PDFs cannot be opened by Split PDF. Remove the password in a trusted PDF app first. If a file is damaged or cannot be read, try opening and re-saving it in a PDF app.'
+      },
+      {
+        question: 'How many pages or files can I split at once?',
+        answer: 'There is no fixed page-count or file-size cap. The browser and device need memory for the source and output PDFs, especially when creating a ZIP for every page. If processing fails or the tab slows down, try fewer or smaller files.'
       }
     ],
     benefits: [
-      { title: 'Custom Range Syntax', desc: 'Easily define ranges like 1-5, 8, 12-20 with automatic validation.', iconName: 'Sliders' },
-      { title: 'Page Range Selection', desc: 'Enter page numbers or ranges to choose the content to extract.', iconName: 'Gauge' },
-      { title: 'ZIP Batch Download', desc: 'Multiple extracted pages can be bundled automatically into a single ZIP.', iconName: 'Archive' },
-      { title: 'Browser File Processing', desc: 'Selected file contents are processed in your browser; page resources and enabled services may still make requests.', iconName: 'Lock' }
+      { title: 'Page selection', desc: 'Extract single pages or comma-separated ranges, checked against each source PDF.', iconName: 'Sliders' },
+      { title: 'One PDF per page', desc: 'Create a separate one-page PDF for every page and download the files in a ZIP.', iconName: 'Archive' },
+      { title: 'Page content and size', desc: 'Copied pages retain their content and dimensions. Filled form values stay visible but are not editable.', iconName: 'FileText' },
+      { title: 'Browser processing', desc: 'Selected PDF contents are handled in your browser; practical batch size depends on available device memory.', iconName: 'Cpu' }
     ],
     relatedToolIds: ['merge', 'organize', 'compress', 'pdf-to-text']
   },

@@ -4,6 +4,7 @@ import { LocalOutputStore } from '../utils/localOutputStore';
 import { runPdfBackground } from '../utils/pdfBackground';
 import { extractPdfText } from '../utils/pdfTextExtraction';
 import { buildPdfTextComparisonReport } from '../utils/pdfTextComparison.mjs';
+import { addSplitPagesToZip, validateSplitRange } from '../utils/pdfSplitEngine.mjs';
 import { DocumentSelector } from './DocumentSelector';
 import { startDownloadCountdown, DownloadRequestGate } from '../utils/downloadCountdown';
 import { PDFTool } from '../types';
@@ -241,6 +242,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
   const [imagePages, setImagePages] = useState<ImagePageItem[]>([]);
   const [deletedImagePages, setDeletedImagePages] = useState<ImagePageItem[]>([]);
   const [splitRange, setSplitRange] = useState('1');
+  const [splitEveryPage, setSplitEveryPage] = useState(false);
   const [imageOrientation, setImageOrientation] = useState<'auto' | 'portrait' | 'landscape'>('portrait');
   const [imagePageSize, setImagePageSize] = useState<'a4' | 'letter' | 'fit-image'>('a4');
   const [imageFitMode, setImageFitMode] = useState<'contain' | 'cover' | 'original'>('contain');
@@ -848,10 +850,13 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
     }
 
     if (tool.id === 'split') {
-      const parts = splitRange.split(',').map(s => s.trim()).filter(Boolean);
-      if (parts.length === 0) {
-        setErrorMessage('Please enter valid page numbers or range (e.g. 1-3, 5).');
-        return;
+      if (!splitEveryPage) {
+        try {
+          validateSplitRange(splitRange);
+        } catch (error) {
+          setErrorMessage(error instanceof Error ? error.message : String(error));
+          return;
+        }
       }
     }
 
@@ -951,25 +956,54 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
         }
         details = `Adjusted the PDF CropBox by ${cropMarginPercent}% on each side for ${cropped} of ${files.length} file(s). Cropping changes the visible/printable page box; it does not erase hidden content or provide secure redaction.${failures.length ? ` Failed: ${failures.join('; ')}` : ''}`;
       } else if (tool.id === 'split') {
-        // Parse split range e.g. "1, 2, 3-5"
-        const pagesToKeep: number[] = [];
-        const parts = splitRange.split(',').map(s => s.trim());
-        for (const p of parts) {
-          if (p.includes('-')) {
-            const [start, end] = p.split('-').map(Number);
-            if (!isNaN(start) && !isNaN(end)) {
-              for (let i = start; i <= end; i++) pagesToKeep.push(i);
-            }
-          } else {
-            const val = Number(p);
-            if (!isNaN(val)) pagesToKeep.push(val);
-          }
-        }
-        if (pagesToKeep.length === 0) {
-          throw new Error('Please enter valid page numbers or range (e.g. 1-3, 5).');
-        }
+        if (splitEveryPage) {
+          const zip = new JSZip();
+          const zipRoot = zip.folder('ClickPDF_Split_Pages');
+          const failures: string[] = [];
+          let successCount = 0;
+          let totalPages = 0;
 
-        if (files.length === 1) {
+          for (let index = 0; index < files.length; index++) {
+            const file = files[index];
+            setProcessingStatus(`Extracting pages from ${index + 1} of ${files.length}: ${file.name}...`);
+            const baseName = file.name.replace(/\.[^/.]+$/, '') || `document-${index + 1}`;
+            const fileFolder = files.length > 1
+              ? zipRoot.folder(`${String(index + 1).padStart(2, '0')}_${baseName}`)
+              : zipRoot;
+            const item = fileItems[index];
+            try {
+              totalPages += await addSplitPagesToZip(file, fileFolder);
+              successCount++;
+            } catch (error) {
+              const message = formatMemoryErrorMessage(error, file.name);
+              failures.push(`${file.name}: ${message}`);
+              if (item) {
+                setProcessedFilesMap(current => ({
+                  ...current,
+                  [item.id]: {
+                    data: new Uint8Array(),
+                    fileName: file.name,
+                    originalSize: file.size,
+                    newSize: 0,
+                    status: 'error',
+                    errorMessage: message
+                  }
+                }));
+              }
+            }
+            await yieldToMainThread(35);
+          }
+
+          if (successCount === 0) {
+            throw new Error(`Could not extract pages from any PDF. ${failures.join('; ')}`);
+          }
+          setProcessingStatus('Packaging one PDF per page into a ZIP archive...');
+          resultData = await zip.generateAsync({ type: 'uint8array' });
+          outputName = files.length === 1
+            ? `split_pages_${files[0].name.replace(/\.[^/.]+$/, '') || 'document'}.zip`
+            : `split_pages_${successCount}_documents.zip`;
+          details = `Created ${totalPages} one-page PDFs from ${successCount} of ${files.length} source file(s). Filled form values stay visible, but fields are no longer editable; bookmarks are not kept.${failures.length ? ` Failed: ${failures.join('; ')}` : ''}`;
+        } else if (files.length === 1) {
           const primary = files[0];
           const item = fileItems[0];
           setProcessingStatus('Extracting selected pages...');
@@ -984,9 +1018,9 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
               }
             });
           }
-          resultData = await splitPdfFile(primary, pagesToKeep);
+          resultData = await splitPdfFile(primary, splitRange);
           outputName = `split_${primary.name}`;
-          details = `Extracted pages ${pagesToKeep.join(', ')} into a new PDF.`;
+          details = `Extracted pages ${splitRange} into a new PDF. Filled form values stay visible, but fields are no longer editable; bookmarks are not kept.`;
 
           if (item) {
             setProcessedFilesMap({
@@ -1008,6 +1042,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
           const zipFolder = zip.folder('ClickPDF_Split_Files') || zip;
           let successCount = 0;
           let failCount = 0;
+          const failures: string[] = [];
 
           for (let i = 0; i < files.length; i++) {
             const f = files[i];
@@ -1027,7 +1062,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
             }
 
             try {
-              const splitData = await splitPdfFile(f, pagesToKeep);
+              const splitData = await splitPdfFile(f, splitRange);
               const splitName = `split_${f.name.replace(/\.[^/.]+$/, '')}.pdf`;
               zipFolder.file(splitName, splitData);
               successCount++;
@@ -1050,6 +1085,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
             } catch (itemErr: any) {
               failCount++;
               const errorMsg = formatMemoryErrorMessage(itemErr, f.name);
+              failures.push(`${f.name}: ${errorMsg}`);
               if (item) {
                 setProcessedFilesMap(prev => ({
                   ...prev,
@@ -1068,11 +1104,11 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
             }
           }
 
-          if (successCount === 0) throw new Error(`Could not extract pages from any document. Please verify page range.`);
+          if (successCount === 0) throw new Error(`Could not extract pages from any PDF. ${failures.join('; ')}`);
           setProcessingStatus('Packaging batch ZIP archive...');
           resultData = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
           outputName = `split_documents_${successCount}_files.zip`;
-          details = `Successfully extracted pages ${pagesToKeep.join(', ')} across ${successCount} documents. Each file auto-downloads above in 5s, or you can download the complete ZIP archive below.`;
+          details = `Successfully extracted pages ${splitRange} from ${successCount} of ${files.length} PDFs. The ZIP contains one extracted PDF per source file.${failures.length ? ` Failed: ${failures.join('; ')}` : ''}`;
         }
       } else if (tool.id === 'compress') {
         const compressOptions: CompressPdfOptions = {
@@ -2855,20 +2891,33 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
           )}
 
           {tool.id === 'split' && (
-            <div className="text-xs">
-              <label className="font-semibold text-slate-700 block mb-1">
-                {t.pagesToExtractLabel}
+            <div className="space-y-2 text-xs">
+              <label className="flex items-center gap-2 font-semibold text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={splitEveryPage}
+                  onChange={(event) => setSplitEveryPage(event.target.checked)}
+                  className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                />
+                Create one PDF per page and download them as a ZIP
               </label>
-              <input
-                type="text"
-                value={splitRange}
-                onChange={(e) => setSplitRange(e.target.value)}
-                placeholder="1-3, 5"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              />
-              <p className="text-[11px] text-slate-400 mt-1">
-                Enter single page numbers or ranges separated by commas.
-              </p>
+              {!splitEveryPage && (
+                <div>
+                  <label className="font-semibold text-slate-700 block mb-1">
+                    {t.pagesToExtractLabel}
+                  </label>
+                  <input
+                    type="text"
+                    value={splitRange}
+                    onChange={(e) => setSplitRange(e.target.value)}
+                    placeholder="1-3, 5"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  />
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Enter positive page numbers or ranges, such as 1-3, 5. The selection is checked against each PDF.
+                  </p>
+                </div>
+              )}
             </div>
           )}
 

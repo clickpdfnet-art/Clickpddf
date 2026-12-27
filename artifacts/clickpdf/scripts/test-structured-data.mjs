@@ -430,7 +430,7 @@ test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and Breadcru
       tool.steps.map((step) => ({ title: step.title, description: step.description })),
       `${url} visible HowTo copy matches its JSON-LD steps`,
     );
-    const expectedFaqCount = tool.id === 'merge' ? 5 : 6;
+    const expectedFaqCount = tool.id === 'merge' || tool.id === 'split' ? 5 : 6;
     assert.equal(tool.faqs.length, expectedFaqCount, `${url} has the expected number of tool-specific FAQs`);
     assert.equal(new Set(tool.faqs.map((faq) => faq.question.trim().toLocaleLowerCase())).size, expectedFaqCount, `${url} has no repeated FAQ questions`);
     assert.equal((content.match(/<details>/g) || []).length, expectedFaqCount, `${url} visibly renders the same FAQs`);
@@ -459,6 +459,25 @@ test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and Breadcru
         'Merge page outputs contain no stale bookmark wording',
       );
       assert.match(visibleText, /There is no fixed file-count or file-size cap/i);
+    }
+    if (tool.id === 'split') {
+      assert.equal(tool.title, 'Split PDF Pages Online: Ranges or Every Page | ClickPDF');
+      assert.equal(tool.name, 'Split PDFs by Page or Range');
+      assert.equal(tool.faqs.length, 5, 'Split PDF has five tool-specific questions');
+      assert.doesNotMatch(visibleText, /instant page extraction|zero cloud storage/i);
+      const description = /split pdf pages by range or make one pdf per page in a zip\. filled values stay visible, but fields are no longer editable; bookmarks are not kept\./i;
+      assert.match(tool.description, description, 'Split PDF meta description describes the verified form and bookmark behavior');
+      assert.match(visibleText, /filled form values stay visible because they are flattened into the page, but fields are no longer editable\. bookmarks are not kept\./i);
+      assert.match(JSON.stringify(nodes), /filled form values stay visible because they are flattened into the page, but fields are no longer editable\. bookmarks are not kept\./i);
+      const llms = await readFile(path.join(publicDir, 'llms.txt'), 'utf8');
+      const llmsFull = await readFile(path.join(publicDir, 'llms-full.txt'), 'utf8');
+      assert.match(llms, description, 'llms.txt uses the Split PDF meta description');
+      assert.match(llmsFull, description, 'llms-full.txt uses the Split PDF meta description');
+      assert.doesNotMatch(
+        [tool.description, visibleText, JSON.stringify(nodes), llms, llmsFull].join(' '),
+        /instant page extraction|zero cloud storage/i,
+        'Split PDF outputs do not include unsupported speed or storage claims',
+      );
     }
     for (const faq of tool.faqs) {
       assert.ok(visibleText.includes(faq.question), `${url} visibly includes FAQ question: ${faq.question}`);
