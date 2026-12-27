@@ -8,8 +8,7 @@ category: الخصوصية والأمان
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 دقائق للقراءة
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: تعرّف على كيفية معالجة أدوات ClickPDF المدعومة للملفات في المتصفح، وحدود هذا الأسلوب، ولماذا قد تستخدم موارد الصفحة الشبكة.
 seoTitle: معالجة PDF داخل المتصفح أكثر أماناً بشكل أساسي

@@ -8,7 +8,7 @@ routepath: /blog/gop-hay-sap-xep-lai-pdf-vi/
 category: Năng suất
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Tìm hiểu khi nào nên gộp các tệp PDF riêng biệt và khi nào cần đổi thứ tự trang trong một tệp PDF.
 seotitle: Gộp PDF hay sắp xếp lại trang? | ClickPDF
 seodescription: Tìm hiểu sự khác nhau giữa gộp các PDF riêng biệt và đổi thứ tự trang trong một PDF, sau đó kiểm tra kết quả trước khi chia sẻ.

@@ -8,7 +8,7 @@ routepath: /blog/laczyc-pdf-czy-zmienic-kolejnosc-stron-pl/
 category: Produktywność
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Sprawdź, kiedy łączyć osobne pliki PDF, a kiedy zmienić kolejność stron w jednym pliku.
 seotitle: Łączyć PDF-y czy zmieniać kolejność stron? | ClickPDF
 seodescription: Poznaj różnicę między łączeniem osobnych plików PDF a zmianą kolejności stron w jednym pliku i sprawdź efekt przed udostępnieniem.

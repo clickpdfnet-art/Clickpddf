@@ -9,7 +9,7 @@ category: Document Safety
 date: April 05, 2026
 dateModified: 2026-10-25
 readTime: 6 min read
-author: Document Forensics Lab
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80
 summary: Learn the visual principles of applying diagonal watermarks to investor decks, draft manuscripts, and internal audits to deter unauthorized leaks.
 targetTool: watermark

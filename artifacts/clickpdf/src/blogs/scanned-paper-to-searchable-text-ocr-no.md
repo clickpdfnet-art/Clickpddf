@@ -8,7 +8,7 @@ category: Dokumentarbeidsflyt
 date: April 07, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: ClickPDF Research Group
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: Lås opp statiske skanninger, kvitteringer og historiske arkiver med nettleserbasert optisk tegnkjenning som forvandler flate bilder til aktiv, kopierbar tekst.
 seoTitle: Gjør skannede PDF-er søkbare med OCR | ClickPDF

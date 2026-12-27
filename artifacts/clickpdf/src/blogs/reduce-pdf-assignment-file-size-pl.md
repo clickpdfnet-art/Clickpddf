@@ -8,7 +8,7 @@ category: Poradniki studenckie
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Praktyczne sposoby na zmniejszenie rozmiaru pliku PDF pracy zaliczeniowej poniżej 2 MB dla uczelnianych portali LMS z zachowaniem czytelności, jakości obrazów i zasad przesyłania.
 seoTitle: Jak zmniejszyć rozmiar pliku PDF poniżej 2 MB dla LMS

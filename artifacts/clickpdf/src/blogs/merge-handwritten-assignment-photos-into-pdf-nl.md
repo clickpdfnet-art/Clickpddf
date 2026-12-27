@@ -8,7 +8,7 @@ category: Studentengidsen
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min leestijd
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Voeg handgeschreven opdrachtfoto's samen tot één leesbare PDF op je telefoon. Organiseer de paginavolgorde, controleer de helderheid en bereid een bestand voor voor indiening bij de universiteit.
 seoTitle: Handgeschreven opdrachtfoto's samenvoegen tot een PDF

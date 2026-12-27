@@ -8,7 +8,7 @@ category: Obieg dokumentów
 date: April 07, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: ClickPDF Research Group
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: Odblokuj statyczne skany, paragony i dokumenty historyczne dzięki przeglądarkowemu rozpoznawaniu znaków optycznych, które zamienia obrazy w tekst.
 seoTitle: Zamień skany PDF na tekst przeszukiwalny dzięki OCR | ClickP

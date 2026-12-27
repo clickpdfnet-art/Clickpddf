@@ -8,8 +8,7 @@ category: Desain Kreatif
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: Ubah foto smartphone, rendering arsitektur, dan mockup desain menjadi portofolio PDF seragam dengan rasio aspek asli dan tanpa distorsi.
 seoTitle: Cara Cepat Buat Portofolio Foto PDF Profesional | ClickPDF

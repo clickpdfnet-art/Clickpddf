@@ -8,7 +8,7 @@ category: Produktivitet
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: En steg-för-steg-guide för att kombinera flersidiga kontrakt, bilagor och identitetshandlingar till enhetliga, professionella inlämningar som uppfyller strikta krav.
 seoTitle: Slå ihop PDF-filer för visum, domstol och skatt | ClickPDF

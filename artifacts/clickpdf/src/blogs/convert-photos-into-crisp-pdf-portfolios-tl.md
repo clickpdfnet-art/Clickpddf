@@ -8,8 +8,7 @@ category: Malikhaing Disenyo
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: Gawing uniform na PDF portfolio ang iyong mga larawan mula sa smartphone, architectural renderings, at design mockups na may tamang aspect ratio at walang distortion.
 seoTitle: Paano Gumawa ng PDF Photo Portfolio | ClickPDF

@@ -735,7 +735,12 @@ test('all public routes keep localized heads, verified article metadata, heading
     'sitemap includes human-reviewed localized tool pages, English blog posts, and eleven shared public routes',
   );
 
-  const expectedPersonAuthors = new Set(['Sarah Jenkins', 'Khurram Shah', 'Asad Tariq']);
+  assert.ok(
+    blogPosts.every(
+      ({ metadata }) => metadata.author === 'ClickPDF Editorial Team' && !metadata.authortype,
+    ),
+    'all article sources use the editorial team rather than individual or invented author personas',
+  );
   let articleCount = 0;
   for (const url of urls) {
     const { html, nodes } = await readHeadSchemas(url);
@@ -770,8 +775,8 @@ test('all public routes keep localized heads, verified article metadata, heading
     }
 
     const authorName = posting.author?.name || '';
-    const expectedAuthorType = expectedPersonAuthors.has(authorName) ? 'Person' : 'Organization';
-    assert.equal(posting.author?.['@type'], expectedAuthorType, `${url} author type reflects a person or publishing organization`);
+    assert.equal(posting.author?.['@type'], 'Organization', `${url} author uses the publishing organization`);
+    assert.equal(authorName, 'ClickPDF Editorial Team', `${url} uses the canonical editorial author`);
   }
   assert.equal(articleCount, indexableBlogPosts.length, 'every indexable English article page has BlogPosting schema');
 
@@ -817,6 +822,16 @@ test('all public routes keep localized heads, verified article metadata, heading
 
   const llms = await readFile(path.join(publicDir, 'llms.txt'), 'utf8');
   const llmsFull = await readFile(path.join(publicDir, 'llms-full.txt'), 'utf8');
+  assert.match(
+    llms,
+    /Protect PDF Online.*ClickPDF Protect creates an encrypted wrapper, not standard PDF password protection\. Normal readers cannot open its contents; use ClickPDF Unlock\./,
+    'the machine-readable tool description explains the ClickPDF-specific format and reader limitation',
+  );
+  assert.doesNotMatch(
+    `${llms}\n${llmsFull}`,
+    /Zero-Knowledge Architecture|Brute-Force Resistant|strictly complies with ISO 32000|ISO 32000 standard adherence/i,
+    'machine-readable copy excludes unsupported security and standards claims',
+  );
   assert.doesNotMatch(
     `${llms}\n${llmsFull}`,
     /selected files are processed locally in the browser instead of being uploaded/i,

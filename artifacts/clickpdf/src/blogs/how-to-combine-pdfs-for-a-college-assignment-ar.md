@@ -9,7 +9,7 @@ category: أدلة للطلاب
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: رتّب صفحة الغلاف والواجب والمراجع والملاحق، ثم ادمج ملفات PDF وتحقق من المستند قبل تسليمه.
 seotitle: كيفية دمج ملفات PDF لواجب جامعي | ClickPDF
 seodescription: تعرّف على طريقة دمج ملفات PDF لواجب جامعي، وترتيب الغلاف والمراجع والملاحق، ثم التحقق من اكتمال الصفحات ووضوح الملف قبل التسليم مع الالتزام بتعليمات المدرّس.

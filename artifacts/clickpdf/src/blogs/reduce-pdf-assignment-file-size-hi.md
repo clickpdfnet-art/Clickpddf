@@ -8,7 +8,7 @@ category: छात्र गाइड
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 मिनट का पाठ
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: यूनिवर्सिटी एलएमएस पोर्टल के लिए पीडीएफ असाइनमेंट फ़ाइल का आकार 2 एमबी से कम करने के व्यावहारिक तरीके, साथ ही पठनीयता, छवि गुणवत्ता और अपलोड नियमों की जांच करना।
 seoTitle: LMS अपलोड के लिए पीडीएफ असाइनमेंट का आकार 2 एमबी से कम करें

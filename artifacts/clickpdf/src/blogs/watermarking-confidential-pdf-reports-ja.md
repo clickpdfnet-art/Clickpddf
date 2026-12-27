@@ -8,7 +8,7 @@ category: ドキュメントの安全性
 date: April 05, 2026
 dateModified: 2026-10-27
 readTime: 2 min read
-author: Document Forensics Lab
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80
 summary: 投資家向け資料、ドラフト原稿、内部監査文書に斜めの透かしを入れる視覚的原則を学び、不正流出を抑止する方法を習得しましょう。
 seoTitle: 機密性の高いPDFレポートへ透かしを入れる戦略 | ClickPDF

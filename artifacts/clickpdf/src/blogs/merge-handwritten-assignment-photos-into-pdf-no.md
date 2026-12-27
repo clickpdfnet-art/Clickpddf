@@ -8,7 +8,7 @@ category: Studentguider
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Slå sammen håndskrevne oppgavebilder til en lesbar PDF på telefonen. Organiser siderekkefølgen, sjekk klarheten og klargjør filen for innlevering.
 seoTitle: Slå sammen håndskrevne oppgavebilder til PDF på mobil

@@ -8,7 +8,7 @@ category: Quy trình tài liệu
 date: April 07, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: ClickPDF Research Group
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: Mở khóa các bản quét tĩnh, biên lai và hồ sơ lịch sử với nhận diện ký tự quang học dựa trên trình duyệt giúp chuyển đổi ảnh phẳng thành văn bản.
 seoTitle: Làm cho file PDF quét có thể tìm kiếm với OCR | ClickPDF

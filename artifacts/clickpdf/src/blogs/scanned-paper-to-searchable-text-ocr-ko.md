@@ -8,7 +8,7 @@ category: 문서 워크플로우
 date: April 07, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: ClickPDF Research Group
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: 평면 이미지를 활성 상태의 복사 가능한 텍스트로 변환하는 브라우저 기반 광학 문자 인식(OCR)을 통해 정적 스캔, 영수증 및 기록 문서를 활용하세요.
 seoTitle: OCR 기술로 스캔된 PDF를 검색 가능하게 변환 | ClickPDF

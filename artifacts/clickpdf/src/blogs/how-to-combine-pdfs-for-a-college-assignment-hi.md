@@ -9,7 +9,7 @@ category: विद्यार्थियों के लिए मार्�
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: कवर पेज, असाइनमेंट, संदर्भ और परिशिष्ट सही क्रम में रखकर PDF जोड़ें और जमा करने से पहले जाँचें।
 seotitle: कॉलेज असाइनमेंट के लिए PDF कैसे जोड़ें | ClickPDF
 seodescription: कॉलेज असाइनमेंट के PDF जोड़ने, कवर पेज और संदर्भ क्रम में रखने तथा जमा करने से पहले अंतिम PDF जाँचने का तरीका जानें। सभी पेजों की पूर्णता व स्पष्टता जाँचें।

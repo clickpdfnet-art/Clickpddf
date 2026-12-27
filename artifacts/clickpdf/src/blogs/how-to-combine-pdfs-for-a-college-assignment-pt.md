@@ -9,7 +9,7 @@ category: Guias para estudantes
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Organize a capa, o trabalho, as referências e os anexos, junte os PDFs e confira o documento final antes de enviar.
 seotitle: Como juntar PDFs para um trabalho universitário | ClickPDF
 seodescription: Saiba como juntar PDFs para um trabalho universitário, ordenar a capa e as referências, reunir os arquivos e revisar o PDF final.

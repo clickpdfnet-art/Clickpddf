@@ -8,8 +8,7 @@ category: Design créatif
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 min de lecture
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: Transformez vos photos de smartphone, rendus architecturaux et maquettes de design en portfolios PDF uniformes avec le bon format et sans distorsion.
 seoTitle: Créer un portfolio photo PDF | ClickPDF

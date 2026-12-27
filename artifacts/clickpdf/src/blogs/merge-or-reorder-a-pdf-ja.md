@@ -8,7 +8,7 @@ routepath: /blog/pdf-ketsugou-to-page-jun-henkou-ja/
 category: 作業効率
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: 複数のPDFを結合する場合と、1つのPDF内でページ順を変える場合の違いを紹介します。
 seotitle: PDFの結合とページ順の変更、どちらを選ぶ？ | ClickPDF
 seodescription: 複数のPDFファイルを1つに結合する場合と、1つのPDF内でページの順序を変更する場合の違いを解説します。用途に合ったClickPDFのツールを選び、共有前に完成した文書を開いて、ページの順番や必要な内容が正しいか確認してください。提出先の指定も確認しましょう。

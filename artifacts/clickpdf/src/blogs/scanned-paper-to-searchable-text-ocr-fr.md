@@ -8,7 +8,7 @@ category: Flux de travail documentaire
 date: April 07, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: ClickPDF Research Group
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: Débloquez les scans statiques, les reçus et les archives historiques grâce à la reconnaissance optique de caractères basée sur le navigateur qui transforme les images plates en texte vivant et copiable.
 seoTitle: Rendre les PDF scannés interrogeables via OCR | ClickPDF

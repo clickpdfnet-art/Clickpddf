@@ -8,7 +8,7 @@ routepath: /blog/pdf-birlestir-ve-sayfa-sirala-tr/
 category: Verimlilik
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Ayrı PDF dosyalarını ne zaman birleştirmeniz, tek bir PDF’deki sayfaların sırasını ne zaman değiştirmeniz gerektiğini öğrenin.
 seotitle: PDF Birleştirme mi Sayfa Sıralama mı? | ClickPDF
 seodescription: Ayrı PDF dosyalarını birleştirmekle tek bir PDF’deki sayfa sırasını değiştirmek arasındaki farkı öğrenin ve paylaşmadan önce sonucu kontrol edin.

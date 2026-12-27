@@ -8,7 +8,7 @@ category: Przewodniki dla studentów
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Połącz zdjęcia odręcznych zadań w czytelny plik PDF na swoim telefonie. Uporządkuj kolejność stron, sprawdź czytelność i przygotuj plik do przesłania na uczelnię.
 seoTitle: Łączenie zdjęć odręcznych zadań w plik PDF na telefonie

@@ -237,7 +237,7 @@
       },
       "protect": {
         "introHeading": "ClickPDF専用形式でPDFを保護",
-        "intro": "ClickPDF ProtectはAES-256-GCMを使って専用の保護ファイルを作成します。通常のPDFに閲覧パスワードを追加する機能ではありません。設定したパスワードを保管し、あとで開くときはClickPDF Unlockを使ってください。",
+        "intro": "ClickPDF ProtectはAES-256-GCMを使って専用の保護ファイルを作成します。通常のPDFに閲覧パスワードを追加する機能ではありません。設定したパスワードを保管し、あとで開くときはClickPDF Unlockを使ってください。 通常のPDFリーダーでは保護された内容を開けません。ClickPDF Unlockを使用してください。",
         "stepsHeading": "ClickPDF Protectで保護ファイルを作る3つの手順",
         "steps": [
           {
@@ -1375,7 +1375,7 @@
       },
       "protect": {
         "introHeading": "ClickPDF کے مخصوص فارمیٹ میں PDF محفوظ کریں",
-        "intro": "ClickPDF Protect، AES-256-GCM استعمال کر کے اپنی مخصوص protected فائل بناتا ہے۔ یہ عام PDF میں معمول کا open-password نہیں لگاتا۔ مقررہ password محفوظ رکھیں؛ فائل بعد میں کھولنے کے لیے ClickPDF Unlock استعمال کریں۔",
+        "intro": "ClickPDF Protect، AES-256-GCM استعمال کر کے اپنی مخصوص protected فائل بناتا ہے۔ یہ عام PDF میں معمول کا open-password نہیں لگاتا۔ مقررہ password محفوظ رکھیں؛ فائل بعد میں کھولنے کے لیے ClickPDF Unlock استعمال کریں۔ عام PDF ریڈرز محفوظ مواد نہیں کھول سکتے؛ ClickPDF Unlock استعمال کریں۔",
         "stepsHeading": "ClickPDF Protect سے فائل محفوظ کرنے کے تین مراحل",
         "steps": [
           {
@@ -2513,7 +2513,7 @@
       },
       "protect": {
         "introHeading": "PDF im ClickPDF-eigenen Format schützen",
-        "intro": "ClickPDF Protect erstellt mit AES-256-GCM eine proprietäre geschützte Datei. Dabei wird kein übliches Öffnungspasswort in eine normale PDF eingefügt. Bewahren Sie das festgelegte Passwort auf und nutzen Sie später ClickPDF Unlock zum Öffnen.",
+        "intro": "ClickPDF Protect erstellt mit AES-256-GCM eine proprietäre geschützte Datei. Dabei wird kein übliches Öffnungspasswort in eine normale PDF eingefügt. Bewahren Sie das festgelegte Passwort auf und nutzen Sie später ClickPDF Unlock zum Öffnen. Normale PDF-Reader können die geschützten Inhalte nicht öffnen; verwenden Sie ClickPDF Unlock.",
         "stepsHeading": "Datei in drei Schritten mit ClickPDF Protect schützen",
         "steps": [
           {
@@ -3786,7 +3786,7 @@
       },
       "protect": {
         "introHeading": "ClickPDF Protect से PDF सुरक्षित करें",
-        "intro": "यह टूल ब्राउज़र में AES-256-GCM का उपयोग करके ClickPDF का अपना encrypted wrapper बनाता है। यह सामान्य PDF-reader password security नहीं है; फ़ाइल खोलने के लिए पासवर्ड रखें और ClickPDF Unlock इस्तेमाल करें।",
+        "intro": "यह टूल ब्राउज़र में AES-256-GCM का उपयोग करके ClickPDF का अपना encrypted wrapper बनाता है। यह सामान्य PDF-reader password security नहीं है; फ़ाइल खोलने के लिए पासवर्ड रखें और ClickPDF Unlock इस्तेमाल करें। सामान्य PDF रीडर सुरक्षित सामग्री नहीं खोल सकते; ClickPDF Unlock इस्तेमाल करें।",
         "stepsHeading": "ClickPDF Protect से PDF सुरक्षित करने के तीन चरण",
         "steps": [
           {
@@ -4924,7 +4924,7 @@
       },
       "protect": {
         "introHeading": "حماية PDF باستخدام ClickPDF Protect",
-        "intro": "تنشئ الأداة حاوية ClickPDF مشفّرة باستخدام AES-256-GCM في المتصفح. ليست هذه ميزة كلمة مرور PDF قياسية؛ احتفظ بكلمة المرور وافتح الملف باستخدام ClickPDF Unlock.",
+        "intro": "تنشئ الأداة حاوية ClickPDF مشفّرة باستخدام AES-256-GCM في المتصفح. ليست هذه ميزة كلمة مرور PDF قياسية؛ احتفظ بكلمة المرور وافتح الملف باستخدام ClickPDF Unlock. لا تستطيع قارئات PDF العادية فتح المحتوى المحمي؛ استخدم ClickPDF Unlock.",
         "stepsHeading": "حماية PDF باستخدام ClickPDF Protect في ثلاث خطوات",
         "steps": [
           {
@@ -6062,7 +6062,7 @@
       },
       "protect": {
         "introHeading": "Protéger un PDF avec ClickPDF Protect",
-        "intro": "L’outil crée dans le navigateur une enveloppe chiffrée ClickPDF avec AES-256-GCM. Ce n’est pas la protection par mot de passe standard d’un PDF ; gardez le mot de passe et utilisez ClickPDF Unlock pour ouvrir le fichier.",
+        "intro": "L’outil crée dans le navigateur une enveloppe chiffrée ClickPDF avec AES-256-GCM. Ce n’est pas la protection par mot de passe standard d’un PDF ; gardez le mot de passe et utilisez ClickPDF Unlock pour ouvrir le fichier. Les lecteurs PDF ordinaires ne peuvent pas ouvrir le contenu protégé ; utilisez ClickPDF Unlock.",
         "stepsHeading": "Protéger un PDF avec ClickPDF Protect en trois étapes",
         "steps": [
           {
@@ -7515,7 +7515,7 @@
       },
       "protect": {
         "introHeading": "使用 ClickPDF 格式为 PDF 添加密码保护",
-        "intro": "在浏览器中使用 AES-256-GCM 加密文件。生成的是 ClickPDF 专用保护格式，只能通过 ClickPDF Unlock 和正确密码打开；忘记密码后无法恢复。",
+        "intro": "在浏览器中使用 AES-256-GCM 加密文件。生成的是 ClickPDF 专用保护格式，只能通过 ClickPDF Unlock 和正确密码打开；忘记密码后无法恢复。 普通 PDF 阅读器无法打开受保护的内容；请使用 ClickPDF Unlock。",
         "stepsHeading": "三步保护 PDF",
         "steps": [
           {
@@ -8653,7 +8653,7 @@
       },
       "protect": {
         "introHeading": "Protektahan ang PDF sa ClickPDF format",
-        "intro": "Gumagamit ang tool ng AES-256-GCM sa browser. Nasa espesyal na ClickPDF format ang output at mabubuksan lang sa ClickPDF Unlock gamit ang tamang password; hindi mare-recover ang nakalimutang password.",
+        "intro": "Gumagamit ang tool ng AES-256-GCM sa browser. Nasa espesyal na ClickPDF format ang output at mabubuksan lang sa ClickPDF Unlock gamit ang tamang password; hindi mare-recover ang nakalimutang password. Hindi mabubuksan ng karaniwang PDF reader ang protektadong nilalaman; gamitin ang ClickPDF Unlock.",
         "stepsHeading": "Protektahan ang PDF sa tatlong hakbang",
         "steps": [
           {
@@ -9791,7 +9791,7 @@
       },
       "protect": {
         "introHeading": "Protege un PDF con el formato de ClickPDF",
-        "intro": "El navegador usa AES-256-GCM para cifrar el archivo. El resultado tiene un formato protegido propio de ClickPDF y requiere ClickPDF Unlock y la contraseña correcta; una contraseña olvidada no se puede recuperar.",
+        "intro": "El navegador usa AES-256-GCM para cifrar el archivo. El resultado tiene un formato protegido propio de ClickPDF y requiere ClickPDF Unlock y la contraseña correcta; una contraseña olvidada no se puede recuperar. Los lectores PDF normales no pueden abrir el contenido protegido; usa ClickPDF Unlock.",
         "stepsHeading": "Protege un PDF en tres pasos",
         "steps": [
           {
@@ -10254,7 +10254,7 @@
     "tools": {
       "protect": {
         "introHeading": "Proteggere un PDF nel formato ClickPDF",
-        "intro": "Protect crea un file protetto nel formato personalizzato ClickPDF con crittografia AES-256-GCM. Non aggiunge la normale protezione con password compatibile con tutti i lettori PDF: per aprire il risultato usa ClickPDF Unlock e la password impostata.",
+        "intro": "Protect crea un file protetto nel formato personalizzato ClickPDF con crittografia AES-256-GCM. Non aggiunge la normale protezione con password compatibile con tutti i lettori PDF: per aprire il risultato usa ClickPDF Unlock e la password impostata. I normali lettori PDF non possono aprire il contenuto protetto; usa ClickPDF Unlock.",
         "stepsHeading": "Proteggere un PDF in tre passaggi",
         "steps": [
           {
@@ -11392,7 +11392,7 @@
     "tools": {
       "protect": {
         "introHeading": "Beskytt en PDF i ClickPDF-format",
-        "intro": "Protect lager en beskyttet fil i ClickPDFs eget format med AES-256-GCM-kryptering. Dette er ikke standard PDF-passordbeskyttelse som støttes av alle PDF-lesere. Bruk ClickPDF Unlock og passordet du angir for å åpne resultatet.",
+        "intro": "Protect lager en beskyttet fil i ClickPDFs eget format med AES-256-GCM-kryptering. Dette er ikke standard PDF-passordbeskyttelse som støttes av alle PDF-lesere. Bruk ClickPDF Unlock og passordet du angir for å åpne resultatet. Vanlige PDF-lesere kan ikke åpne det beskyttede innholdet; bruk ClickPDF Unlock.",
         "stepsHeading": "Beskytt en PDF i tre trinn",
         "steps": [
           {
@@ -12530,7 +12530,7 @@
     "tools": {
       "protect": {
         "introHeading": "Proteger um PDF no formato ClickPDF",
-        "intro": "Protect cria um arquivo protegido no formato próprio da ClickPDF com criptografia AES-256-GCM. Não é a proteção padrão por senha compatível com todos os leitores de PDF. Para abrir o resultado, use o ClickPDF Unlock e a senha definida.",
+        "intro": "Protect cria um arquivo protegido no formato próprio da ClickPDF com criptografia AES-256-GCM. Não é a proteção padrão por senha compatível com todos os leitores de PDF. Para abrir o resultado, use o ClickPDF Unlock e a senha definida. Leitores de PDF comuns não conseguem abrir o conteúdo protegido; use o ClickPDF Unlock.",
         "stepsHeading": "Proteja um PDF em três etapas",
         "steps": [
           {
@@ -14163,7 +14163,7 @@
       },
       "protect": {
         "introHeading": "Защитите PDF в формате ClickPDF",
-        "intro": "Зашифруйте содержимое PDF в браузере и сохраните файл в специальной оболочке ClickPDF. Это не стандартная защита PDF паролем: для открытия используйте ClickPDF Unlock или совместимое хранилище.",
+        "intro": "Зашифруйте содержимое PDF в браузере и сохраните файл в специальной оболочке ClickPDF. Это не стандартная защита PDF паролем: для открытия используйте ClickPDF Unlock или совместимое хранилище. Обычные программы для чтения PDF не могут открыть защищённое содержимое; используйте ClickPDF Unlock.",
         "stepsHeading": "Защитите PDF за три шага",
         "steps": [
           {
@@ -15301,7 +15301,7 @@
       },
       "protect": {
         "introHeading": "ClickPDF 형식으로 PDF 보호하기",
-        "intro": "브라우저에서 PDF 내용을 암호화하고 ClickPDF 전용 보호 파일로 저장하세요. 표준 PDF 비밀번호 보호 형식이 아니므로 ClickPDF Unlock 또는 호환되는 저장소로 열어야 합니다.",
+        "intro": "브라우저에서 PDF 내용을 암호화하고 ClickPDF 전용 보호 파일로 저장하세요. 표준 PDF 비밀번호 보호 형식이 아니므로 ClickPDF Unlock 또는 호환되는 저장소로 열어야 합니다. 일반 PDF 리더는 보호된 내용을 열 수 없습니다. ClickPDF Unlock을 사용하세요.",
         "stepsHeading": "세 단계로 PDF 보호하기",
         "steps": [
           {
@@ -16439,7 +16439,7 @@
       },
       "protect": {
         "introHeading": "PDF'yi ClickPDF biçiminde koruyun",
-        "intro": "PDF içeriğini tarayıcıda şifreleyin ve ClickPDF'ye özel korumalı dosya olarak kaydedin. Bu, standart PDF parola koruması değildir; dosyayı ClickPDF Unlock veya uyumlu bir kasayla açın.",
+        "intro": "PDF içeriğini tarayıcıda şifreleyin ve ClickPDF'ye özel korumalı dosya olarak kaydedin. Bu, standart PDF parola koruması değildir; dosyayı ClickPDF Unlock veya uyumlu bir kasayla açın. Normal PDF okuyucuları korunan içeriği açamaz; ClickPDF Unlock kullanın.",
         "stepsHeading": "PDF'yi üç adımda koruyun",
         "steps": [
           {
@@ -17262,7 +17262,7 @@
       },
       "protect": {
         "introHeading": "Beveilig een PDF in ClickPDF-formaat",
-        "intro": "Versleutel de geselecteerde PDF in de browser met AES-256-GCM en sla deze op als een ClickPDF-beschermd bestand. Dit is geen standaard PDF-wachtwoordbeveiliging; openen kan met ClickPDF Unlock.",
+        "intro": "Versleutel de geselecteerde PDF in de browser met AES-256-GCM en sla deze op als een ClickPDF-beschermd bestand. Dit is geen standaard PDF-wachtwoordbeveiliging; openen kan met ClickPDF Unlock. Gewone PDF-lezers kunnen de beschermde inhoud niet openen; gebruik ClickPDF Unlock.",
         "stepsHeading": "Een PDF in drie stappen beveiligen",
         "steps": [
           {
@@ -18400,7 +18400,7 @@
       },
       "protect": {
         "introHeading": "Zabezpiecz PDF w formacie ClickPDF",
-        "intro": "Zaszyfruj wybraną zawartość PDF w przeglądarce za pomocą AES-256-GCM i zapisz ją jako plik chroniony przez ClickPDF. To nie jest standardowe hasło PDF; plik otwiera ClickPDF Unlock.",
+        "intro": "Zaszyfruj wybraną zawartość PDF w przeglądarce za pomocą AES-256-GCM i zapisz ją jako plik chroniony przez ClickPDF. To nie jest standardowe hasło PDF; plik otwiera ClickPDF Unlock. Zwykłe czytniki PDF nie mogą otworzyć chronionej zawartości; użyj ClickPDF Unlock.",
         "stepsHeading": "Zabezpiecz PDF w trzech krokach",
         "steps": [
           {
@@ -19538,7 +19538,7 @@
       },
       "protect": {
         "introHeading": "Skydda en PDF i ClickPDF-format",
-        "intro": "Kryptera valt PDF-innehåll i webbläsaren med AES-256-GCM och spara en ClickPDF-skyddad fil. Det är inte standardlösenordsskydd för PDF; öppna filen med ClickPDF Unlock.",
+        "intro": "Kryptera valt PDF-innehåll i webbläsaren med AES-256-GCM och spara en ClickPDF-skyddad fil. Det är inte standardlösenordsskydd för PDF; öppna filen med ClickPDF Unlock. Vanliga PDF-läsare kan inte öppna det skyddade innehållet; använd ClickPDF Unlock.",
         "stepsHeading": "Skydda en PDF i tre steg",
         "steps": [
           {
@@ -20811,7 +20811,7 @@
       },
       "protect": {
         "introHeading": "Lindungi PDF dengan format ClickPDF",
-        "intro": "Enkripsi PDF yang dipilih di browser menggunakan AES-256-GCM dan simpan sebagai file terlindungi ClickPDF. Format ini bukan perlindungan kata sandi PDF standar; gunakan ClickPDF Unlock untuk membukanya.",
+        "intro": "Enkripsi PDF yang dipilih di browser menggunakan AES-256-GCM dan simpan sebagai file terlindungi ClickPDF. Format ini bukan perlindungan kata sandi PDF standar; gunakan ClickPDF Unlock untuk membukanya. Pembaca PDF biasa tidak dapat membuka isi yang dilindungi; gunakan ClickPDF Unlock.",
         "stepsHeading": "Lindungi PDF dalam tiga langkah",
         "steps": [
           {
@@ -21949,7 +21949,7 @@
       },
       "protect": {
         "introHeading": "Bảo vệ PDF bằng định dạng ClickPDF",
-        "intro": "Mã hóa PDF đã chọn trong trình duyệt bằng AES-256-GCM rồi lưu thành tệp được bảo vệ ClickPDF. Đây không phải là bảo vệ bằng mật khẩu PDF tiêu chuẩn; hãy dùng ClickPDF Unlock để mở.",
+        "intro": "Mã hóa PDF đã chọn trong trình duyệt bằng AES-256-GCM rồi lưu thành tệp được bảo vệ ClickPDF. Đây không phải là bảo vệ bằng mật khẩu PDF tiêu chuẩn; hãy dùng ClickPDF Unlock để mở. Trình đọc PDF thông thường không thể mở nội dung được bảo vệ; hãy dùng ClickPDF Unlock.",
         "stepsHeading": "Bảo vệ PDF trong ba bước",
         "steps": [
           {

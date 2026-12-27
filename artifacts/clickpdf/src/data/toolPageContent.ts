@@ -207,7 +207,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       { step: 3, title: 'Download the protected file', description: 'Save the output and retain the password; use ClickPDF Unlock to open this ClickPDF-protected format later.' },
     ],
     faqs: [
-      { question: 'Does Protect PDF add a standard PDF password?', answer: 'No. ClickPDF Protect creates a custom encrypted wrapper; it is not the standard password-protection feature used by ordinary PDF readers.' },
+      { question: 'Does Protect PDF add a standard PDF password?', answer: 'No. It creates a ClickPDF-specific encrypted format, not standard PDF open-password encryption. Normal PDF readers cannot open the protected contents; use ClickPDF Unlock with the correct password.' },
       { question: 'Can Adobe Acrobat or another PDF viewer open the protected output directly?', answer: 'The custom protected file is intended to be opened with ClickPDF Unlock and the correct password, not treated as a regular PDF by every viewer.' },
       { question: 'What happens if I forget the password?', answer: 'The password is required to unlock the protected file. Keep it somewhere secure; the tool does not promise password recovery or bypass.' },
       { question: 'Is the source PDF overwritten when it is protected?', answer: 'No. Download the protected output as a separate file and keep the original according to your own security requirements.' },
@@ -226,7 +226,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       { question: 'Can Unlock PDF remove a password from any PDF?', answer: 'No. It is for the custom protected files created by ClickPDF Protect; it does not bypass passwords on arbitrary standard PDFs.' },
       { question: 'Do I need the same password used during protection?', answer: 'Yes. Enter the correct password associated with that ClickPDF-protected file to decrypt it.' },
       { question: 'Will a wrong password recover or reset the file?', answer: 'No. A wrong password cannot unlock the protected content, and the tool does not provide a password bypass or reset.' },
-      { question: 'Can I open the protected file in a normal PDF reader first?', answer: 'The custom wrapper is not a regular PDF until it has been unlocked. Use ClickPDF Unlock, then open the resulting PDF in a compatible viewer.' },
+      { question: 'Can I open the protected contents in a normal PDF reader?', answer: 'No. The file is a ClickPDF-specific wrapper, not a standard PDF with an open password. Use ClickPDF Unlock first, then open the restored PDF in a reader.' },
       { question: 'Does unlocking change the protected source file?', answer: 'No. The tool produces an unlocked output; keep or remove the protected input based on your own needs.' },
       { question: 'Are protected file contents sent to a document server?', answer: 'Supported file processing runs in the browser. The webpage may still request its resources and enabled third-party services.' },
     ],

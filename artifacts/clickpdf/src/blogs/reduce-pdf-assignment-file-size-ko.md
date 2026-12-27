@@ -8,7 +8,7 @@ category: 학생 가이드
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11분 분량
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: 대학 LMS 포털을 위해 PDF 과제 파일 크기를 2MB 미만으로 줄이는 실용적인 방법으로 가독성, 이미지 품질, 업로드 규칙 확인을 포함합니다.
 seoTitle: LMS 업로드를 위해 PDF 과제 파일 크기 2MB 미만으로 줄이기

@@ -8,7 +8,7 @@ category: Guías para estudiantes
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Métodos prácticos para reducir el tamaño de un PDF de tarea a menos de 2 MB para portales LMS universitarios, cuidando la legibilidad, la calidad de imagen y las normas de subida.
 seoTitle: Reducir tamaño PDF de tarea a menos de 2 MB para LMS

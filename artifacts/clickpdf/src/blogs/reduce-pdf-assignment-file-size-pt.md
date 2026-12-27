@@ -8,7 +8,7 @@ category: Guias para estudantes
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Métodos práticos para reduzir o tamanho de um arquivo PDF de trabalho para menos de 2 MB para portais LMS universitários, verificando a legibilidade, a qualidade da imagem e as regras de upload.
 seoTitle: Reduzir tamanho PDF de trabalho para menos de 2 MB

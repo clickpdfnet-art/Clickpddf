@@ -8,7 +8,7 @@ category: طلباء کے لیے رہنما
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 منٹ کا مطالعہ
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: یونیورسٹی ایل ایم ایس پورٹلز کے لیے پی ڈی ایف اسائنمنٹ فائل کا سائز 2 ایم بی سے کم کرنے کے عملی طریقے، جبکہ پڑھنے کی اہلیت، امیج کوالٹی اور اپ لوڈ کے اصولوں کو چیک کرنا۔
 seoTitle: یونیورسٹی LMS کے لیے پی ڈی ایف اسائنمنٹ کا سائز 2 ایم بی سے

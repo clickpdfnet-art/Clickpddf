@@ -8,7 +8,7 @@ category: Hướng dẫn cho sinh viên
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Các cách thiết thực để giảm kích thước tệp PDF bài tập xuống dưới 2 MB cho các cổng LMS đại học trong khi vẫn đảm bảo tính dễ đọc, chất lượng hình ảnh và quy tắc tải lên.
 seoTitle: Giảm kích thước PDF xuống dưới 2 MB để tải lên LMS

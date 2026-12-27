@@ -8,7 +8,7 @@ category: Alur Kerja Dokumen
 date: April 07, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: ClickPDF Research Group
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: Buka kunci hasil pindaian statis, kwitansi, dan catatan sejarah dengan pengenalan karakter optik berbasis browser yang mengubah gambar menjadi teks.
 seoTitle: Buat PDF Hasil Pindai Dapat Dicari dengan OCR | ClickPDF

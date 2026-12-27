@@ -239,7 +239,7 @@ export async function encryptPdfWithWebCrypto(
     color: rgb(0.88, 0.22, 0.22),
   });
 
-  page.drawText('THIS DOCUMENT IS PASSWORD PROTECTED', {
+  page.drawText('CLICKPDF-PROTECTED CONTENT', {
     x: 75,
     y: 655,
     size: 18,
@@ -247,7 +247,7 @@ export async function encryptPdfWithWebCrypto(
     color: rgb(0.12, 0.15, 0.22),
   });
 
-  page.drawText(`Military-Grade AES-256-GCM / ${iterations.toLocaleString()} PBKDF2-SHA256 Iterations`, {
+  page.drawText(`AES-256-GCM / ${iterations.toLocaleString()} PBKDF2-SHA256 Iterations`, {
     x: 75,
     y: 635,
     size: 10,
@@ -290,7 +290,7 @@ export async function encryptPdfWithWebCrypto(
     });
   }
 
-  page.drawText('Zero-Server Guarantee: Encryption performed purely inside browser memory.', {
+  page.drawText('File contents and password are processed in this browser.', {
     x: 75,
     y: 490,
     size: 9,
@@ -317,7 +317,7 @@ export async function encryptPdfWithWebCrypto(
     color: rgb(0.15, 0.25, 0.55),
   });
 
-  page.drawText('1. Open ClickPDF (or use the ClickPDF Unlock Tool).', {
+  page.drawText('Normal PDF readers cannot open the protected contents.', {
     x: 75,
     y: 375,
     size: 10.5,
@@ -325,7 +325,7 @@ export async function encryptPdfWithWebCrypto(
     color: rgb(0.18, 0.22, 0.32),
   });
 
-  page.drawText('2. Upload this protected file and enter the secret password.', {
+  page.drawText('Use ClickPDF Unlock with the password set during protection.', {
     x: 75,
     y: 350,
     size: 10.5,
@@ -333,7 +333,7 @@ export async function encryptPdfWithWebCrypto(
     color: rgb(0.18, 0.22, 0.32),
   });
 
-  page.drawText('3. The browser Web Crypto engine will verify and decrypt original pages instantly.', {
+  page.drawText('The browser will attempt to decrypt and restore the original PDF.', {
     x: 75,
     y: 325,
     size: 10.5,
@@ -350,7 +350,7 @@ export async function encryptPdfWithWebCrypto(
   });
 
   // Footer note
-  page.drawText('ClickPDF · Client-Side PDF Tools · Compliant with ISO 32000 & W3C Web Cryptography', {
+  page.drawText('ClickPDF-specific encrypted format · Open protected contents with ClickPDF Unlock.', {
     x: 50,
     y: 40,
     size: 8.5,
@@ -682,7 +682,7 @@ export function base64ToUint8Array(base64: string): Uint8Array {
 }
 
 /**
- * Generate a standalone offline HTML vault that any recipient can open in any browser to decrypt the PDF.
+ * Generate a standalone offline HTML vault that decrypts with the browser's Web Crypto API.
  */
 export function generateStandaloneDecryptorHtml(
   rawPackage: Uint8Array,
@@ -827,7 +827,7 @@ export function generateStandaloneDecryptorHtml(
     <div class="header">
       <div class="badge">Web Crypto ${meta.algo || 'AES-256-GCM'}</div>
       <h1>Protected PDF Vault</h1>
-      <p class="sub">This document is protected with client-side zero-knowledge encryption.</p>
+      <p class="sub">This is a ClickPDF-specific encrypted format, not standard PDF password protection.</p>
     </div>
 
     <div class="info">

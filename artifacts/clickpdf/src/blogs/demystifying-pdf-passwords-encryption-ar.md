@@ -2,33 +2,28 @@
 id: art-6-ar
 locale: ar
 translationGroup: demystifying-pdf-passwords-encryption
-title: توضيح كلمات مرور PDF وتشفير المعرفة الصفرية
+title: الفرق بين كلمات مرور PDF وحماية ClickPDF
 slug: pdf-passwords-zero-knowledge-encryption-ar-ar
 category: هندسة الأمان
 date: April 08, 2026
 dateModified: 2026-10-27
 readTime: 5 دقائق قراءة
-author: Khurram Shah, Cryptography Analyst
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
-summary: افهم كيف تحمي تقنية التشفير من جانب العميل AES-256 الملفات المالية والقانونية السرية دون الاعتماد على مفاتيح رئيسية من جانب الخادم.
-seoTitle: توضيح كلمات مرور PDF وتشفير المعرفة الصفرية
-seoDescription: قم بتأمين ملفات PDF محلياً باستخدام تشفير AES-256 من جانب العميل. اكتشف كيف تحافظ تقنية المعرفة الصفرية على خصوصية بياناتك.
-seoKeywords: تشفير PDF, AES-256, أمان المعرفة الصفرية, كلمة مرور PDF
-imageAlt: توضيح كلمات مرور PDF وتشفير المعرفة الصفرية
+summary: تنشئ الأداة حاوية ClickPDF مشفّرة باستخدام AES-256-GCM في المتصفح. ليست هذه ميزة كلمة مرور PDF قياسية؛ احتفظ بكلمة المرور وافتح الملف باستخدام ClickPDF Unlock. لا تستطيع قارئات PDF العادية فتح المحتوى المحمي؛ استخدم ClickPDF Unlock.
+seoTitle: الفرق بين كلمات مرور PDF وحماية ClickPDF
+seoDescription: تنشئ الأداة ملفًا مشفّرًا بتنسيق ClickPDF، وليس حماية بكلمة مرور PDF قياسية. لا تستطيع قارئات PDF العادية فتح المحتوى المحمي؛ استخدم ClickPDF Unlock.
+seoKeywords: تشفير PDF, AES-256, تنسيق ClickPDF, حماية المستندات, كلمة مرور PDF
+imageAlt: الفرق بين كلمات مرور PDF وحماية ClickPDF
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/
-targetToolTitle: أداة حماية PDF بنظام AES-256
-targetToolCta: حماية PDF بكلمة مرور مع تشفير المعرفة الصفرية
-breadcrumbs: [{"name":"الرئيسية","url":"https://www.clickpdf.net/"},{"name":"أدوات PDF","url":"https://www.clickpdf.net/#tools"},{"name":"توضيح كلمات مرور PDF وتشفير المعرفة الصفرية","url":"https://www.clickpdf.net/blog/pdf-passwords-zero-knowledge-encryption-ar-ar/"}]
+targetToolTitle: افتح ClickPDF Protect
+targetToolCta: افتح ClickPDF Protect
+breadcrumbs: [{"name":"الرئيسية","url":"https://www.clickpdf.net/"},{"name":"أدوات PDF","url":"https://www.clickpdf.net/#tools"},{"name":"الفرق بين كلمات مرور PDF وحماية ClickPDF","url":"https://www.clickpdf.net/blog/pdf-passwords-zero-knowledge-encryption-ar-ar/"}]
 ---
 
 لحماية التوقعات المالية الحساسة أو الاتفاقيات الخاصة، من الضروري فهم كيفية عمل تشفير PDF فعلياً. يفترض الكثيرون أن جميع حماية كلمات المرور متطابقة، لكن الآلية الأساسية تُحدث فرقاً هائلاً.
 
-يعتمد التشفير التجاري القياسي غالباً على خوادم البائع لتطبيق الأقفال، مما يعني أن مزود الخدمة يمتلك مفاتيح رئيسية ووصولاً مؤقتاً إلى ملفاتك غير المشفرة. إذا تعرضت تلك الشركة لاختراق داخلي أو تلقت أمراً قضائياً، فقد يتم كشف مستنداتك.
+تنشئ الأداة حاوية ClickPDF مشفّرة باستخدام AES-256-GCM في المتصفح. ليست هذه ميزة كلمة مرور PDF قياسية؛ احتفظ بكلمة المرور وافتح الملف باستخدام ClickPDF Unlock. لا تستطيع قارئات PDF العادية فتح المحتوى المحمي؛ استخدم ClickPDF Unlock.
 
-يتبع تشفير المعرفة الصفرية (Zero-knowledge) من جانب العميل فلسفة معاكسة تماماً للأمان. عندما تقوم بحماية ملف PDF باستخدام معيار Web Crypto الأصلي للمتصفح، يقوم تشفير AES-256 بقفل مستندك بالكامل داخل جهازك المحلي باستخدام مئات الآلاف من جولات اشتقاق المفاتيح. كلمة مرورك السرية لا تنتقل أبداً عبر الإنترنت، ولا يحتفظ أي خادم بعيد بمفتاح فك التشفير.
-
-مقايضة حماية المعرفة الصفرية الحقيقية هي المسؤولية. نظراً لعدم وجود باب خلفي، لا يمكن استعادة كلمات المرور المنسية عبر رابط إعادة التعيين. عند تأمين الملفات المهمة، فإن إقران كلمة مرورك بتلميح سياقي مفيد أو تخزينها في خزانة كلمات مرور موثوقة يضمن وصول الأطراف المخولة دائماً إلى البيانات.
-
-استخدام التشفير القوي من جانب العميل يمنح الأفراد والشركات أماناً من الدرجة العسكرية دون المساس بالخصوصية.
+تحتاج إلى كلمة المرور لفتح الملف المحمي. احتفظ بها في مكان آمن؛ ولا تعد الأداة باستعادة كلمة المرور أو تجاوزها.

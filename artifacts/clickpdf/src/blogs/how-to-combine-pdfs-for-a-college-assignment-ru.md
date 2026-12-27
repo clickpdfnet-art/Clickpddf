@@ -9,7 +9,7 @@ category: Руководства для студентов
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Расположите титульный лист, работу, источники и приложения по порядку, объедините PDF и проверьте файл перед сдачей.
 seotitle: Как объединить PDF для учебной работы | ClickPDF
 seodescription: Узнайте, как объединить PDF для учебной работы, расположить титульный лист и источники и проверить итоговый файл перед сдачей.

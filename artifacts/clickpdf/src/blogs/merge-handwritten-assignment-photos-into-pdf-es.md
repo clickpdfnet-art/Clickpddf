@@ -8,7 +8,7 @@ category: Guías para estudiantes
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Combina fotos de trabajos escritos a mano en un PDF legible desde tu móvil. Organiza el orden de las páginas, revisa la claridad y prepara el archivo para la universidad.
 seoTitle: Combinar fotos de trabajos escritos a mano en PDF móvil

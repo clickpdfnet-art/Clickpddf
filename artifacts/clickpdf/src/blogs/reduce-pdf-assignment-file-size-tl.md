@@ -8,7 +8,7 @@ category: Gabay para sa Mag-aaral
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Mga praktikal na paraan para paliitin ang PDF assignment file size nang mas mababa sa 2MB para sa university LMS portals habang sinusuri ang pagiging mababasa, kalidad ng larawan, at mga panuntunan sa pag-upload.
 seoTitle: Paliitin ang PDF Assignment Size nang mas mababa sa 2MB

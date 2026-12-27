@@ -8,7 +8,7 @@ routepath: /blog/pdf-zusammenfuegen-oder-seiten-ordnen-de/
 category: Produktivität
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Erfahren Sie, wann Sie einzelne PDF-Dateien zusammenfügen und wann Sie die Seitenreihenfolge in einer PDF ändern sollten.
 seotitle: PDF zusammenfügen oder Seiten ordnen? | ClickPDF
 seodescription: Fügen Sie getrennte PDFs zusammen oder ordnen Sie Seiten in einer PDF neu. Erfahren Sie, welches Tool passt, und prüfen Sie das Ergebnis vor dem Teilen.

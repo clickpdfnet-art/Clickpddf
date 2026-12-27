@@ -8,7 +8,7 @@ category: Produktivitas
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: Panduan langkah demi langkah untuk menggabungkan kontrak multi-halaman, lampiran, dan dokumen identitas menjadi pengajuan yang bersatu dan profesional yang memenuhi persyaratan ketat.
 seoTitle: Gabungkan PDF untuk Visa, Pengadilan & Pajak | ClickPDF

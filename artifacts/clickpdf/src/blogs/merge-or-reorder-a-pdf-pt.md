@@ -8,7 +8,7 @@ routepath: /blog/juntar-ou-reordenar-pdf-pt/
 category: Produtividade
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Saiba quando juntar arquivos PDF separados e quando alterar a ordem das páginas em um único PDF.
 seotitle: Juntar ou reorganizar um PDF? | ClickPDF
 seodescription: Entenda a diferença entre juntar PDFs separados e reorganizar páginas em um único arquivo e confira o resultado antes de compartilhar.

@@ -8,7 +8,7 @@ routepath: /blog/unire-o-riordinare-pdf-it/
 category: Produttività
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Scopri quando unire file PDF separati e quando cambiare l’ordine delle pagine in un unico PDF.
 seotitle: Unire o riordinare un PDF? | ClickPDF
 seodescription: Scopri la differenza tra unire PDF separati e riordinare le pagine di un singolo PDF, quindi controlla il risultato prima di condividerlo.

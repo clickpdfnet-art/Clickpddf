@@ -8,7 +8,7 @@ category: Hướng dẫn cho sinh viên
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Gộp các ảnh bài tập viết tay thành một file PDF dễ đọc trên điện thoại của bạn. Sắp xếp thứ tự trang, kiểm tra độ rõ nét và chuẩn bị file để nộp bài cho trường.
 seoTitle: Gộp ảnh bài tập viết tay thành PDF trên điện thoại

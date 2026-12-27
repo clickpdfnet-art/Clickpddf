@@ -8,7 +8,7 @@ routepath: /blog/pdf-samenvoegen-of-paginas-herschikken-nl/
 category: Productiviteit
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Lees wanneer u losse PDF-bestanden samenvoegt en wanneer u de volgorde van pagina’s in één PDF wijzigt.
 seotitle: PDF samenvoegen of pagina’s herschikken? | ClickPDF
 seodescription: Ontdek het verschil tussen losse PDF-bestanden samenvoegen en pagina’s in één PDF herschikken. Controleer het resultaat voordat u het deelt.

@@ -8,7 +8,7 @@ category: 学生指南
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 分钟阅读
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: 将大学 LMS 作业 PDF 文件大小缩减至 2MB 以下的实用方法，同时检查可读性、图像质量和上传规则。
 seoTitle: 将作业 PDF 文件大小缩减至 2MB 以下以供 LMS 上传

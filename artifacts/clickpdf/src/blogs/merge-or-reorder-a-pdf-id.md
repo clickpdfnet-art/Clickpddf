@@ -8,7 +8,7 @@ routepath: /blog/gabungkan-atau-atur-ulang-pdf-id/
 category: Produktivitas
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Ketahui kapan harus menggabungkan beberapa file PDF dan kapan perlu mengubah urutan halaman dalam satu PDF.
 seotitle: Gabungkan atau Susun Ulang PDF? | ClickPDF
 seodescription: Pelajari perbedaan antara menggabungkan PDF terpisah dan mengubah urutan halaman dalam satu PDF, lalu periksa hasilnya sebelum dibagikan.

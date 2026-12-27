@@ -8,8 +8,7 @@ category: Quyền riêng tư và Bảo mật
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: Tìm hiểu cách các công cụ ClickPDF được hỗ trợ xử lý tệp trong trình duyệt, giới hạn của cách làm này và lý do tài nguyên trang vẫn có thể dùng mạng.
 seoTitle: Tại sao xử lý PDF trong trình duyệt an toàn hơn

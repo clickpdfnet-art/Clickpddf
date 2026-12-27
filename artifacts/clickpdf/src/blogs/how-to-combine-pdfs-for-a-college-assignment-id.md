@@ -9,7 +9,7 @@ category: Panduan Mahasiswa
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Susun halaman sampul, tugas, referensi, dan lampiran, gabungkan PDF, lalu periksa berkas akhir sebelum dikumpulkan.
 seotitle: Cara Menggabungkan PDF untuk Tugas Kuliah | ClickPDF
 seodescription: Pelajari cara menggabungkan PDF untuk tugas kuliah, menyusun sampul dan referensi, lalu memeriksa dokumen akhir sebelum dikumpulkan.

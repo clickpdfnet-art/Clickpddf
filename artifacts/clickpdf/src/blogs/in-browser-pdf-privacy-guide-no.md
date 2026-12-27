@@ -8,8 +8,7 @@ category: Personvern og sikkerhet
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 min lesetid
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: Lær hvordan støttede ClickPDF-verktøy behandler filer i nettleseren, hvilke begrensninger dette har, og hvorfor sideressurser fortsatt kan bruke nettverket.
 seoTitle: Hvorfor er PDF-behandling i nettleseren tryggere?

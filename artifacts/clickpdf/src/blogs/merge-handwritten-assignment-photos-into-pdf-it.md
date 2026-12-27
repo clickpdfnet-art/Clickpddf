@@ -8,7 +8,7 @@ category: Guide per studenti
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Unisci le foto dei tuoi compiti scritti a mano in un unico PDF leggibile sul telefono. Organizza l'ordine delle pagine, controlla la chiarezza e prepara il file per la consegna all'università.
 seoTitle: Unire le foto di compiti scritti a mano in un PDF veloce

@@ -8,8 +8,7 @@ category: Confidentialité et sécurité
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 min de lecture
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: Découvrez comment les outils ClickPDF compatibles traitent les fichiers dans le navigateur, les limites de cette approche et pourquoi les ressources de la page peuvent encore utiliser le réseau.
 seoTitle: Pourquoi le traitement ClickPDF dans le navigateur est plus

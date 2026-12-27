@@ -8,7 +8,7 @@ category: छात्र गाइड
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 मिनट
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: अपने फोन पर हाथ से लिखे असाइनमेंट की तस्वीरों को एक पठनीय PDF में मर्ज करें। पेज का क्रम व्यवस्थित करें, स्पष्टता की जांच करें और यूनिवर्सिटी में जमा करने के लिए फाइल तैयार करें।
 seoTitle: मोबाइल पर हाथ से लिखे असाइनमेंट की फोटो को PDF में बदलें

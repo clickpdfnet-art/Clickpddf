@@ -9,7 +9,7 @@ category: 학생 가이드
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: 표지, 과제 본문, 참고문헌과 부록을 순서대로 정리해 PDF를 합치고 제출 전에 확인하세요.
 seotitle: 대학 과제용 PDF 파일 합치는 방법 | ClickPDF
 seodescription: 대학 과제용 PDF를 합치고 표지, 본문, 참고문헌, 부록을 올바른 순서로 정리하는 방법을 알아보세요. 제출 전에 모든 페이지가 있는지와 글자와 이미지가 잘 보이는지 확인하고, 학교의 파일 크기와 형식 제한도 확인하세요.

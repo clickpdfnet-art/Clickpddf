@@ -8,7 +8,7 @@ category: 문서 보안
 date: April 05, 2026
 dateModified: 2026-10-27
 readTime: 6 min read
-author: Document Forensics Lab
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80
 summary: 투자자용 데크, 초안 원고, 내부 감사 자료에 대각선 워터마크를 삽입하여 무단 유출을 방지하는 시각적 원칙을 알아보세요.
 seoTitle: 민감한 PDF 보고서에 워터마크를 삽입하는 전략 | ClickPDF

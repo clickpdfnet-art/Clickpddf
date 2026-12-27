@@ -159,7 +159,7 @@ export const GlobalDropOverlay: React.FC<GlobalDropOverlayProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-semibold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Global Quick Drop • 100% Client-Side</span>
+              <span>Global Quick Drop • Browser-Based Processing</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Drop your files anywhere to start

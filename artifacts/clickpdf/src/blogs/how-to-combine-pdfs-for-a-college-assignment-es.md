@@ -9,7 +9,7 @@ category: Guías para estudiantes
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Ordena la portada, el trabajo, las referencias y los anexos, y reúne los archivos PDF para entregar una sola copia revisada.
 seotitle: Cómo combinar PDF para un trabajo universitario | ClickPDF
 seodescription: Aprende a combinar PDF para un trabajo universitario: ordena la portada, las referencias y los anexos, une los archivos y revisa el documento final.

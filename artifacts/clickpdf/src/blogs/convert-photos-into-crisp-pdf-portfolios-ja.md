@@ -8,8 +8,7 @@ category: クリエイティブデザイン
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 2分で読めます
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: スマートフォンで撮影した写真、建築レンダリング、デザインモックアップを、アスペクト比を維持し歪みのない均一なPDFポートフォリオに変換します。
 seoTitle: プロ品質のPDF写真ポートフォリオを作成する方法 | ClickPDF

@@ -136,8 +136,8 @@ export const BASE_PDF_TOOLS: PDFTool[] = [
   {
     id: 'protect',
     title: 'Protect PDF',
-    description: 'Password-protect and encrypt PDF files using browser-based Web Crypto AES-256-GCM.',
-    extendedDescription: 'Encrypt your confidential documents with military-grade AES-256-GCM via browser Web Crypto APIs. Safe against unauthorized opening.',
+    description: 'Create a ClickPDF-specific encrypted PDF wrapper with browser-based AES-256-GCM.',
+    extendedDescription: 'Protect PDF encrypts the original PDF bytes into a ClickPDF-specific format, not a standard PDF open-password file. Normal PDF readers cannot open the protected contents; use ClickPDF Unlock with the correct password.',
     category: 'security',
     iconName: 'Lock',
     badge: 'Web Crypto',
@@ -148,8 +148,8 @@ export const BASE_PDF_TOOLS: PDFTool[] = [
   {
     id: 'unlock',
     title: 'Unlock PDF',
-    description: 'Decrypt and unlock Web Crypto password-protected PDF documents entirely in-browser.',
-    extendedDescription: 'Safely enter password credentials to decrypt and restore full read/print access to protected files locally without sending keys over the internet.',
+    description: 'Open files created by ClickPDF Protect with the correct password in your browser.',
+    extendedDescription: 'Unlock decrypts ClickPDF-specific protected files. It does not remove passwords from arbitrary standard PDFs.',
     category: 'security',
     iconName: 'Unlock',
     accentColor: 'from-slate-600 to-zinc-800',

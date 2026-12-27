@@ -5,7 +5,7 @@ routepath: /merge-handwritten-assignment-photos-into-pdf/
 category: Student Guides
 date: October 24, 2026
 dateModified: 2026-10-24
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Merge handwritten assignment photos into one readable PDF on your phone. Organize page order, check clarity, and prepare a file for university submission.
 seotitle: Merge Handwritten Assignment Photos Into PDF on Mobile
 seodescription: Learn how to merge handwritten assignment photos into one PDF on mobile, improve readability, organize pages, and prepare a file for university submission.

@@ -8,8 +8,7 @@ category: Integritet och säkerhet
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: Läs om hur ClickPDFs verktyg som stöds behandlar filer i webbläsaren, vilka begränsningar metoden har och varför sidresurser fortfarande kan använda nätverket.
 seoTitle: Varför PDF-behandling i webbläsaren är säkrare

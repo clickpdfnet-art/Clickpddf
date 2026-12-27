@@ -8,7 +8,7 @@ routepath: /blog/sla-ihop-eller-ordna-om-pdf-sv/
 category: Produktivitet
 date: October 29, 2026
 dateModified: 2026-10-29
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Ta reda på när du ska slå ihop separata PDF-filer och när du ska ändra sidordningen i en enda PDF.
 seotitle: Slå ihop eller ordna om en PDF? | ClickPDF
 seodescription: Lär dig skillnaden mellan att slå ihop separata PDF-filer och att ändra sidordningen i en PDF. Granska resultatet innan du delar det.

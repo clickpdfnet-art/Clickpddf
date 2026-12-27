@@ -8,7 +8,7 @@ category: Dokumentarbetsflöde
 date: April 07, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: ClickPDF Research Group
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80
 summary: Lås upp statiska skanningar, kvitton och historiska dokument med webbläsarbaserad optisk teckenigenkänning som förvandlar platta bilder till text.
 seoTitle: Gör skannade PDF-filer sökbara med OCR | ClickPDF

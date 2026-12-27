@@ -8,7 +8,7 @@ category: 文档安全
 date: April 05, 2026
 dateModified: 2026-10-27
 readTime: 6 min read
-author: Document Forensics Lab
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80
 summary: 了解为投资者演示文稿、文档草稿和内部审计报告添加对角水印的视觉原则，以防止未经授权的泄露。
 seoTitle: 为敏感 PDF 报告添加水印的策略与最佳实践 | ClickPDF

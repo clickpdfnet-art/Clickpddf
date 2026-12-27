@@ -9,7 +9,7 @@ category: طلبہ کے لیے رہنما
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: سرورق، اسائنمنٹ، حوالہ جات اور ضمیموں کو درست ترتیب میں رکھ کر PDF فائلیں جوڑیں اور جمع کرانے سے پہلے جانچیں۔
 seotitle: کالج اسائنمنٹ کے لیے PDF فائلیں جوڑیں | ClickPDF
 seodescription: کالج اسائنمنٹ کے لیے PDF فائلیں جوڑنے، سرورق اور حوالہ جات ترتیب دینے، اور آخری فائل جمع کرانے سے پہلے جانچنے کا طریقہ سیکھیں۔

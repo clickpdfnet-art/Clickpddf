@@ -9,7 +9,7 @@ category: Gidsen voor studenten
 date: October 28, 2026
 dateModified: 2026-10-28
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 summary: Zet voorblad, opdracht, bronnen en bijlagen in de juiste volgorde, voeg de pdf’s samen en controleer het bestand voor inlevering.
 seotitle: Pdf’s samenvoegen voor een universitaire opdracht | ClickPDF
 seodescription: Lees hoe je pdf’s voor een universitaire opdracht samenvoegt, het voorblad en de bronnen ordent en het eindbestand controleert.

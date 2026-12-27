@@ -8,7 +8,7 @@ category: Produttività
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: Un flusso di lavoro passo dopo passo per combinare contratti multipagina, appendici e documenti d'identità in presentazioni unificate e professionali conformi ai severi requisiti burocratici.
 seoTitle: Unire PDF per visti, tribunali e documenti fiscali | ClickPD

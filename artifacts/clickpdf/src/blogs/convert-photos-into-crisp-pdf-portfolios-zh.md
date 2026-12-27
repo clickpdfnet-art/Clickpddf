@@ -8,8 +8,7 @@ category: 创意设计
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 分钟阅读
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: 将智能手机摄影作品、建筑渲染图和设计模型转换为具有真实比例且无失真的统一PDF作品集。
 seoTitle: 制作精美PDF照片作品集与画册的专业指南 | ClickPDF

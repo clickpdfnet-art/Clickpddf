@@ -8,7 +8,7 @@ category: Studentguider
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 min read
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: Sammanfoga bilder av handskrivna inlämningar till en läsbar PDF på din telefon. Organisera sidordningen, kontrollera tydligheten och förbered en fil för universitetsinlämning.
 seoTitle: Sammanfoga bilder av handskrivna inlämningar till PDF

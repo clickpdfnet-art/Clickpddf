@@ -8,7 +8,7 @@ category: دستاویزی تحفظ
 date: April 05, 2026
 dateModified: 2026-10-27
 readTime: 6 min read
-author: Document Forensics Lab
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80
 summary: انویسٹر ڈیک، مسودات، اور اندرونی آڈٹ پر ترچھی واٹر مارک لگانے کے بصری اصول سیکھیں تاکہ غیر مجاز لیکس کو روکا جا سکے۔
 seoTitle: حساس پی ڈی ایف رپورٹس پر واٹر مارک لگائیں | ClickPDF

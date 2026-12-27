@@ -35,7 +35,7 @@ export const FAQ_DATA: FaqItem[] = [
     category: 'compliance',
     categoryLabel: 'Compliance & Safety',
     highlights: [
-      'Eliminates third-party data processor liability',
+      'Supported tools process selected files in the browser',
       'Check organizational requirements for regulated data',
       'Browser-based file processing'
     ]
@@ -57,7 +57,7 @@ export const FAQ_DATA: FaqItem[] = [
     id: 'file-size-limits',
     question: 'Are there any hidden file size limits or daily document restrictions?',
     answer:
-      'ClickPDF imposes no arbitrary cloud upload caps, no daily quotas, and no tiered paywalls. You can merge, split, rotate, or compress as many documents as you need. The only practical limitation is your device’s available hardware memory (RAM), which easily handles typical documents up to hundreds of pages.',
+      'ClickPDF does not show a fixed daily processing quota, but practical limits depend on the selected tool, browser, device memory, and file. Large documents may take longer or fail; check the individual tool page for its supported formats and requirements.',
     category: 'performance',
     categoryLabel: 'Limits & Performance',
     highlights: [
@@ -81,42 +81,16 @@ export const FAQ_DATA: FaqItem[] = [
     ]
   },
   {
-    id: 'pdf-standard-quality',
-    question: 'Will modified PDFs maintain high quality and work in Adobe Acrobat?',
-    answer:
-      'Absolutely. ClickPDF strictly complies with the international standard ISO 32000 for PDF documents. Vector shapes, embedded fonts, image resolutions, bookmarks, and form structures remain crisp and fully compatible with Adobe Acrobat Reader, macOS Preview, mobile PDF viewers, and commercial print drivers.',
-    category: 'features',
-    categoryLabel: 'Standard & Quality',
-    highlights: [
-      'Strict ISO 32000 PDF standard compliance',
-      'Preserves vector fonts and high-resolution images',
-      '100% compatible with Adobe Acrobat and all standard PDF readers'
-    ]
-  },
-  {
-    id: 'client-side-encryption',
-    question: 'How does client-side PDF encryption and password protection work?',
-    answer:
-      'When applying password protection, ClickPDF employs standard PDF cryptographic ciphers using your browser’s built-in Web Crypto API. The encryption keys are generated and applied ephemerally in your device’s memory, meaning neither ClickPDF nor any intermediary has any master key, backdoor, or recovery access.',
-    category: 'security',
-    categoryLabel: 'Privacy & Security',
-    highlights: [
-      'Standard cryptographic cipher generation',
-      'Zero backdoors or external key repositories',
-      'Password applied locally before file generation'
-    ]
-  },
-  {
     id: 'supported-platforms-devices',
-    question: 'Which devices and web browsers are fully supported by ClickPDF?',
+    question: 'Which devices and browsers can I use with ClickPDF?',
     answer:
-      'ClickPDF works seamlessly across all modern web browsers including Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Brave, and Opera. It is optimized for desktop computers, laptops, iPads, tablets, and smartphones, enabling fast, private document editing on Windows, macOS, Linux, Android, and iOS with no software installation required.',
+      'ClickPDF is designed for current web browsers on desktop and mobile devices. Available tools and features can vary with browser capabilities, file type, and device resources. Check the individual tool page for its supported formats and requirements.',
     category: 'technology',
     categoryLabel: 'Compatibility & Devices',
     highlights: [
-      'Compatible with Chrome, Safari, Firefox, Edge & Brave',
-      'Fully responsive on Desktop, Tablet, and Mobile',
-      'Runs on Windows, macOS, Linux, iOS & Android'
+      'Designed for current desktop and mobile browsers',
+      'Tool capabilities may vary by browser and device',
+      'Check each tool page for file support'
     ]
   }
 ];

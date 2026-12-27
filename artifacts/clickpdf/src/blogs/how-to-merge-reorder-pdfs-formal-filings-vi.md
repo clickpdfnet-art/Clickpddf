@@ -8,7 +8,7 @@ category: Năng suất
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 4 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: Hướng dẫn từng bước để kết hợp các hợp đồng nhiều trang, phụ lục và hồ sơ nhận dạng thành các bài nộp thống nhất, chuyên nghiệp đáp ứng các yêu cầu khắt khe.
 seoTitle: Gộp PDF cho Visa, Tòa án & Thuế | ClickPDF

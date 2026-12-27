@@ -201,7 +201,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'nav-terms',
         type: 'navigation',
         title: 'Terms of Service & Usage Agreement',
-        subtitle: 'Permitted use, ISO 32000 standard adherence, and open-source licenses',
+        subtitle: 'Permitted use, service limitations, and open-source licenses',
         badge: 'Legal',
         icon: <FileText className="w-4 h-4 text-cyan-500" />,
         action: () => {

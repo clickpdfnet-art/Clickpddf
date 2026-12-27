@@ -8,7 +8,7 @@ category: Studentengidsen
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 11 min leestijd
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/reduce-pdf-assignment/hero.jpg
 summary: Praktische manieren om de PDF-bestandsgrootte van opdrachten te verkleinen tot onder 2 MB voor LMS-portalen van universiteiten, met controle op leesbaarheid, beeldkwaliteit en uploadregels.
 seoTitle: PDF-opdrachtgrootte onder 2 MB voor LMS-uploads

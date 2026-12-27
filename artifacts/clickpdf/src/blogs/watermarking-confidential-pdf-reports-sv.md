@@ -8,7 +8,7 @@ category: Dokumentsäkerhet
 date: April 05, 2026
 dateModified: 2026-10-27
 readTime: 6 min read
-author: Document Forensics Lab
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80
 summary: Lär dig de visuella principerna för att applicera diagonala vattenstämplar på investerarpresentationer, utkast och interna granskningar för att förhindra obehöriga läckor.
 seoTitle: Vattenmärk känsliga PDF-rapporter | ClickPDF

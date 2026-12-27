@@ -8,8 +8,7 @@ category: Creatief Ontwerp
 date: April 06, 2026
 dateModified: 2026-10-27
 readTime: 4 min lezen
-author: Sarah Jenkins, Creative Director
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80
 summary: Zet smartphonefotografie, architecturale renders en ontwerpmodellen om in uniforme PDF-portfolio's met de juiste beeldverhoudingen en zonder vervorming.
 seoTitle: Maak een PDF Fotoportfolio | ClickPDF

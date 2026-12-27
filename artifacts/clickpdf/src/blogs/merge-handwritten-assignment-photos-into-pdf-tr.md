@@ -8,7 +8,7 @@ category: Öğrenci Rehberleri
 date: October 24, 2026
 dateModified: 2026-10-27
 readTime: 5 dk okuma
-author: Click Digital Services
+author: ClickPDF Editorial Team
 coverImage: /blog-assets/merge-handwritten-assignment/hero.webp
 summary: El yazısı ödev fotoğraflarını telefonunuzda okunabilir tek bir PDF'te birleştirin. Sayfa sırasını düzenleyin, netliği kontrol edin ve üniversite teslimi için dosya hazırlayın.
 seoTitle: Mobil Cihazda El Yazısı Ödevi Fotoğraflarını PDF'e Çevirme

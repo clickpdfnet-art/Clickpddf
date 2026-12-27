@@ -196,7 +196,7 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     faqs: [
       {
         question: 'Will compressing my PDF make the text blurry or unreadable?',
-        answer: 'No. Our compression engine optimizes redundant structural metadata and image streams while preserving vector font outlines, guaranteeing sharp readability on all screens and prints.'
+        answer: 'Compression can change image quality or file structure depending on the source PDF and settings. Review the saved PDF at your intended screen size and print conditions.'
       },
       {
         question: 'Can I batch compress multiple PDFs together?',
@@ -259,7 +259,7 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
       },
       {
         question: 'Does the converter reduce photo resolution or compress colors?',
-        answer: 'Original image dimensions and color depths are retained directly within the PDF media box, guaranteeing maximum visual fidelity for printing.'
+        answer: 'Image placement and appearance depend on the selected page size and margins. Review the exported PDF before printing.'
       }
     ],
     benefits: [
@@ -677,30 +677,30 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     aliases: ['protect', 'encrypt-pdf', 'lock-pdf', 'password-protect-pdf'],
     h1Title: 'Protect PDF Online — Use ClickPDF Encryption',
     metaTitle: 'Protect PDF Online: ClickPDF Format | ClickPDF',
-    metaDescription: 'Encrypt PDF files in your browser with ClickPDF Protect. This custom wrapper is not standard PDF password protection; open it with ClickPDF Unlock.',
+    metaDescription: 'ClickPDF Protect creates an encrypted wrapper, not standard PDF password protection. Normal readers cannot open its contents; use ClickPDF Unlock.',
     keywords: 'protect PDF online, password protect PDF, ClickPDF encrypted PDF wrapper, encrypt PDF in browser',
     targetKeywords: ['protect PDF online', 'protect PDF with password online', 'encrypt PDF in browser', 'ClickPDF protected PDF'],
-    badge: 'Hardware AES-256-GCM',
+    badge: 'AES-256-GCM',
     overviewHeading: 'Create a ClickPDF-Protected PDF File',
-    overview: 'This tool encrypts the selected PDF content in your browser and saves a ClickPDF-specific protected PDF wrapper. The output is not standard PDF password protection and must be opened with ClickPDF Unlock or the supplied compatible vault.',
+    overview: 'This tool encrypts the selected PDF contents in your browser and saves a ClickPDF-specific protected wrapper, not a standard PDF open-password file. Normal PDF readers cannot open the protected contents; use ClickPDF Unlock with the correct password.',
     secondaryOverview: 'Use a password you can retain securely: ClickPDF cannot recover a forgotten password. Page resources and enabled services may still make network requests.',
     privacyHighlight: 'In-Browser Decryption: The tool handles the selected PDF and password in your browser rather than sending them to ClickPDF document-processing servers. This does not guarantee protection from device compromise; the page may still make resource and third-party requests.',
-    stepsHeading: 'How to Encrypt a PDF Document Securely',
+    stepsHeading: 'How to Create a ClickPDF-Protected File',
     steps: [
       {
         step: 1,
-        title: 'Upload Confidential PDF',
-        description: 'Drop your sensitive file into the encryption workspace.'
+        title: 'Select a PDF',
+        description: 'Choose the PDF whose contents you want to encrypt.'
       },
       {
         step: 2,
-        title: 'Set a Strong Password',
-        description: 'Type your chosen password and optional hint. The real-time strength meter verifies password entropy.'
+        title: 'Set a Password',
+        description: 'Enter a password and optional hint. Keep the password safe; ClickPDF cannot recover it.'
       },
       {
         step: 3,
-        title: 'Download Encrypted File',
-        description: 'Click "Encrypt & Protect" to download your AES-256-encrypted file.'
+        title: 'Download the Protected File',
+        description: 'Download the ClickPDF-specific encrypted wrapper. Normal PDF readers cannot open its protected contents; use ClickPDF Unlock.'
       }
     ],
     faqs: [
@@ -710,18 +710,17 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
       },
       {
         question: 'What encryption cipher is used?',
-        answer: 'We use industry-standard AES-256-GCM (Galois/Counter Mode) with PBKDF2 key derivation and random cryptographic salt.'
+        answer: 'The browser uses Web Crypto AES-256-GCM with PBKDF2-SHA-256 key derivation and a random salt. The default is 100,000 PBKDF2 iterations. This creates a ClickPDF-specific encrypted wrapper, not standard PDF password encryption.'
       },
       {
         question: 'How do I open the encrypted PDF later?',
-        answer: 'Simply use our Unlock PDF tool in any modern browser, enter your password, and restore your original file.'
+        answer: 'Use ClickPDF Unlock with the password you set. The protected contents are not readable by normal PDF readers.'
       }
     ],
     benefits: [
-      { title: 'Zero-Knowledge Architecture', desc: 'No central database or third party holds decryption keys.', iconName: 'ShieldAlert' },
-      { title: 'Browser Web Crypto', desc: 'Uses Web Crypto AES-GCM with PBKDF2-SHA-256 for the ClickPDF-specific protected format.', iconName: 'Cpu' },
-      { title: 'Brute-Force Resistant', desc: 'Derived with high-iteration PBKDF2 key-stretching and unique salts.', iconName: 'Key' },
-      { title: 'ClickPDF-Specific Format', desc: 'The protected output is not standard PDF password protection and requires a compatible ClickPDF unlock workflow.', iconName: 'Check' }
+      { title: 'Browser Web Crypto', desc: 'Uses AES-256-GCM with PBKDF2-SHA-256 and a random salt to create the ClickPDF-specific protected format.', iconName: 'Cpu' },
+      { title: 'ClickPDF-Specific Format', desc: 'This is not standard PDF password protection. Normal PDF readers cannot open the protected contents; use ClickPDF Unlock.', iconName: 'Check' },
+      { title: 'Password Required', desc: 'Keep the password: ClickPDF cannot recover a forgotten password.', iconName: 'Key' }
     ],
     relatedToolIds: ['unlock', 'watermark', 'edit-metadata', 'sign']
   },
@@ -739,7 +738,7 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     overviewHeading: 'Unlock Files Created by ClickPDF Protect',
     overview: 'Use the correct password to decrypt a file created by ClickPDF Protect. This tool does not remove unknown passwords or unlock arbitrary standard PDF encryption.',
     secondaryOverview: 'The selected file and password are processed in your browser; page resources and enabled third-party services may still make network requests. A forgotten password cannot be recovered by ClickPDF.',
-    privacyHighlight: 'Private Key Verification: All key derivation and authentication occurs locally in RAM. No failed attempt logs or credentials leave your computer.',
+    privacyHighlight: 'Browser-Based Decryption: The selected file and password are processed in your browser rather than sent to ClickPDF document-processing servers. Page resources and enabled third-party services may still make network requests.',
     stepsHeading: 'How to Decrypt and Unlock Your PDF',
     steps: [
       {
@@ -755,28 +754,28 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
       {
         step: 3,
         title: 'Download Decrypted Document',
-        description: 'Click "Decrypt PDF" to restore and download your unrestricted file.'
+        description: 'Click "Decrypt PDF" to download the decrypted original PDF.'
       }
     ],
     faqs: [
       {
-        question: 'Is my password sent to any remote server for verification?',
-        answer: 'No. The Web Crypto cryptographic checks run strictly inside your browser tab.'
+        question: 'Is my password sent to ClickPDF document-processing servers?',
+        answer: 'The password and selected file are processed in your browser rather than sent to ClickPDF document-processing servers. The page may still make requests for resources, ads, or enabled third-party services.'
       },
       {
         question: 'What if I forgot my password?',
-        answer: 'Because ClickPDF uses zero-knowledge AES-256 encryption, there are no master backdoors. You must know the correct password to unlock the file.'
+        answer: 'ClickPDF cannot recover a forgotten password. You need the password that was set when the file was protected.'
       },
       {
         question: 'Can I unlock standard Adobe Acrobat encrypted PDFs?',
-        answer: 'This tool is specifically designed for Web Crypto AES-256 files and standard user password PDFs.'
+        answer: 'No. It opens files created by ClickPDF Protect; it does not remove passwords from arbitrary standard PDFs.'
       }
     ],
     benefits: [
       { title: 'Browser-Based Decryption', desc: 'Supported files and keys are processed in the browser; page resources and enabled services may still make network requests.', iconName: 'Lock' },
-      { title: 'Preserves File Integrity', desc: 'Restores the original binary file with pristine precision.', iconName: 'CheckCircle' },
+      { title: 'Restores the Original File', desc: 'Decrypts the original bytes stored in a ClickPDF-specific protected file.', iconName: 'CheckCircle' },
       { title: 'Password Required', desc: 'The correct password is required to decrypt files created by ClickPDF Protect.', iconName: 'Zap' },
-      { title: 'Cross-Device Compatible', desc: 'Works smoothly on Chrome, Safari, Firefox, Edge, and mobile browsers.', iconName: 'Laptop' }
+      { title: 'Browser-Based', desc: 'Uses browser Web Crypto where supported; availability depends on the browser and device.', iconName: 'Laptop' }
     ],
     relatedToolIds: ['protect', 'split', 'merge', 'organize']
   },
@@ -830,7 +829,7 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     benefits: [
       { title: 'Clean Markdown Export', desc: 'Detects basic headings and lists for editing, note-taking, or AI workflows.', iconName: 'FileText' },
       { title: 'One-Click Clipboard Copy', desc: 'Instantly paste extracted paragraphs into any application.', iconName: 'Copy' },
-      { title: 'Completely In-Browser', desc: 'No remote servers or cloud databases ever see your words.', iconName: 'Shield' },
+      { title: 'Browser-Based Processing', desc: 'Selected document contents are processed in your browser; the page may still make network requests for resources or enabled services.', iconName: 'Shield' },
       { title: 'Page-by-Page Progress', desc: 'Sequential extraction with visible progress and per-file error handling.', iconName: 'Zap' }
     ],
     relatedToolIds: ['metadata', 'split', 'compress', 'merge']
@@ -849,7 +848,7 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     overviewHeading: 'Add a Visual Signature Mark to a PDF',
     overview: 'ClickPDF lets you draw, type, or upload a signature mark and embed it on selected PDF pages in your browser. This tool adds a visible mark; it does not verify identity or create a certificate-backed digital signature.',
     secondaryOverview: 'Position and size the mark using the available controls, then review the saved PDF. This feature does not verify the signer’s identity or provide certificate-backed signing.',
-    privacyHighlight: 'Private Signature Workspace: PDFs and signature images are processed locally in the active browser session and are not uploaded to a server.',
+    privacyHighlight: 'Browser-Based Signature Workspace: Selected PDFs and signature images are processed in your browser rather than sent to ClickPDF document-processing servers. Page resources and enabled third-party services may still make network requests.',
     stepsHeading: 'How to Sign a PDF Document Online',
     steps: [
       {
@@ -1099,7 +1098,7 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
       },
       {
         question: 'Can I open and edit the output in Microsoft Word and Google Docs?',
-        answer: 'Yes! The converted file is a standard Microsoft Word OpenXML (.docx) format fully compatible with Microsoft Word 2007-2024, Office 365, Google Docs, Apple Pages, and LibreOffice Writer.'
+        answer: 'The output is a .docx file intended for compatible word processors such as Microsoft Word, Google Docs, Apple Pages, and LibreOffice Writer. Rendering and feature support can vary; review the file in your target app.'
       },
       {
         question: 'Can I convert multiple PDF documents to Word in bulk?',
@@ -1225,7 +1224,7 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
       },
       {
         question: 'Can I open the .pptx file in Google Slides or Apple Keynote?',
-        answer: 'Yes! The file is an OpenXML .pptx presentation fully supported by Microsoft PowerPoint, Google Slides, and Apple Keynote.'
+        answer: 'The output is an OpenXML .pptx presentation. It can be opened in compatible presentation apps such as Microsoft PowerPoint, Google Slides, and Apple Keynote, though rendering and feature support can vary.'
       },
       {
         question: 'Are my company pitch decks uploaded to the cloud?',

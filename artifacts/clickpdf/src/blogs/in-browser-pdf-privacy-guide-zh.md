@@ -8,8 +8,7 @@ category: 隐私与安全
 date: March 28, 2026
 dateModified: 2026-10-27
 readTime: 5 分钟阅读
-author: Asad Tariq, Security Engineer
-authorType: Person
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80
 summary: 了解 ClickPDF 支持的工具如何在浏览器中处理文件、这种方式的局限，以及网页资源为何仍可能使用网络。
 seoTitle: ClickPDF 浏览器内 PDF 处理在根本上更为安全完整指南

@@ -9,7 +9,7 @@ category: 生産性
 date: April 02, 2026
 dateModified: 2026-10-27
 readTime: 2 min read
-author: ClickPDF Editorial Desk
+author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80
 summary: 複数ページの契約書、付録、身分証明書類を、厳格な事務要件を満たす統一されたプロフェッショナルな提出書類にまとめるためのステップバイステップのワークフロー。
 seoTitle: ビザ・裁判・税務申告用PDF結合ツール | ClickPDF
