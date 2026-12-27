@@ -487,7 +487,7 @@ test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and Breadcru
       assert.match(tool.description, visualWarning, 'Compress PDF meta description identifies what visual mode loses');
       assert.match(visibleText, /visual mode turns each page into a jpeg-backed image page/i, 'the page explains that visual compression rasterizes pages');
       assert.match(visibleText, /selectable\/searchable text, links, editable form fields, bookmarks/i);
-      assert.match(visibleText, /custom\s+lossless to keep pdf page content/i);
+      assert.match(visibleText, /custom\s+lossless to rewrite pdf objects without rasterizing/i);
       assert.match(visibleText, /if it would not be smaller, the original pdf is offered unchanged/i);
       assert.match(JSON.stringify(nodes), visualWarning, 'structured data uses the same visual-mode disclosure');
       const llms = await readFile(path.join(publicDir, 'llms.txt'), 'utf8');
