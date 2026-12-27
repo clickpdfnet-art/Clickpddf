@@ -838,6 +838,10 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
       setErrorMessage('Please upload at least one file to process.');
       return;
     }
+    if (tool.id === 'merge' && files.length < 2) {
+      setErrorMessage('Add at least two PDFs before starting the merge.');
+      return;
+    }
     if (tool.id === 'compare' && files.length !== 2) {
       setErrorMessage('Select exactly two PDFs: the original first and the revised copy second.');
       return;

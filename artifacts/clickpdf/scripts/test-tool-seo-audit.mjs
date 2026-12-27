@@ -154,3 +154,15 @@ test('content-limited tool pages render concise introductions and privacy disclo
     );
   }
 });
+
+test('Merge PDF prevents processing a single file', async () => {
+  const workspaceSource = await readFile(
+    path.join(appDir, 'src', 'components', 'ToolWorkspace.tsx'),
+    'utf8',
+  );
+  assert.match(
+    workspaceSource,
+    /if \(tool\.id === 'merge' && files\.length < 2\)\s*\{\s*setErrorMessage\('Add at least two PDFs before starting the merge\.'\);/,
+    'Merge PDF gives a clear error instead of creating a one-file merge',
+  );
+});

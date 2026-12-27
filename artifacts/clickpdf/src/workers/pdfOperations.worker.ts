@@ -25,7 +25,14 @@ self.onmessage = async (event: MessageEvent<Request>) => {
             if (pageIndex % 25 === 24) await new Promise((resolve) => setTimeout(resolve, 0));
           }
         } catch (error) {
-          throw new Error(`${file.name}: ${error instanceof Error ? error.message : String(error)}`);
+          const message = error instanceof Error ? error.message : String(error);
+          if (/encrypted/i.test(message)) {
+            throw new Error(`"${file.name}" is password-protected. Unlock it in the app that protected it, then try again.`);
+          }
+          if (/failed to parse PDF document|no PDF header found|unexpected end of input/i.test(message)) {
+            throw new Error(`Could not read "${file.name}". It may be damaged or not a valid PDF. Try opening and re-saving it in a PDF app.`);
+          }
+          throw new Error(`${file.name}: ${message}`);
         }
         self.postMessage({ type: 'progress', current: index + 1, total: files.length });
       }

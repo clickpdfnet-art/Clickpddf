@@ -6,7 +6,7 @@ export const BASE_PDF_TOOLS: PDFTool[] = [
     id: 'merge',
     title: 'Merge PDF',
     description: 'Combine multiple PDFs into one unified document in your preferred order.',
-    extendedDescription: 'Merge unlimited PDF documents together in exact sequence with drag-and-drop page sorting, instant client-side preview, and lightning-fast local generation.',
+    extendedDescription: 'Combine selected PDF files in the order you choose. Drag to reorder or use the sort controls, then download one combined PDF.',
     category: 'organize',
     iconName: 'Layers',
     badge: 'Popular',
