@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: Mã hóa PDF đã chọn trong trình duyệt bằng AES-256-GCM rồi lưu thành tệp được bảo vệ ClickPDF. Đây không phải là bảo vệ bằng mật khẩu PDF tiêu chuẩn; hãy dùng ClickPDF Unlock để mở. Trình đọc PDF thông thường không thể mở nội dung được bảo vệ; hãy dùng ClickPDF Unlock.
 seoTitle: Khác biệt giữa mật khẩu PDF và tính năng bảo vệ ClickPDF
 seoDescription: ClickPDF Protect tạo tệp mã hóa theo định dạng riêng, không phải PDF có mật khẩu tiêu chuẩn. Trình đọc PDF thông thường không mở được nội dung; hãy dùng ClickPDF Unlock.
+seoKeywords: mã hóa PDF, AES-256, định dạng ClickPDF, bảo vệ tài liệu, mật khẩu PDF
 imageAlt: Khác biệt giữa mật khẩu PDF và tính năng bảo vệ ClickPDF
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

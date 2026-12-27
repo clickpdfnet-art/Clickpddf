@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: Zaszyfruj wybraną zawartość PDF w przeglądarce za pomocą AES-256-GCM i zapisz ją jako plik chroniony przez ClickPDF. To nie jest standardowe hasło PDF; plik otwiera ClickPDF Unlock. Zwykłe czytniki PDF nie mogą otworzyć chronionej zawartości; użyj ClickPDF Unlock.
 seoTitle: Hasła PDF a ochrona ClickPDF: różnice
 seoDescription: ClickPDF Protect tworzy zaszyfrowany plik we własnym formacie, a nie standardowy PDF z hasłem. Zwykłe czytniki PDF nie otworzą treści; użyj ClickPDF Unlock.
+seoKeywords: szyfrowanie PDF, AES-256, format ClickPDF, ochrona dokumentów, hasło PDF
 imageAlt: Hasła PDF a ochrona ClickPDF: różnice
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

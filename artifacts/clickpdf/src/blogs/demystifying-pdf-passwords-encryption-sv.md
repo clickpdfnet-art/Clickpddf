@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: Kryptera valt PDF-innehåll i webbläsaren med AES-256-GCM och spara en ClickPDF-skyddad fil. Det är inte standardlösenordsskydd för PDF; öppna filen med ClickPDF Unlock. Vanliga PDF-läsare kan inte öppna det skyddade innehållet; använd ClickPDF Unlock.
 seoTitle: PDF-lösenord och ClickPDF-skydd: skillnaderna
 seoDescription: Protect skapar en krypterad fil i ClickPDF-format, inte en PDF med standardlösenord. Vanliga PDF-läsare kan inte öppna innehållet; använd ClickPDF Unlock.
+seoKeywords: PDF-kryptering, AES-256, ClickPDF-format, dokumentskydd, PDF-lösenord
 imageAlt: PDF-lösenord och ClickPDF-skydd: skillnaderna
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

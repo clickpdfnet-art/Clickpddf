@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: El navegador usa AES-256-GCM para cifrar el archivo. El resultado tiene un formato protegido propio de ClickPDF y requiere ClickPDF Unlock y la contraseña correcta; una contraseña olvidada no se puede recuperar. Los lectores PDF normales no pueden abrir el contenido protegido; usa ClickPDF Unlock.
 seoTitle: Contraseñas PDF y protección de ClickPDF: diferencias
 seoDescription: ClickPDF Protect crea un archivo cifrado en formato propio, no una protección PDF estándar con contraseña. Los lectores normales no pueden abrir el contenido; usa ClickPDF Unlock.
+seoKeywords: cifrado PDF, AES-256, formato ClickPDF, seguridad de documentos, contraseña PDF
 imageAlt: Contraseñas PDF y protección de ClickPDF: diferencias
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: تنشئ الأداة حاوية ClickPDF مشفّرة باستخدام AES-256-GCM في المتصفح. ليست هذه ميزة كلمة مرور PDF قياسية؛ احتفظ بكلمة المرور وافتح الملف باستخدام ClickPDF Unlock. لا تستطيع قارئات PDF العادية فتح المحتوى المحمي؛ استخدم ClickPDF Unlock.
 seoTitle: الفرق بين كلمات مرور PDF وحماية ClickPDF
 seoDescription: تنشئ الأداة ملفًا مشفّرًا بتنسيق ClickPDF، وليس حماية بكلمة مرور PDF قياسية. لا تستطيع قارئات PDF العادية فتح المحتوى المحمي؛ استخدم ClickPDF Unlock.
+seoKeywords: تشفير PDF, AES-256, تنسيق ClickPDF, حماية المستندات, كلمة مرور PDF
 imageAlt: الفرق بين كلمات مرور PDF وحماية ClickPDF
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

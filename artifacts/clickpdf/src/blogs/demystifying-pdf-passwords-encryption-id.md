@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: Enkripsi PDF yang dipilih di browser menggunakan AES-256-GCM dan simpan sebagai file terlindungi ClickPDF. Format ini bukan perlindungan kata sandi PDF standar; gunakan ClickPDF Unlock untuk membukanya. Pembaca PDF biasa tidak dapat membuka isi yang dilindungi; gunakan ClickPDF Unlock.
 seoTitle: Perbedaan kata sandi PDF dan perlindungan ClickPDF
 seoDescription: ClickPDF Protect membuat file terenkripsi dalam format khusus, bukan perlindungan kata sandi PDF standar. Pembaca PDF biasa tidak dapat membuka isinya; gunakan ClickPDF Unlock.
+seoKeywords: enkripsi PDF, AES-256, format ClickPDF, perlindungan dokumen, kata sandi PDF
 imageAlt: Perbedaan kata sandi PDF dan perlindungan ClickPDF
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

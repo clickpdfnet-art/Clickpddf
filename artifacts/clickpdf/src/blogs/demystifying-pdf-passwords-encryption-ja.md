@@ -12,7 +12,8 @@ author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
 summary: ClickPDF ProtectはAES-256-GCMを使って専用の保護ファイルを作成します。通常のPDFに閲覧パスワードを追加する機能ではありません。設定したパスワードを保管し、あとで開くときはClickPDF Unlockを使ってください。 通常のPDFリーダーでは保護された内容を開けません。ClickPDF Unlockを使用してください。
 seoTitle: PDFのパスワードとClickPDF保護の違い
-seoDescription: ClickPDF ProtectはAES-256-GCMを使って専用の保護ファイルを作成します。通常のPDFに閲覧パスワードを追加する機能ではありません。設定したパスワードを保管し、あとで開くときはClickPDF Unlockを使ってください。 通常のPDFリーダーでは保護された内容を開けません。ClickPDF Unlockを使用してください。
+seoDescription: ClickPDF Protectは独自の暗号化形式を作成します。通常のPDFリーダーでは保護された内容を開けません。ClickPDF Unlockを使用してください。
+seoKeywords: PDF暗号化, AES-256, ClickPDF形式, 文書保護, PDFパスワード
 imageAlt: PDFのパスワードとClickPDF保護の違い
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

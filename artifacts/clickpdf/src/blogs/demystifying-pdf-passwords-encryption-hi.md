@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: यह टूल ब्राउज़र में AES-256-GCM का उपयोग करके ClickPDF का अपना encrypted wrapper बनाता है। यह सामान्य PDF-reader password security नहीं है; फ़ाइल खोलने के लिए पासवर्ड रखें और ClickPDF Unlock इस्तेमाल करें। सामान्य PDF रीडर सुरक्षित सामग्री नहीं खोल सकते; ClickPDF Unlock इस्तेमाल करें।
 seoTitle: PDF पासवर्ड और ClickPDF सुरक्षा में अंतर
 seoDescription: यह टूल ClickPDF का encrypted wrapper बनाता है, सामान्य PDF पासवर्ड सुरक्षा नहीं। सामान्य PDF रीडर सुरक्षित सामग्री नहीं खोल सकते; ClickPDF Unlock इस्तेमाल करें।
+seoKeywords: PDF एन्क्रिप्शन, AES-256, ClickPDF फ़ॉर्मेट, दस्तावेज़ सुरक्षा, PDF पासवर्ड
 imageAlt: PDF पासवर्ड और ClickPDF सुरक्षा में अंतर
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

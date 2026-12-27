@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: Зашифруйте содержимое PDF в браузере и сохраните файл в специальной оболочке ClickPDF. Это не стандартная защита PDF паролем: для открытия используйте ClickPDF Unlock или совместимое хранилище. Обычные программы для чтения PDF не могут открыть защищённое содержимое; используйте ClickPDF Unlock.
 seoTitle: Пароли PDF и защита ClickPDF: в чём разница
 seoDescription: ClickPDF Protect создает зашифрованный файл в собственном формате, а не PDF со стандартным паролем. Обычные программы PDF не откроют содержимое; используйте ClickPDF Unlock.
+seoKeywords: шифрование PDF, AES-256, формат ClickPDF, защита документов, пароль PDF
 imageAlt: Пароли PDF и защита ClickPDF: в чём разница
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

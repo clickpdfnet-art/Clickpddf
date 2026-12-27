@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: Gumagamit ang tool ng AES-256-GCM sa browser. Nasa espesyal na ClickPDF format ang output at mabubuksan lang sa ClickPDF Unlock gamit ang tamang password; hindi mare-recover ang nakalimutang password. Hindi mabubuksan ng karaniwang PDF reader ang protektadong nilalaman; gamitin ang ClickPDF Unlock.
 seoTitle: Pagkakaiba ng PDF password at ClickPDF protection
 seoDescription: Gumagawa ang ClickPDF Protect ng naka-encrypt na file sa sariling format, hindi karaniwang PDF na may password. Hindi mabubuksan ng PDF reader ang nilalaman; gamitin ang ClickPDF Unlock.
+seoKeywords: PDF encryption, AES-256, ClickPDF format, proteksyon ng dokumento, PDF password
 imageAlt: Pagkakaiba ng PDF password at ClickPDF protection
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

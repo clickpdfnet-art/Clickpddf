@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: Protect cria um arquivo protegido no formato próprio da ClickPDF com criptografia AES-256-GCM. Não é a proteção padrão por senha compatível com todos os leitores de PDF. Para abrir o resultado, use o ClickPDF Unlock e a senha definida. Leitores de PDF comuns não conseguem abrir o conteúdo protegido; use o ClickPDF Unlock.
 seoTitle: Senhas de PDF e proteção da ClickPDF: diferenças
 seoDescription: O ClickPDF Protect cria um arquivo criptografado em formato próprio, não um PDF com senha padrão. Leitores comuns não abrem o conteúdo protegido; use o ClickPDF Unlock.
+seoKeywords: criptografia PDF, AES-256, formato ClickPDF, segurança de documentos, senha PDF
 imageAlt: Senhas de PDF e proteção da ClickPDF: diferenças
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: Versleutel de geselecteerde PDF in de browser met AES-256-GCM en sla deze op als een ClickPDF-beschermd bestand. Dit is geen standaard PDF-wachtwoordbeveiliging; openen kan met ClickPDF Unlock. Gewone PDF-lezers kunnen de beschermde inhoud niet openen; gebruik ClickPDF Unlock.
 seoTitle: PDF-wachtwoorden en ClickPDF-bescherming: de verschillen
 seoDescription: ClickPDF Protect maakt een versleuteld bestand in ClickPDF-formaat, geen standaard PDF met wachtwoord. Gewone PDF-lezers kunnen de inhoud niet openen; gebruik ClickPDF Unlock.
+seoKeywords: PDF-versleuteling, AES-256, ClickPDF-formaat, documentbeveiliging, PDF-wachtwoord
 imageAlt: PDF-wachtwoorden en ClickPDF-bescherming: de verschillen
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

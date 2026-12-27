@@ -13,6 +13,7 @@ coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=fo
 summary: ClickPDF Protect، AES-256-GCM استعمال کر کے اپنی مخصوص protected فائل بناتا ہے۔ یہ عام PDF میں معمول کا open-password نہیں لگاتا۔ مقررہ password محفوظ رکھیں؛ فائل بعد میں کھولنے کے لیے ClickPDF Unlock استعمال کریں۔ عام PDF ریڈرز محفوظ مواد نہیں کھول سکتے؛ ClickPDF Unlock استعمال کریں۔
 seoTitle: پی ڈی ایف پاس ورڈز اور ClickPDF تحفظ کے درمیان فرق
 seoDescription: ClickPDF Protect اپنی encrypted فائل بناتا ہے، عام PDF open-password نہیں لگاتا۔ عام PDF ریڈرز محفوظ مواد نہیں کھول سکتے؛ ClickPDF Unlock استعمال کریں۔
+seoKeywords: PDF انکرپشن, AES-256, ClickPDF فارمیٹ, دستاویز کی حفاظت, PDF پاس ورڈ
 imageAlt: پی ڈی ایف پاس ورڈز اور ClickPDF تحفظ کے درمیان فرق
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

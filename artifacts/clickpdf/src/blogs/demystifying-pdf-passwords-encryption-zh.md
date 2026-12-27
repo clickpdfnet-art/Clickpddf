@@ -12,7 +12,8 @@ author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
 summary: 在浏览器中使用 AES-256-GCM 加密文件。生成的是 ClickPDF 专用保护格式，只能通过 ClickPDF Unlock 和正确密码打开；忘记密码后无法恢复。 普通 PDF 阅读器无法打开受保护的内容；请使用 ClickPDF Unlock。
 seoTitle: PDF 密码保护与 ClickPDF 保护的区别
-seoDescription: 在浏览器中使用 AES-256-GCM 加密文件。生成的是 ClickPDF 专用保护格式，只能通过 ClickPDF Unlock 和正确密码打开；忘记密码后无法恢复。 普通 PDF 阅读器无法打开受保护的内容；请使用 ClickPDF Unlock。
+seoDescription: ClickPDF Protect会创建专用加密格式，而非标准PDF密码保护。普通PDF阅读器无法打开受保护内容，请使用ClickPDF Unlock。
+seoKeywords: PDF加密, AES-256, ClickPDF格式, 文档保护, PDF密码
 imageAlt: PDF 密码保护与 ClickPDF 保护的区别
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

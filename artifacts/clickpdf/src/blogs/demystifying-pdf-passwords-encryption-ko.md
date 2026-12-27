@@ -12,7 +12,8 @@ author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
 summary: 브라우저에서 PDF 내용을 암호화하고 ClickPDF 전용 보호 파일로 저장하세요. 표준 PDF 비밀번호 보호 형식이 아니므로 ClickPDF Unlock 또는 호환되는 저장소로 열어야 합니다. 일반 PDF 리더는 보호된 내용을 열 수 없습니다. ClickPDF Unlock을 사용하세요.
 seoTitle: PDF 비밀번호와 ClickPDF 보호 방식의 차이
-seoDescription: 브라우저에서 PDF 내용을 암호화하고 ClickPDF 전용 보호 파일로 저장하세요. 표준 PDF 비밀번호 보호 형식이 아니므로 ClickPDF Unlock 또는 호환되는 저장소로 열어야 합니다. 일반 PDF 리더는 보호된 내용을 열 수 없습니다. ClickPDF Unlock을 사용하세요.
+seoDescription: ClickPDF Protect는 표준 PDF 암호 보호가 아닌 전용 암호화 형식을 만듭니다. 일반 PDF 리더는 보호된 내용을 열 수 없으며 ClickPDF Unlock이 필요합니다.
+seoKeywords: PDF 암호화, AES-256, ClickPDF 형식, 문서 보안, PDF 암호
 imageAlt: PDF 비밀번호와 ClickPDF 보호 방식의 차이
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/
