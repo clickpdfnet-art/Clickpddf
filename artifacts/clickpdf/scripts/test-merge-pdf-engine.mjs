@@ -180,7 +180,10 @@ test('keeps filled text and checkbox appearances when merging a form PDF with an
   const text = await firstPage.getTextContent();
   assert.ok(text.items.some((item) => item.str === 'Ada Lovelace'), 'the filled text value remains visible');
   const operatorList = await firstPage.getOperatorList();
-  assert.ok(operatorList.fnArray.includes(OPS.paintFormXObjectBegin), 'flattened field appearances are painted on the page');
+  assert.ok(
+    operatorList.fnArray.filter((operation) => operation === OPS.paintFormXObjectBegin).length >= 2,
+    'the filled text and checked checkbox appearances are painted on the page',
+  );
 
   const secondPageText = await (await rendered.getPage(2)).getTextContent();
   assert.ok(secondPageText.items.some((item) => item.str.includes('Second source page')));

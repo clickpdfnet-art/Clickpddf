@@ -19,7 +19,7 @@ PDF operations may use significant browser memory and processing time, especiall
 
 ### Merge and Reorder PDF Files Online
 URL: https://www.clickpdf.net/tools/merge-pdf/
-Description: Combine two or more PDFs in your chosen order. Page sizes and content are retained; form fields and bookmarks are not. Review links in the output.
+Description: Combine two or more PDFs in your chosen order. Filled form values are flattened and stay visible, but are no longer editable. Bookmarks are not copied.
 Key capabilities: Browser-Based File Processing; Page content and size; File order controls; Browser processing
 Typical workflow: Add the PDF files: Select at least two PDF documents from your device or drop them into the merge workspace. → Set the document order: Drag files into sequence or use the available sort controls before combining them. → Merge and review: Create and download the combined PDF. Check its page order, links, and any other interactive items you need.
 Common questions: What if a PDF is password-protected or will not open? | Are forms, links, and bookmarks copied? | Can I combine pages with different sizes? | How many files can I merge, and what if it runs out of memory? | Does merging change my original PDFs?
