@@ -29,11 +29,11 @@ export const BASE_PDF_TOOLS: PDFTool[] = [
   {
     id: 'compress',
     title: 'Compress PDF',
-    description: 'Reduce PDF file size in your browser with adjustable compression and visual quality.',
-    extendedDescription: 'Reduce document file sizes drastically for emailing and web sharing while maintaining crystal-clear text and image fidelity.',
+    description: 'Compress PDF pages in your browser with visual or lossless settings.',
+    extendedDescription: 'Visual settings rasterize pages and may remove selectable text and PDF features. Custom Lossless rewrites PDF objects without rasterizing and may not reduce file size.',
     category: 'optimize',
     iconName: 'Minimize2',
-    badge: 'Fast',
+    badge: 'Compression',
     accentColor: 'from-emerald-500 to-teal-700',
     acceptedFileTypes: '.pdf,application/pdf',
     multiFile: true

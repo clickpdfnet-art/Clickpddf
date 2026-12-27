@@ -33,10 +33,10 @@ Common questions: How do I enter pages or ranges? | Can I save each page as its 
 
 ### Compress PDF Online — Choose Compression Settings
 URL: https://www.clickpdf.net/tools/compress-pdf/
-Description: Compress PDF files online in your browser and compare the output with the original. Size reduction depends on each file and the selected settings.
-Key capabilities: Compare File Sizes; Compression Presets; Reviewable Output; Browser File Processing
-Typical workflow: Select the PDF to reduce: Add the PDF whose file size you want to review and reduce. → Choose an available setting: Select one of the compression options shown by the tool; the result depends on the source document and setting. → Compare and download: Check the resulting file size and readability, then save the compressed PDF as a separate file.
-Common questions: Can Compress PDF guarantee a specific target size? | Will compression make text or images less clear? | Which compression choices can I select? | Can compressing a PDF leave its size unchanged? | Does the compressor replace my original file? | Why might a photo-heavy PDF take longer to process?
+Description: Compress PDFs in your browser. Visual mode rasterizes pages, so text, links, fields and bookmarks are not kept as PDF features; the original stays unchanged.
+Key capabilities: Visual compression; Lossless option; Original kept when not smaller; Browser File Processing
+Typical workflow: Add the PDF: Choose a PDF from your device. The original file remains unchanged. → Choose a compression mode: High Quality, Medium, and High rasterize pages. Choose Custom → Lossless to rewrite PDF objects without rasterizing. → Review the result: Check the output size and features before downloading. If it would not be smaller, the original PDF is offered unchanged.
+Common questions: Does visual compression turn pages into images? | What does Custom Lossless preserve? | What if the compressed output is not smaller? | Why will a password-protected or damaged PDF not compress? | Is there a file-size limit?
 
 ### JPG to PDF Online — Convert JPG, PNG & WebP
 URL: https://www.clickpdf.net/tools/image-to-pdf/
