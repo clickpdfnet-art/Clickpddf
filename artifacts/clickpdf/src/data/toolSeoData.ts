@@ -677,7 +677,7 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     aliases: ['protect', 'encrypt-pdf', 'lock-pdf', 'password-protect-pdf'],
     h1Title: 'Protect PDF Online — Use ClickPDF Encryption',
     metaTitle: 'Protect PDF Online: ClickPDF Format | ClickPDF',
-    metaDescription: 'Encrypt PDF contents in your browser into a ClickPDF-specific wrapper, not a standard PDF open-password file. Normal PDF readers cannot open the protected contents; use ClickPDF Unlock.',
+    metaDescription: 'ClickPDF Protect creates an encrypted wrapper, not standard PDF password protection. Normal readers cannot open its contents; use ClickPDF Unlock.',
     keywords: 'protect PDF online, password protect PDF, ClickPDF encrypted PDF wrapper, encrypt PDF in browser',
     targetKeywords: ['protect PDF online', 'protect PDF with password online', 'encrypt PDF in browser', 'ClickPDF protected PDF'],
     badge: 'AES-256-GCM',
