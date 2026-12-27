@@ -784,15 +784,28 @@ export interface CompressPdfOptions {
   onProgress?: (current: number, total: number, message: string) => void;
 }
 
+function normalizeCompressionError(file: File, error: unknown): Error {
+  if (isMemoryError(error)) {
+    return error instanceof Error ? error : new Error(String(error));
+  }
+  const message = error instanceof Error ? error.message : String(error);
+  if (/password|encrypt|PasswordException/i.test(message)) {
+    return new Error(`"${file.name}" is password-protected. Remove its password in a trusted PDF app, then try again.`);
+  }
+  if (/InvalidPDFException|invalid PDF|failed to parse PDF document|no PDF header found|unexpected end of input|Expected instance of PDFDict/i.test(message)) {
+    return new Error(`Could not read "${file.name}". It may be damaged or not a valid PDF. Try opening and re-saving it in a PDF app.`);
+  }
+  return error instanceof Error ? error : new Error(message);
+}
+
 /**
  * High-efficiency, memory-safe in-browser PDF compression.
- * Capable of drastically shrinking heavy scanned/image documents (e.g. 114MB -> 5-15MB)
- * through intelligent page raster downsampling, JPEG re-encoding, and object stream compression.
+ * Deep mode rasterizes each page to a JPEG image; lossless mode rewrites PDF objects and metadata.
  */
 export async function compressPdfFile(
   file: File,
   options: CompressPdfOptions = {}
-): Promise<{ data: Uint8Array; originalSize: number; newSize: number; savedPercent: number }> {
+): Promise<{ data: Uint8Array; originalSize: number; newSize: number; savedPercent: number; usedOriginal: boolean }> {
   initPdfWorker();
   const originalSize = file.size;
   const preset = options.preset || 'low';
@@ -825,25 +838,30 @@ export async function compressPdfFile(
   // Recommended preset: it cannot shrink most image-heavy/scanned documents.
   // Presets must not inherit a hidden engine choice from a previous Custom visit.
   if (!grayscale && preset === 'custom' && mode === 'lossless') {
-    let streamData: Uint8Array;
-    if (typeof Worker !== 'undefined') {
-      streamData = await runPdfBackground('optimize', [file]);
-    } else {
-      const pdf = await PDFDocument.load(await readSafeArrayBuffer(file), { ignoreEncryption: false });
-      pdf.setTitle('');
-      pdf.setAuthor('');
-      pdf.setSubject('');
-      pdf.setKeywords([]);
-      pdf.setProducer('ClickPDF Compression Engine');
-      pdf.setCreator('ClickPDF');
-      streamData = await pdf.save({ useObjectStreams: true, updateFieldAppearances: false });
+    try {
+      let streamData: Uint8Array;
+      if (typeof Worker !== 'undefined') {
+        streamData = await runPdfBackground('optimize', [file]);
+      } else {
+        const pdf = await PDFDocument.load(await readSafeArrayBuffer(file), { ignoreEncryption: false });
+        pdf.setTitle('');
+        pdf.setAuthor('');
+        pdf.setSubject('');
+        pdf.setKeywords([]);
+        pdf.setProducer('ClickPDF Compression Engine');
+        pdf.setCreator('ClickPDF');
+        streamData = await pdf.save({ useObjectStreams: true, updateFieldAppearances: false });
+      }
+      options.onProgress?.(1, 1, 'Optimized via lossless object compression');
+      const usedOriginal = streamData.byteLength >= originalSize;
+      const data = usedOriginal ? new Uint8Array(await readSafeArrayBuffer(file)) : streamData;
+      return {
+        data, originalSize, newSize: data.byteLength, usedOriginal,
+        savedPercent: originalSize > 0 ? Math.max(0, Math.round((1 - data.byteLength / originalSize) * 100)) : 0,
+      };
+    } catch (error) {
+      throw normalizeCompressionError(file, error);
     }
-    options.onProgress?.(1, 1, 'Optimized via lossless object compression');
-    const data = streamData.byteLength < originalSize ? streamData : new Uint8Array(await readSafeArrayBuffer(file));
-    return {
-      data, originalSize, newSize: data.byteLength,
-      savedPercent: originalSize > 0 ? Math.max(0, Math.round((1 - data.byteLength / originalSize) * 100)) : 0,
-    };
   }
 
   // Deep compression mode: process each page with lightweight offscreen canvas
@@ -965,7 +983,7 @@ export async function compressPdfFile(
     // Never increase file size or parse the original a third time just to undo
     // a deep-compression attempt that did not save space.
     if (newSize >= originalSize && originalSize > 0) {
-      return { data: new Uint8Array(await readSafeArrayBuffer(file)), originalSize, newSize: originalSize, savedPercent: 0 };
+      return { data: new Uint8Array(await readSafeArrayBuffer(file)), originalSize, newSize: originalSize, savedPercent: 0, usedOriginal: true };
     }
 
     const savedPercent = originalSize > 0 ? Math.max(0, Math.round(((originalSize - newSize) / originalSize) * 100)) : 0;
@@ -974,7 +992,10 @@ export async function compressPdfFile(
       originalSize,
       newSize,
       savedPercent,
+      usedOriginal: false,
     };
+  } catch (error) {
+    throw normalizeCompressionError(file, error);
   } finally {
     if (blobUrl) {
       try {

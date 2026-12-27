@@ -54,19 +54,18 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
     ],
   },
   compress: {
-    stepsHeading: 'How to Compress a PDF and Check the Result',
+    stepsHeading: 'How to Compress a PDF',
     steps: [
-      { step: 1, title: 'Select the PDF to reduce', description: 'Add the PDF whose file size you want to review and reduce.' },
-      { step: 2, title: 'Choose an available setting', description: 'Select one of the compression options shown by the tool; the result depends on the source document and setting.' },
-      { step: 3, title: 'Compare and download', description: 'Check the resulting file size and readability, then save the compressed PDF as a separate file.' },
+      { step: 1, title: 'Add the PDF', description: 'Choose a PDF from your device. The original file remains unchanged.' },
+      { step: 2, title: 'Choose a compression mode', description: 'High Quality, Medium, and High rasterize pages. Choose Custom → Lossless to rewrite PDF objects without rasterizing.' },
+      { step: 3, title: 'Review the result', description: 'Check the output size and features before downloading. If it would not be smaller, the original PDF is offered unchanged.' },
     ],
     faqs: [
-      { question: 'Can Compress PDF guarantee a specific target size?', answer: 'No. The amount of reduction depends on the document’s images, fonts, and existing compression. A target such as 200 KB cannot be guaranteed.' },
-      { question: 'Will compression make text or images less clear?', answer: 'It can, depending on the source PDF and selected option. Compare important text, diagrams, and images with the original before using the result.' },
-      { question: 'Which compression choices can I select?', answer: 'Use the settings currently displayed in the compressor. Their names and effects depend on the options available in the tool; do not assume a setting can preserve every detail.' },
-      { question: 'Can compressing a PDF leave its size unchanged?', answer: 'Yes. Some PDFs are already compact or contain little data that can be reduced, so the output may be only slightly smaller or remain similar in size.' },
-      { question: 'Does the compressor replace my original file?', answer: 'No. Download the processed output as a separate PDF and keep the source until you have checked the new copy.' },
-      { question: 'Why might a photo-heavy PDF take longer to process?', answer: 'Large images require more browser memory and processing than text-only pages. The time also depends on your device and the chosen compression option.' },
+      { question: 'Does visual compression turn pages into images?', answer: 'Yes. High Quality, Medium, High, and Custom Deep Visual render each page to a JPEG-backed image. Text is no longer selectable or searchable, and PDF links, editable form fields, and bookmarks are not kept as PDF features. Filled values may remain visible in the page image.' },
+      { question: 'What does Custom Lossless preserve?', answer: 'It rewrites PDF objects and clears supported document metadata without rasterizing pages. Selectable text and tested links, forms, and bookmarks remained in the files we checked. It may not reduce the file size.' },
+      { question: 'What if the compressed output is not smaller?', answer: 'ClickPDF keeps the original file instead of returning a larger or same-size visual-compression result. It offers that unchanged original for download and reports that there was no size reduction.' },
+      { question: 'Why will a password-protected or damaged PDF not compress?', answer: 'Encrypted PDFs cannot be opened by the compressor. Remove the password in a trusted PDF app first. For a damaged file, try opening and re-saving it in a PDF app.' },
+      { question: 'Is there a file-size limit?', answer: 'There is no fixed file-size cap. Visual compression renders pages in browser memory, so large or image-heavy PDFs may take longer or exceed the memory available on your device. Try fewer pages or a smaller file.' },
     ],
   },
   'jpg-to-pdf': {

@@ -430,7 +430,7 @@ test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and Breadcru
       tool.steps.map((step) => ({ title: step.title, description: step.description })),
       `${url} visible HowTo copy matches its JSON-LD steps`,
     );
-    const expectedFaqCount = tool.id === 'merge' || tool.id === 'split' ? 5 : 6;
+    const expectedFaqCount = ['merge', 'split', 'compress'].includes(tool.id) ? 5 : 6;
     assert.equal(tool.faqs.length, expectedFaqCount, `${url} has the expected number of tool-specific FAQs`);
     assert.equal(new Set(tool.faqs.map((faq) => faq.question.trim().toLocaleLowerCase())).size, expectedFaqCount, `${url} has no repeated FAQ questions`);
     assert.equal((content.match(/<details>/g) || []).length, expectedFaqCount, `${url} visibly renders the same FAQs`);
@@ -477,6 +477,27 @@ test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and Breadcru
         [tool.description, visibleText, JSON.stringify(nodes), llms, llmsFull].join(' '),
         /instant page extraction|zero cloud storage/i,
         'Split PDF outputs do not include unsupported speed or storage claims',
+      );
+    }
+    if (tool.id === 'compress') {
+      assert.equal(tool.title, 'Compress PDF Online: Reduce File Size | ClickPDF');
+      assert.equal(tool.name, 'Compress PDF Online — Choose Compression Settings');
+      assert.equal(tool.faqs.length, 5, 'Compress PDF has five tool-specific questions');
+      const visualWarning = /visual mode rasterizes pages, so text, links, fields and bookmarks are not kept as pdf features/i;
+      assert.match(tool.description, visualWarning, 'Compress PDF meta description identifies what visual mode loses');
+      assert.match(visibleText, /visual mode turns each page into a jpeg-backed image page/i, 'the page explains that visual compression rasterizes pages');
+      assert.match(visibleText, /selectable\/searchable text, links, editable form fields, bookmarks/i);
+      assert.match(visibleText, /custom → lossless to keep pdf page content/i);
+      assert.match(visibleText, /if it would not be smaller, the original pdf is offered unchanged/i);
+      assert.match(JSON.stringify(nodes), visualWarning, 'structured data uses the same visual-mode disclosure');
+      const llms = await readFile(path.join(publicDir, 'llms.txt'), 'utf8');
+      const llmsFull = await readFile(path.join(publicDir, 'llms-full.txt'), 'utf8');
+      assert.match(llms, visualWarning, 'llms.txt uses the Compress PDF meta description');
+      assert.match(llmsFull, visualWarning, 'llms-full.txt uses the Compress PDF meta description');
+      assert.doesNotMatch(
+        [tool.description, visibleText, JSON.stringify(nodes), llms, llmsFull].join(' '),
+        /guaranteed? (?:size|reduction)|shrinks? .*? to .*?mb|crystal-clear text|zero cloud storage/i,
+        'Compress PDF outputs contain no unsupported guarantee or privacy claim',
       );
     }
     for (const faq of tool.faqs) {

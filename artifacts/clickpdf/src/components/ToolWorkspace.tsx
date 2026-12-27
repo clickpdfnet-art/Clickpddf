@@ -1140,12 +1140,12 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
           setProcessingStatus('Starting document compression...');
           const res = await compressPdfFile(primary, compressOptions);
           resultData = res.data;
-          outputName = `compressed_${primary.name}`;
+          outputName = res.usedOriginal ? primary.name : `compressed_${primary.name}`;
           const savedPercent = res.savedPercent ?? Math.max(0, Math.round(((res.originalSize - res.newSize) / res.originalSize) * 100));
           const origMb = (res.originalSize / (1024 * 1024)).toFixed(2);
           const newMb = (res.newSize / (1024 * 1024)).toFixed(2);
-          details = res.newSize >= res.originalSize
-            ? `No size reduction with these settings; the original PDF has been kept (${origMb} MB). Try Medium or High for stronger compression.`
+          details = res.usedOriginal
+            ? `Compression did not make this PDF smaller. The original ${primary.name} (${origMb} MB) is provided unchanged; try another setting if you want.`
             : `Optimized from ${origMb} MB down to ${newMb} MB (${savedPercent}% saved). Preset: ${{ low: 'High Quality — Recommended', medium: 'Medium', high: 'High Compression', custom: 'Custom' }[compressPreset]}${compressGrayscale ? ' (Grayscale)' : ''}.`;
 
           if (item) {
@@ -1169,6 +1169,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
           let totalNew = 0;
           let successCount = 0;
           let failCount = 0;
+          let unchangedCount = 0;
           const usedZipNames = new Set<string>();
 
           await executeConcurrentBatch({
@@ -1205,11 +1206,13 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
               totalOrig += res.originalSize;
               totalNew += res.newSize;
               successCount++;
+              if (res.usedOriginal) unchangedCount++;
 
-              const baseName = item.file.name.replace(/\.pdf$/i, '');
-              let cleanName = `${baseName}_compressed.pdf`;
+              const baseName = item.file.name.replace(/\.pdf$/i, '') || `document-${idx + 1}`;
+              const outputBaseName = res.usedOriginal ? baseName : `${baseName}_compressed`;
+              let cleanName = `${outputBaseName}.pdf`;
               if (usedZipNames.has(cleanName.toLowerCase())) {
-                cleanName = `${baseName}_compressed_${idx + 1}.pdf`;
+                cleanName = `${outputBaseName}_${idx + 1}.pdf`;
               }
               usedZipNames.add(cleanName.toLowerCase());
 
@@ -1258,10 +1261,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
           resultData = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE', compressionOptions: { level: 6 } });
           outputName = `compressed_documents_${successCount}_files.zip`;
           const savedPercent = totalOrig > 0 ? Math.max(0, Math.round(((totalOrig - totalNew) / totalOrig) * 100)) : 0;
-          details = `Successfully compressed ${successCount} of ${files.length} PDF files separately! Reduced from ${(totalOrig / (1024 * 1024)).toFixed(1)} MB down to ${(totalNew / (1024 * 1024)).toFixed(1)} MB (${savedPercent}% saved across batch). ${failCount > 0 ? `(${failCount} file(s) exceeded browser memory and were skipped)` : ''}`;
-          if (totalNew >= totalOrig) {
-            details = `Processed ${successCount} of ${files.length} PDFs. No size reduction with these settings; original files were kept. Try Medium or High for stronger compression.${failCount > 0 ? ` ${failCount} file(s) failed; see their individual errors.` : ''}`;
-          }
+          details = `Processed ${successCount} of ${files.length} PDFs separately. Total input: ${(totalOrig / (1024 * 1024)).toFixed(1)} MB; ZIP entries: ${(totalNew / (1024 * 1024)).toFixed(1)} MB (${savedPercent}% smaller overall). ${unchangedCount ? `${unchangedCount} file(s) did not get smaller; their original PDFs are included unchanged with their original names. ` : ''}${failCount ? `${failCount} file(s) failed; see their individual errors.` : ''}`;
         }
       } else if (tool.id === 'jpg-to-pdf') {
         setProcessingStatus(`Converting ${files.length} image${files.length > 1 ? 's' : ''} to PDF...`);
@@ -2658,11 +2658,11 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                   </span>
                   <span className="text-[11px] font-normal text-slate-500 dark:text-slate-400">
                     {compressPreset === 'low'
-                      ? 'Recommended: Highest clarity and print resolution'
+                      ? 'Highest JPEG quality of the visual presets'
                       : compressPreset === 'medium'
-                      ? 'Balanced compression & clarity'
+                      ? 'Intermediate visual settings'
                       : compressPreset === 'high'
-                      ? 'Smallest size for WhatsApp & emails'
+                      ? 'Lower visual settings'
                       : 'Custom configured'}
                   </span>
                 </label>
@@ -2680,13 +2680,13 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-xs">{'High Quality (Crisp & Clear)'}</span>
+                      <span className="font-bold text-xs">{'High Quality'}</span>
                       <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold uppercase tracking-wider">
                         {'Recommended'}
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                      {'Gentle image compression with higher visual quality. Actual size reduction depends on the PDF.'}
+                      {'Uses the highest JPEG quality of the three visual presets. Pages are still converted to images; size reduction depends on the PDF.'}
                     </p>
                   </button>
 
@@ -2703,11 +2703,11 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-xs">{'Medium'}</span>
                       <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold uppercase tracking-wider">
-                        {'Balanced'}
+                        {'Intermediate'}
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                      {'Balanced (~70-80%). Great file size reduction with crisp readability.'}
+                      {'Uses a lower image quality and resolution than High Quality. Check the output; results vary by PDF.'}
                     </p>
                   </button>
 
@@ -2724,11 +2724,11 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-xs">{'High (Strong)'}</span>
                       <span className="text-[9px] px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-bold uppercase tracking-wider">
-                        {'Smallest'}
+                        {'Lower quality'}
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                      {'Maximum compression (~85-95%). Shrinks 100MB+ files down to small MBs. Ideal for WhatsApp & emails.'}
+                      {'Uses lower image quality and resolution than the other presets. Fine details may be less clear; no target size is guaranteed.'}
                     </p>
                   </button>
 
@@ -2749,7 +2749,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-                      {'Fine-tune quality slider, DPI resolution, and Grayscale B&W mode.'}
+                      {'Set JPEG quality and raster resolution, or choose lossless mode.'}
                     </p>
                   </button>
                 </div>
@@ -2779,25 +2779,25 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                         className="w-full accent-indigo-600 cursor-pointer"
                       />
                       <div className="flex justify-between text-[10px] text-slate-400 mt-0.5">
-                        <span>15% ({'Smallest File'})</span>
-                        <span>95% ({'Highest Fidelity'})</span>
+                        <span>15% JPEG quality</span>
+                        <span>95% JPEG quality</span>
                       </div>
                     </div>
 
                     {/* Resolution / DPI */}
                     <div>
                       <label className="font-semibold text-xs text-slate-700 dark:text-slate-300 block mb-1">
-                        {'Resolution & Target DPI'}
+                        {'Raster Resolution'}
                       </label>
                       <select
                         value={compressDpi}
                         onChange={(e) => setCompressDpi(e.target.value as any)}
                         className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                       >
-                        <option value="low">{'Web / Mobile (90 DPI - Fast & Light)'}</option>
-                        <option value="medium">{'Standard Screen (120-130 DPI - Recommended)'}</option>
-                        <option value="high">{'Sharp HD (160-180 DPI - Good for Print)'}</option>
-                        <option value="original">{'Original Dimensions (200+ DPI)'}</option>
+                        <option value="low">{'Web / Mobile (lower resolution)'}</option>
+                        <option value="medium">{'Standard Screen'}</option>
+                        <option value="high">{'HD (higher resolution; more memory)'}</option>
+                        <option value="original">{'Largest available raster size (more memory)'}</option>
                       </select>
                     </div>
                   </div>
@@ -2816,7 +2816,7 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                           {'Convert to Grayscale (Black & White)'}
                         </span>
                         <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                          {'Discards color channels. Ideal for text documents, scanned receipts & invoices (saves an extra 40-60%).'}
+                          {'Removes color from the rasterized page images. Check that color-coded details remain understandable.'}
                         </span>
                       </div>
                     </label>
@@ -2831,20 +2831,26 @@ export const ToolWorkspace: React.FC<ToolWorkspaceProps> = ({
                         onChange={(e) => setCompressMode(e.target.value as any)}
                         className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                       >
-                        <option value="deep">{'Deep Visual & Image Downsampling (Recommended for Scans & 10MB-120MB+ files)'}</option>
-                        <option value="lossless">{'Lossless Stream & Metadata Cleaning (Vector & pure text only)'}</option>
+                        <option value="deep">{'Visual compression (rasterizes each page to an image)'}</option>
+                        <option value="lossless">{'Lossless PDF object and metadata rewrite (does not rasterize)'}</option>
                       </select>
                     </div>
                   </div>
                 </div>
               )}
 
-              {(compressPreset !== 'custom' || compressMode !== 'lossless' || compressGrayscale) && (
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              {compressPreset !== 'custom' || compressMode !== 'lossless' || compressGrayscale ? (
+                <div role="note" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
                   {language === 'ur'
-                    ? 'تصویری compression صفحات کو تصاویر میں بدلتا ہے؛ نتیجے میں متن کی تلاش، کاپی، روابط اور فارم متاثر ہو سکتے ہیں۔ اصل فائل تبدیل نہیں ہوتی۔'
-                    : 'Visual compression converts pages to images; searchable/copyable text, links and forms may be lost. Your original file is not changed.'}
-                </p>
+                    ? <><strong>کمپریس کرنے سے پہلے:</strong> Visual mode ہر صفحے کو JPEG تصویر میں بدلتا ہے۔ قابلِ تلاش/منتخب متن، links، قابلِ تدوین form fields، bookmarks اور دیگر interactive features برقرار نہیں رہتے۔ بھری ہوئی values تصویر میں نظر آ سکتی ہیں۔ اصل فائل تبدیل نہیں ہوتی۔ PDF content رکھنے کے لیے Custom → Lossless منتخب کریں؛ اس سے حجم کم ہونا یقینی نہیں۔</>
+                    : <><strong>Before you compress:</strong> Deep visual mode turns each page into a JPEG-backed image. Selectable/searchable text, links, editable form fields, bookmarks, and other interactive features are not kept. Filled values may remain visible in the page image. Your original file is not changed. Choose Custom → Lossless to keep PDF page content and tested form, link, and bookmark structures; it may not reduce the size.</>}
+                </div>
+              ) : (
+                <div role="note" className="rounded-lg border border-sky-300 bg-sky-50 p-3 text-[11px] leading-relaxed text-sky-900 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-200">
+                  {language === 'ur'
+                    ? <><strong>Lossless mode:</strong> یہ pages کو image میں بدلے بغیر PDF objects دوبارہ لکھتا اور supported metadata صاف کرتا ہے۔ آزمودہ فائلوں میں selectable text، links، forms اور bookmarks برقرار رہے۔ حجم کم ہونا یقینی نہیں۔ اصل فائل تبدیل نہیں ہوتی۔</>
+                    : <><strong>Lossless mode:</strong> It rewrites PDF objects and clears supported document metadata without rasterizing pages. In tested files, selectable text, links, forms, and bookmarks remained. It may not reduce the size. Your original file is not changed.</>}
+                </div>
               )}
               {/* Original File Size Banner (Estimated output calculation removed per user request) */}
               {files.length > 0 && (

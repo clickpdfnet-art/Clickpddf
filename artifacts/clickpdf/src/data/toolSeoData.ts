@@ -179,50 +179,58 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     aliases: ['compress', 'reduce-pdf-size', 'shrink-pdf', 'optimize-pdf'],
     h1Title: 'Compress PDF Online — Choose Compression Settings',
     metaTitle: 'Compress PDF Online: Reduce File Size | ClickPDF',
-    metaDescription: 'Compress PDF files online in your browser and compare the output with the original. Size reduction depends on each file and the selected settings.',
+    metaDescription: 'Compress PDFs in your browser. Visual mode rasterizes pages, so text, links, fields and bookmarks are not kept as PDF features; the original stays unchanged.',
     keywords: 'compress PDF online, reduce PDF file size, compress PDF to 200 KB, PDF compression settings',
     targetKeywords: ['compress PDF online', 'reduce PDF file size online', 'compress PDF online free', 'compress PDF to 200 KB'],
-    badge: 'Smart In-Browser Optimization',
+    badge: 'PDF compression',
     overviewHeading: 'Choose Compression Settings and Review the Result',
-    overview: 'Use the available compression presets, quality, and rendering settings to reduce a PDF where possible. Some PDFs may not get smaller; compare the output with the original and inspect text and images before sharing.',
-    secondaryOverview: 'The amount of compression depends on the source document and selected settings. Processing time and practical file size also depend on browser support and available device memory.',
+    overview: 'Choose High Quality, Medium, High, or Custom Deep Visual. Visual mode turns each page into a JPEG-backed image page. Selectable/searchable text, links, editable form fields, bookmarks, and other interactive features are not kept as PDF features. Filled values may remain visible in the page image. Custom Lossless rewrites PDF objects and clears supported metadata without rasterizing pages; it may not reduce file size. The original file is never changed.',
+    secondaryOverview: 'If compression would make a file larger or the same size, ClickPDF keeps and offers the original instead. Processing time and practical file size depend on the PDF, browser, and available device memory.',
     privacyHighlight: 'Browser-Based Compression: Supported files are compressed in your browser rather than sent to ClickPDF document-processing servers. The page may still make requests for resources and enabled third-party services.',
-    stepsHeading: 'How to Compress a PDF Document',
+    stepsHeading: 'How to Compress a PDF',
     steps: [
       {
         step: 1,
-        title: 'Select Your Oversized PDF',
-        description: 'Drag and drop your file into the compressor interface.'
+        title: 'Add the PDF',
+        description: 'Choose a PDF from your device. The original file remains unchanged.'
       },
       {
         step: 2,
-        title: 'Choose Compression Level',
-        description: 'Select Recommended Compression for balanced visual quality, or Maximum Compression for extreme file size reduction.'
+        title: 'Choose a compression mode',
+        description: 'High Quality, Medium, and High rasterize pages. Choose Custom → Lossless to rewrite PDF objects without rasterizing.'
       },
       {
         step: 3,
-        title: 'Save Optimized PDF',
-        description: 'Compare before-and-after file sizes in real time and download your lightweight PDF with one click.'
+        title: 'Review the result',
+        description: 'Check the output size and features before downloading. If it would not be smaller, the original PDF is offered unchanged.'
       }
     ],
     faqs: [
       {
-        question: 'Will compressing my PDF make the text blurry or unreadable?',
-        answer: 'Compression can change image quality or file structure depending on the source PDF and settings. Review the saved PDF at your intended screen size and print conditions.'
+        question: 'Does visual compression turn pages into images?',
+        answer: 'Yes. High Quality, Medium, High, and Custom Deep Visual render each page to a JPEG-backed image. Text is no longer selectable or searchable, and PDF links, editable form fields, and bookmarks are not kept as PDF features. Filled values may remain visible in the page image.'
       },
       {
-        question: 'Can I batch compress multiple PDFs together?',
-        answer: 'Yes! ClickPDF includes a dedicated Batch Queue Engine that allows you to process multiple documents concurrently directly inside your browser.'
+        question: 'What does Custom Lossless preserve?',
+        answer: 'It rewrites PDF objects and clears supported document metadata without rasterizing pages. Selectable text and tested links, forms, and bookmarks remained in the files we checked. It may not reduce the file size.'
       },
       {
-        question: 'Why is client-side compression faster than cloud compressors?',
-        answer: 'Cloud compressors require uploading multi-megabyte files over home internet, waiting in a server job queue, and downloading the result. ClickPDF eliminates network transfer entirely.'
+        question: 'What if the compressed output is not smaller?',
+        answer: 'ClickPDF keeps the original file instead of returning a larger or same-size visual-compression result. It offers that unchanged original for download and reports that there was no size reduction.'
+      },
+      {
+        question: 'Why will a password-protected or damaged PDF not compress?',
+        answer: 'Encrypted PDFs cannot be opened by the compressor. Remove the password in a trusted PDF app first. For a damaged file, try opening and re-saving it in a PDF app.'
+      },
+      {
+        question: 'Is there a file-size limit?',
+        answer: 'There is no fixed file-size cap. Visual compression renders pages in browser memory, so large or image-heavy PDFs may take longer or exceed the memory available on your device. Try fewer pages or a smaller file.'
       }
     ],
     benefits: [
-      { title: 'Compare File Sizes', desc: 'Review the original and output sizes; some PDFs may not shrink with the selected settings.', iconName: 'Percent' },
-      { title: 'Compression Presets', desc: 'Choose from the available compression settings and inspect the resulting file.', iconName: 'Zap' },
-      { title: 'Reviewable Output', desc: 'Open the compressed PDF and check text, diagrams, and images before sharing.', iconName: 'Eye' },
+      { title: 'Visual compression', desc: 'Rasterizes each page to a JPEG-backed image. PDF text selection and interactive features are not retained.', iconName: 'Image' },
+      { title: 'Lossless option', desc: 'Custom Lossless rewrites PDF objects without rasterizing pages; it may not reduce size.', iconName: 'FileText' },
+      { title: 'Original kept when not smaller', desc: 'If the result is not smaller, the unchanged original is offered instead.', iconName: 'Eye' },
       { title: 'Browser File Processing', desc: 'Selected file contents are processed in your browser; page resources and enabled services may still make requests.', iconName: 'Shield' }
     ],
     relatedToolIds: ['merge', 'split', 'organize', 'pdf-to-text']
