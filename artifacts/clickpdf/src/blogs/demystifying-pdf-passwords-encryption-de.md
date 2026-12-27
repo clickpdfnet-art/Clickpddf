@@ -12,7 +12,7 @@ author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
 summary: ClickPDF Protect erstellt mit AES-256-GCM eine proprietäre geschützte Datei. Dabei wird kein übliches Öffnungspasswort in eine normale PDF eingefügt. Bewahren Sie das festgelegte Passwort auf und nutzen Sie später ClickPDF Unlock zum Öffnen. Normale PDF-Reader können die geschützten Inhalte nicht öffnen; verwenden Sie ClickPDF Unlock.
 seoTitle: PDF-Passwörter und ClickPDF-Schutz im Vergleich
-seoDescription: ClickPDF Protect erstellt mit AES-256-GCM eine proprietäre geschützte Datei. Dabei wird kein übliches Öffnungspasswort in eine normale PDF eingefügt. Bewahren Sie das festgelegte Passwort auf und nutzen Sie später ClickPDF Unlock zum Öffnen. Normale PDF-Reader können die geschützten Inhalte nicht öffnen; verwenden Sie ClickPDF Unlock.
+seoDescription: ClickPDF Protect erstellt eine verschlüsselte Datei im ClickPDF-Format, kein standardmäßig passwortgeschütztes PDF. Normale PDF-Reader können den Inhalt nicht öffnen; verwenden Sie ClickPDF Unlock.
 imageAlt: PDF-Passwörter und ClickPDF-Schutz im Vergleich
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

@@ -12,7 +12,7 @@ author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
 summary: Protect lager en beskyttet fil i ClickPDFs eget format med AES-256-GCM-kryptering. Dette er ikke standard PDF-passordbeskyttelse som støttes av alle PDF-lesere. Bruk ClickPDF Unlock og passordet du angir for å åpne resultatet. Vanlige PDF-lesere kan ikke åpne det beskyttede innholdet; bruk ClickPDF Unlock.
 seoTitle: PDF-passord og ClickPDF-beskyttelse: forskjellene
-seoDescription: Protect lager en beskyttet fil i ClickPDFs eget format med AES-256-GCM-kryptering. Dette er ikke standard PDF-passordbeskyttelse som støttes av alle PDF-lesere. Bruk ClickPDF Unlock og passordet du angir for å åpne resultatet. Vanlige PDF-lesere kan ikke åpne det beskyttede innholdet; bruk ClickPDF Unlock.
+seoDescription: Protect oppretter en kryptert fil i ClickPDF-format, ikke en standard passordbeskyttet PDF. Vanlige PDF-lesere kan ikke åpne innholdet; bruk ClickPDF Unlock.
 imageAlt: PDF-passord og ClickPDF-beskyttelse: forskjellene
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

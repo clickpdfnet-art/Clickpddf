@@ -12,7 +12,7 @@ author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
 summary: PDF içeriğini tarayıcıda şifreleyin ve ClickPDF'ye özel korumalı dosya olarak kaydedin. Bu, standart PDF parola koruması değildir; dosyayı ClickPDF Unlock veya uyumlu bir kasayla açın. Normal PDF okuyucuları korunan içeriği açamaz; ClickPDF Unlock kullanın.
 seoTitle: PDF parolaları ile ClickPDF koruması arasındaki fark
-seoDescription: PDF içeriğini tarayıcıda şifreleyin ve ClickPDF'ye özel korumalı dosya olarak kaydedin. Bu, standart PDF parola koruması değildir; dosyayı ClickPDF Unlock veya uyumlu bir kasayla açın. Normal PDF okuyucuları korunan içeriği açamaz; ClickPDF Unlock kullanın.
+seoDescription: ClickPDF Protect standart PDF parolası yerine ClickPDF'ye özel şifreli dosya oluşturur. Normal PDF okuyucuları içeriği açamaz; ClickPDF Unlock kullanın.
 imageAlt: PDF parolaları ile ClickPDF koruması arasındaki fark
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/

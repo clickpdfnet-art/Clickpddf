@@ -12,7 +12,7 @@ author: ClickPDF Editorial Team
 coverImage: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80
 summary: L’outil crée dans le navigateur une enveloppe chiffrée ClickPDF avec AES-256-GCM. Ce n’est pas la protection par mot de passe standard d’un PDF ; gardez le mot de passe et utilisez ClickPDF Unlock pour ouvrir le fichier. Les lecteurs PDF ordinaires ne peuvent pas ouvrir le contenu protégé ; utilisez ClickPDF Unlock.
 seoTitle: Mots de passe PDF et protection ClickPDF : les différences
-seoDescription: L’outil crée dans le navigateur une enveloppe chiffrée ClickPDF avec AES-256-GCM. Ce n’est pas la protection par mot de passe standard d’un PDF ; gardez le mot de passe et utilisez ClickPDF Unlock pour ouvrir le fichier. Les lecteurs PDF ordinaires ne peuvent pas ouvrir le contenu protégé ; utilisez ClickPDF Unlock.
+seoDescription: ClickPDF Protect crée un fichier chiffré au format ClickPDF, et non un PDF protégé par mot de passe standard. Les lecteurs PDF ordinaires ne peuvent pas ouvrir son contenu ; utilisez ClickPDF Unlock.
 imageAlt: Mots de passe PDF et protection ClickPDF : les différences
 targetTool: protect
 targetToolUrl: /tools/protect-pdf-password/
