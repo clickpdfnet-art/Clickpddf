@@ -445,7 +445,8 @@ test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and Breadcru
       assert.equal(tool.name, 'Merge and Reorder PDF Files Online');
       assert.equal(tool.faqs.length, 5, 'Merge PDF has five focused questions');
       assert.doesNotMatch(visibleText, /instant processing|lightning-quick|watermark/i);
-      assert.match(visibleText, /form fields and bookmarks are not copied/i);
+      assert.match(visibleText, /filled form values are flattened and stay visible/i);
+      assert.match(visibleText, /bookmarks are not copied/i);
       assert.match(visibleText, /There is no fixed file-count or file-size cap/i);
     }
     for (const faq of tool.faqs) {
