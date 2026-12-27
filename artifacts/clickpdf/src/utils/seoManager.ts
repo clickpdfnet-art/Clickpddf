@@ -79,8 +79,6 @@ export function saveSeoConfig(config: SeoMetaConfig): void {
 export function applySeoConfigToDom(config: SeoMetaConfig): void {
   if (typeof document === 'undefined') return;
 
-  setMetaTag('name', 'robots', 'index,follow');
-
   // 1. Title
   if (config.title) {
     document.title = config.title;
@@ -228,6 +226,7 @@ export function applyBlogSeo(article: BlogPost): void {
     origin,
   ).toString());
   const fullTitle = article.seoTitle || article.title;
+  const indexable = !article.locale || article.locale === 'en';
 
   // 1. Dynamic Page Title
   document.title = fullTitle;
@@ -237,7 +236,7 @@ export function applyBlogSeo(article: BlogPost): void {
   const keywords = article.seoKeywords || `${article.category}, in-browser pdf, pdf privacy, clickpdf guide, ${article.title.toLowerCase()}`;
   setMetaTag('name', 'description', description);
   setMetaTag('name', 'keywords', keywords);
-  setMetaTag('name', 'robots', 'index,follow');
+  setMetaTag('name', 'robots', indexable ? 'index,follow' : 'noindex,follow');
 
   // 3. OpenGraph Tags
   setMetaTag('property', 'og:title', fullTitle);
@@ -263,7 +262,9 @@ export function applyBlogSeo(article: BlogPost): void {
 
   // 5. Canonical Link
   updateCanonicalUrl(canonicalUrl);
-  setAlternateLanguageLinks(article.alternateUrls || []);
+  setAlternateLanguageLinks(
+    indexable ? (article.alternateUrls || []).filter(({ locale }) => locale === 'en') : [],
+  );
 
   // 6. Schema.org BlogPosting JSON-LD
   removeToolJsonLdSchema();

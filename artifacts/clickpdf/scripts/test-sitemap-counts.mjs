@@ -92,8 +92,14 @@ test('sitemap summary distinguishes public tool IDs from generated route URLs', 
     const metadata = readFrontmatter(await readFile(path.join(blogDir, name), 'utf8'));
     assert.ok(metadata.slug && metadata.title, `${name} has source metadata for a published article`);
     assert.ok(!metadata.slug.endsWith('-ja-ja'), `${name} has no malformed -ja-ja slug`);
-    return `https://www.clickpdf.net${articlePath(metadata)}`;
+    return {
+      locale: metadata.locale || 'en',
+      url: `https://www.clickpdf.net${articlePath(metadata)}`,
+    };
   }));
+  const indexableBlogUrls = expectedBlogUrls
+    .filter(({ locale }) => locale === 'en')
+    .map(({ url }) => url);
   const expectedToolUrls = activeTools.flatMap((tool) => [
     `https://www.clickpdf.net/tools/${encodeURIComponent(tool.slug)}/`,
     ...tool.humanReviewedLocales.map((locale) =>
@@ -108,7 +114,7 @@ test('sitemap summary distinguishes public tool IDs from generated route URLs', 
     'https://www.clickpdf.net/blog/',
     ...legalPages.map((page) => `https://www.clickpdf.net${page.path}`),
   ];
-  const expectedUrls = [...expectedToolUrls, ...expectedBlogUrls, ...expectedSharedUrls].sort();
+  const expectedUrls = [...expectedToolUrls, ...indexableBlogUrls, ...expectedSharedUrls].sort();
   const actualUrls = [...locations].sort();
   assert.equal(new Set(expectedUrls).size, expectedUrls.length, 'source registries do not define duplicate canonical URLs');
   assert.deepEqual(actualUrls, expectedUrls, 'sitemap locations exactly match active tools, source articles, and shared pages');
@@ -126,16 +132,16 @@ test('sitemap summary distinguishes public tool IDs from generated route URLs', 
 
   const articleBlocks = sitemap.match(/  <url>[\s\S]*?<\/url>/g)
     .filter((block) => /<changefreq>monthly<\/changefreq>/.test(block));
-  const blogPrefixArticleCount = expectedBlogUrls.filter((url) =>
+  const blogPrefixArticleCount = indexableBlogUrls.filter((url) =>
     new URL(url).pathname.startsWith('/blog/'),
   ).length;
   const blogPrefixLocCount = locations.filter((url) =>
     new URL(url).pathname.startsWith('/blog/'),
   ).length;
-  assert.equal(articleBlocks.length, expectedBlogUrls.length, 'all source Markdown posts have one monthly sitemap entry');
+  assert.equal(articleBlocks.length, indexableBlogUrls.length, 'only English Markdown posts have a monthly sitemap entry');
   assert.ok(
-    articleBlocks.every((block) => expectedBlogUrls.includes(decodeXml(block.match(/<loc>([\s\S]*?)<\/loc>/)?.[1]?.trim() || ''))),
-    'monthly sitemap entries use source article canonical routes, including custom root-level routes',
+    articleBlocks.every((block) => indexableBlogUrls.includes(decodeXml(block.match(/<loc>([\s\S]*?)<\/loc>/)?.[1]?.trim() || ''))),
+    'monthly sitemap entries use English source article canonical routes, including custom root-level routes',
   );
   assert.equal(
     blogPrefixLocCount,
@@ -148,8 +154,8 @@ test('sitemap summary distinguishes public tool IDs from generated route URLs', 
   );
   assert.match(
     comment,
-    new RegExp(`${expectedBlogUrls.length} Markdown blog posts`),
-    'the generated summary reports article count rather than only /blog/ path prefixes',
+    new RegExp(`${indexableBlogUrls.length} indexable English blog posts out of ${expectedBlogUrls.length} Markdown articles`),
+    'the generated summary distinguishes indexable English posts from all source articles',
   );
   assert.match(
     comment,

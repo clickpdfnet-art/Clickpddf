@@ -818,7 +818,7 @@ for (const article of articles) {
 }
 const alternatesBySlug = new Map();
 for (const group of translatedGroups.values()) {
-  const alternates = group.map((article) => ({
+  const alternates = group.filter((article) => article.locale === 'en').map((article) => ({
     locale: article.locale,
     url: absoluteSiteUrl(`${siteOrigin}${article.path}`),
   }));
@@ -862,8 +862,10 @@ for (const article of articles) {
     socialImageWidth: Number(article.coverwidth) || 1200,
     socialImageHeight: Number(article.coverheight) || 630,
     socialImageAlt: article.imagealt || article.title,
-    hreflangAlternates: alternatesBySlug.get(article.slug) || [],
-    robots: 'index,follow',
+    hreflangAlternates: article.locale && article.locale !== 'en'
+      ? []
+      : alternatesBySlug.get(article.slug) || [],
+    robots: article.locale && article.locale !== 'en' ? 'noindex,follow' : 'index,follow',
     staticContent: renderBlogFallback(article, articles),
     lang: article.locale || 'en',
   });
