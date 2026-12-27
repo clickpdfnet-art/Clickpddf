@@ -24,19 +24,18 @@ export type ToolPageContent = {
  */
 export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
   merge: {
-    stepsHeading: 'How to Merge PDF Files in Three Steps',
+    stepsHeading: 'How to Merge PDF Files',
     steps: [
       { step: 1, title: 'Add the PDF files', description: 'Select at least two PDF documents from your device or drop them into the merge workspace.' },
       { step: 2, title: 'Set the document order', description: 'Drag files into sequence or use the available sort controls before combining them.' },
-      { step: 3, title: 'Merge and review', description: 'Create and download the combined PDF, then check page order and any links, forms, or annotations you need.' },
+      { step: 3, title: 'Merge and review', description: 'Create and download the combined PDF. Check its page order, links, and any other interactive items you need.' },
     ],
     faqs: [
-      { question: 'Why does Merge PDF need more than one file?', answer: 'The merge action combines separate documents, so add at least two PDFs. Open each file first if you need to confirm that it contains the right pages.' },
-      { question: 'Can I change the file sequence before combining PDFs?', answer: 'Yes. Reorder the selected documents in the workspace, or use its available sort controls, before starting the merge.' },
-      { question: 'Will links, forms, and annotations behave exactly as before?', answer: 'That can vary between source PDFs and viewers. Open the merged result and test any interactive elements that matter to your submission.' },
-      { question: 'Can one merged PDF contain pages with different sizes?', answer: 'PDFs with different page dimensions can be combined, but the pages may look different in a viewer or when printed. Review the output before sharing it.' },
-      { question: 'Does merging overwrite any of my original PDFs?', answer: 'No. The merged document is a separate output. Keep your original files until you have checked and saved the combined copy.' },
-      { question: 'What affects how quickly a large merge finishes?', answer: 'Processing time depends on the number and size of the PDFs and the memory available in your browser and device. Very large batches may work more reliably in smaller groups.' },
+      { question: 'What if a PDF is password-protected or will not open?', answer: 'Merge cannot open encrypted PDFs or damaged files it cannot parse. Unlock a password-protected file in the app that protected it. For a damaged file, try opening and re-saving it in a PDF app. ClickPDF Unlock only opens files created by ClickPDF Protect.' },
+      { question: 'Are forms, links, and bookmarks copied?', answer: 'Filled text and checkbox values are flattened into page content and stay visible, but the fields are no longer editable. Bookmarks are not kept. External web links were retained in testing; other interactive items can vary, so check the merged PDF.' },
+      { question: 'Can I combine pages with different sizes?', answer: 'Yes. Each page keeps its source dimensions, so the merged PDF can contain different page sizes. Check the result in your PDF reader and print preview.' },
+      { question: 'How many files can I merge, and what if it runs out of memory?', answer: 'There is no fixed file-count or file-size cap. The browser and device need memory for the source files and output. If processing fails or the tab slows down, close other tabs or merge a smaller group.' },
+      { question: 'Does merging change my original PDFs?', answer: 'No. The combined PDF is a separate download. Keep the originals until you have checked the merged copy.' },
     ],
   },
   split: {

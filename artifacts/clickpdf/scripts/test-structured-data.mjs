@@ -394,7 +394,7 @@ test('homepage contains brand, WebSite, WebApplication, navigation, and the full
 test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and BreadcrumbList schemas', async () => {
   assert.equal(activeTools.length, 25, 'the public registry excludes PDF/A while exposing the 25 enabled tools');
   const allFaqQuestions = activeTools.flatMap((tool) => tool.faqs.map((faq) => faq.question.trim().toLocaleLowerCase()));
-  assert.equal(allFaqQuestions.length, activeTools.length * 6, 'each public tool provides six FAQs');
+  assert.equal(allFaqQuestions.length, activeTools.reduce((count, tool) => count + tool.faqs.length, 0), 'all public tool FAQs are counted from their tool-specific content');
   assert.equal(new Set(allFaqQuestions).size, allFaqQuestions.length, 'all tool FAQ questions are distinct');
   const howToSignatures = activeTools.map((tool) =>
     tool.steps.map((step) => `${step.title}: ${step.description}`).join(' | ').toLocaleLowerCase(),
@@ -430,8 +430,8 @@ test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and Breadcru
       tool.steps.map((step) => ({ title: step.title, description: step.description })),
       `${url} visible HowTo copy matches its JSON-LD steps`,
     );
-    const expectedFaqCount = 6;
-    assert.equal(tool.faqs.length, expectedFaqCount, `${url} has six tool-specific FAQs`);
+    const expectedFaqCount = tool.id === 'merge' ? 5 : 6;
+    assert.equal(tool.faqs.length, expectedFaqCount, `${url} has the expected number of tool-specific FAQs`);
     assert.equal(new Set(tool.faqs.map((faq) => faq.question.trim().toLocaleLowerCase())).size, expectedFaqCount, `${url} has no repeated FAQ questions`);
     assert.equal((content.match(/<details>/g) || []).length, expectedFaqCount, `${url} visibly renders the same FAQs`);
     const faqSchema = nodes.find((node) => node['@type'] === 'FAQPage');
@@ -440,6 +440,26 @@ test('each active PDF tool has SoftwareApplication, HowTo, FAQPage, and Breadcru
       answer: item.acceptedAnswer?.text,
     })), tool.faqs, `${url} visible FAQ data is mirrored by its JSON-LD FAQPage`);
     const visibleText = decodeXml(content.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
+    if (tool.id === 'merge') {
+      assert.equal(tool.title, 'Merge PDF Files Online: Reorder & Combine | ClickPDF');
+      assert.equal(tool.name, 'Merge and Reorder PDF Files Online');
+      assert.equal(tool.faqs.length, 5, 'Merge PDF has five focused questions');
+      assert.doesNotMatch(visibleText, /instant processing|lightning-quick|watermark/i);
+      const formDisclosure = /filled form values stay visible, but fields are no longer editable\. bookmarks are not kept\./i;
+      assert.match(tool.description, formDisclosure, 'meta description states the form and bookmark behavior');
+      assert.match(visibleText, formDisclosure, 'visible page copy states the form and bookmark behavior');
+      assert.match(JSON.stringify(nodes), formDisclosure, 'structured data states the form and bookmark behavior');
+      const llms = await readFile(path.join(publicDir, 'llms.txt'), 'utf8');
+      const llmsFull = await readFile(path.join(publicDir, 'llms-full.txt'), 'utf8');
+      assert.match(llms, formDisclosure, 'llms.txt states the form and bookmark behavior');
+      assert.match(llmsFull, formDisclosure, 'llms-full.txt states the form and bookmark behavior');
+      assert.doesNotMatch(
+        [tool.description, visibleText, JSON.stringify(nodes), llms, llmsFull].join(' '),
+        /bookmarks are not copied|form fields and bookmarks are not copied/i,
+        'Merge page outputs contain no stale bookmark wording',
+      );
+      assert.match(visibleText, /There is no fixed file-count or file-size cap/i);
+    }
     for (const faq of tool.faqs) {
       assert.ok(visibleText.includes(faq.question), `${url} visibly includes FAQ question: ${faq.question}`);
       assert.ok(visibleText.includes(faq.answer), `${url} visibly includes the answer for: ${faq.question}`);

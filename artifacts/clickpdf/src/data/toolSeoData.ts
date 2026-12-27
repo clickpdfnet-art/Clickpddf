@@ -51,57 +51,61 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     slug: 'merge-pdf',
     toolId: 'merge',
     aliases: ['merge', 'combine-pdf', 'join-pdf', 'merge-pdf-files'],
-    h1Title: 'Merge PDF Online — Combine Files in Your Browser',
-    metaTitle: 'Merge PDF Online Free: Combine PDF Files | ClickPDF',
-    metaDescription: 'Merge PDFs online, reorder them with drag and drop, and download one file. Processing runs in your browser; page resources may still make requests.',
+    h1Title: 'Merge and Reorder PDF Files Online',
+    metaTitle: 'Merge PDF Files Online: Reorder & Combine | ClickPDF',
+    metaDescription: 'Combine two or more PDFs in your chosen order. Filled form values stay visible, but fields are no longer editable. Bookmarks are not kept.',
     keywords: 'merge PDF online, combine PDF files, join PDF online, merge PDF files free',
     targetKeywords: ['merge PDF online', 'merge PDF online free', 'combine PDF files', 'merge PDF without sign up'],
     badge: 'Browser-Based Processing',
-    overviewHeading: 'Merge PDFs into One File',
-    overview: 'Add selected PDFs, put them in the required order, and export one combined file. Review links, forms, bookmarks, and annotations in the output because interactive features can vary between source documents.',
-    secondaryOverview: 'File contents are processed in your browser; page resources and enabled third-party services may still make network requests. Processing time depends on the files and device.',
+    overviewHeading: 'Combine PDFs in the Order You Choose',
+    overview: 'Select at least two PDFs, arrange the files, and combine their pages into one PDF. Page dimensions and page content stay with each page. Filled form values are flattened into the pages and stay visible, but the fields are no longer editable. Bookmarks are not kept. Check the downloaded file before sharing it.',
+    secondaryOverview: 'Selected PDFs are processed in your browser; the page may still request resources, ads, and enabled third-party services. There is no fixed file-count or file-size cap, but browser and device memory limit how much can be processed at once.',
     privacyHighlight: 'Browser-Based Processing: Supported files are handled in your browser rather than sent to ClickPDF document-processing servers. The page may still request resources and enabled third-party services; browser memory is not a secure-erase guarantee.',
-    stepsHeading: 'How to Combine Multiple PDFs in 3 Simple Steps',
+    stepsHeading: 'How to Merge PDF Files',
     steps: [
       {
         step: 1,
-        title: 'Upload or Drop PDF Files',
-        description: 'Select two or more PDF documents from your device or drag them directly into the designated drop zone.'
+        title: 'Add at least two PDFs',
+        description: 'Choose PDF files from your device or drop them into the workspace.'
       },
       {
         step: 2,
-        title: 'Reorder Document Sequence',
-        description: 'Drag and drop individual files or click the sort controls (A-Z, Z-A, or manual) to achieve your ideal page order.'
+        title: 'Set the file order',
+        description: 'Drag files into the order you want. Use A–Z to sort by name or Reverse to flip the current order.'
       },
       {
         step: 3,
-        title: 'Generate & Download',
-        description: 'Click "Merge PDFs Now" to construct your consolidated document instantly in your browser and save the result.'
+        title: 'Merge and review',
+        description: 'Start the merge and download the combined PDF. Check its page order and any links or other interactive items you need.'
       }
     ],
     faqs: [
       {
-        question: 'Is there a limit on how many PDF files I can merge at once?',
-        answer: 'No arbitrary limits exist! Because processing takes place client-side using your device’s RAM rather than a shared cloud server queue, you can merge dozens of documents smoothly depending on your system memory.'
+        question: 'What if a PDF is password-protected or will not open?',
+        answer: 'Merge cannot open encrypted PDFs or damaged files it cannot parse. Unlock a password-protected file in the app that protected it. For a damaged file, try opening and re-saving it in a PDF app. ClickPDF Unlock only opens files created by ClickPDF Protect.'
       },
       {
-        question: 'Are my private documents uploaded to any remote server?',
-        answer: 'Supported PDF files are processed in your browser and are not sent to ClickPDF’s document-processing servers. The webpage may still request resources, advertisements, and other enabled third-party services.'
+        question: 'Are forms, links, and bookmarks copied?',
+        answer: 'Filled text and checkbox values are flattened into page content and stay visible, but the fields are no longer editable. Bookmarks are not kept. External web links were retained in testing; other interactive items can vary, so check the merged PDF.'
       },
       {
-        question: 'Will merging PDFs degrade visual quality or break hyperlinks?',
-        answer: 'The merge operation works with PDF pages rather than flattening them into images. Interactive forms, links, annotations, and other features can vary by document, so review the downloaded result.'
+        question: 'Can I combine pages with different sizes?',
+        answer: 'Yes. Each page keeps its source dimensions, so the merged PDF can contain different page sizes. Check the result in your PDF reader and print preview.'
       },
       {
-        question: 'Can I reorder individual pages within the merged files?',
-        answer: 'Yes! You can either reorder whole files in the Merge tool or switch directly to the Organize Pages tool to drag and drop individual pages across documents.'
+        question: 'How many files can I merge, and what if it runs out of memory?',
+        answer: 'There is no fixed file-count or file-size cap. The browser and device must hold the source files and combined output in memory. If processing fails or the tab slows down, close other tabs or merge a smaller group.'
+      },
+      {
+        question: 'Does merging change my original PDFs?',
+        answer: 'No. The combined PDF is a separate download. Keep the originals until you have checked the merged copy.'
       }
     ],
     benefits: [
       { title: 'Browser-Based File Processing', desc: 'Selected files are processed in your browser; page resources and enabled third-party services may still make requests.', iconName: 'ShieldCheck' },
-      { title: 'PDF Page Content', desc: 'Pages are merged as PDF content rather than flattened images; check forms, links, and other interactive features in the result.', iconName: 'Sparkles' },
-      { title: 'Browser Processing', desc: 'Processing time depends on the number of files, page count, and available device memory.', iconName: 'Zap' },
-      { title: 'Local PDF Processing', desc: 'File processing runs in your browser after required resources load; online features and page resources may still need a connection.', iconName: 'WifiOff' }
+      { title: 'Page content and size', desc: 'Combines PDF pages without rendering them as images. Each page keeps its source dimensions.', iconName: 'Sparkles' },
+      { title: 'File order controls', desc: 'Arrange files by dragging them, sort by name, or reverse their current order.', iconName: 'ListOrdered' },
+      { title: 'Browser processing', desc: 'Processing time and batch size depend on the PDFs, browser, and available device memory.', iconName: 'Cpu' }
     ],
     relatedToolIds: ['split', 'organize', 'compress', 'rotate']
   },
