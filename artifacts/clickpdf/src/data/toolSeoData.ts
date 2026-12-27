@@ -53,12 +53,12 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
     aliases: ['merge', 'combine-pdf', 'join-pdf', 'merge-pdf-files'],
     h1Title: 'Merge and Reorder PDF Files Online',
     metaTitle: 'Merge PDF Files Online: Reorder & Combine | ClickPDF',
-    metaDescription: 'Combine two or more PDFs in your chosen order. Page sizes and content are retained; form fields and bookmarks are not. Review links in the output.',
+    metaDescription: 'Combine two or more PDFs in your chosen order. Filled form values are flattened and stay visible, but are no longer editable. Bookmarks are not copied.',
     keywords: 'merge PDF online, combine PDF files, join PDF online, merge PDF files free',
     targetKeywords: ['merge PDF online', 'merge PDF online free', 'combine PDF files', 'merge PDF without sign up'],
     badge: 'Browser-Based Processing',
     overviewHeading: 'Combine PDFs in the Order You Choose',
-    overview: 'Select at least two PDFs, arrange the files, and combine their pages into one PDF. Page dimensions and page content stay with each page. External web links were retained in testing, but form fields and bookmarks were not. Check the downloaded file before sharing it.',
+    overview: 'Select at least two PDFs, arrange the files, and combine their pages into one PDF. Page dimensions and page content stay with each page. Filled form values are flattened into the pages, so they stay visible but are no longer editable. Bookmarks are not copied. Check the downloaded file before sharing it.',
     secondaryOverview: 'Selected PDFs are processed in your browser; the page may still request resources, ads, and enabled third-party services. There is no fixed file-count or file-size cap, but browser and device memory limit how much can be processed at once.',
     privacyHighlight: 'Browser-Based Processing: Supported files are handled in your browser rather than sent to ClickPDF document-processing servers. The page may still request resources and enabled third-party services; browser memory is not a secure-erase guarantee.',
     stepsHeading: 'How to Merge PDF Files',
@@ -86,7 +86,7 @@ export const TOOL_SEO_REGISTRY: Record<string, ToolSeoInfo> = {
       },
       {
         question: 'Are forms, links, and bookmarks copied?',
-        answer: 'The merge keeps page content and external web links in tested files. Form fields and bookmarks are not copied. Other interactive items can vary, so check the merged PDF.'
+        answer: 'Filled text and checkbox values are flattened into page content, so they remain visible but are no longer editable. Bookmarks are not copied. External web links were retained in testing; other interactive items can vary, so check the merged PDF.'
       },
       {
         question: 'Can I combine pages with different sizes?',

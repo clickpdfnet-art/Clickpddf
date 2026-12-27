@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import test from 'node:test';
 import { PDFArray, PDFDocument, PDFName, PDFString } from 'pdf-lib';
+import { getDocument, OPS } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { inflateSync } from 'node:zlib';
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -147,6 +148,45 @@ test('keeps tested external links but does not copy form fields or bookmarks', a
   assert.ok(linkRef, 'the external link annotation is retained');
   const action = merged.context.lookup(merged.context.lookup(linkRef).get(PDFName.of('A')));
   assert.equal(action.get(PDFName.of('URI')).decodeText(), 'https://example.com');
+});
+
+test('keeps filled text and checkbox appearances when merging a form PDF with another PDF', async () => {
+  const source = await PDFDocument.create();
+  const page = source.addPage([612, 792]);
+  const form = source.getForm();
+  const name = form.createTextField('contact.name');
+  name.setText('Ada Lovelace');
+  name.addToPage(page, { x: 30, y: 100, width: 180, height: 24 });
+  const approved = form.createCheckBox('contact.approved');
+  approved.addToPage(page, { x: 30, y: 60, width: 18, height: 18 });
+  approved.check();
+  form.updateFieldAppearances();
+  const sourceBytes = await source.save({ useObjectStreams: false });
+
+  const mergedBytes = await mergeFiles([
+    new File([sourceBytes], 'filled-form.pdf', { type: 'application/pdf' }),
+    new File([await makePdf('Second source page', [300, 500])], 'second.pdf', { type: 'application/pdf' }),
+  ]);
+  const merged = await PDFDocument.load(mergedBytes);
+  assert.equal(merged.getPageCount(), 2);
+  assert.equal(merged.getForm().getFields().length, 0, 'form fields are flattened, not editable in the merged output');
+
+  const rendered = await getDocument({
+    data: new Uint8Array(mergedBytes),
+    disableWorker: true,
+    standardFontDataUrl: path.join(appDir, 'node_modules/pdfjs-dist/standard_fonts/'),
+  }).promise;
+  const firstPage = await rendered.getPage(1);
+  const text = await firstPage.getTextContent();
+  assert.ok(text.items.some((item) => item.str === 'Ada Lovelace'), 'the filled text value remains visible');
+  const operatorList = await firstPage.getOperatorList();
+  assert.ok(operatorList.fnArray.includes(OPS.paintFormXObjectBegin), 'flattened field appearances are painted on the page');
+
+  const secondPageText = await (await rendered.getPage(2)).getTextContent();
+  assert.ok(secondPageText.items.some((item) => item.str.includes('Second source page')));
+
+  const original = await PDFDocument.load(sourceBytes);
+  assert.equal(original.getForm().getFields().length, 2, 'the source file still retains its editable form fields');
 });
 
 test('rejects encrypted and unreadable PDFs with the source filename', async () => {

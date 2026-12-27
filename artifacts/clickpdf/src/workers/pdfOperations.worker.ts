@@ -16,6 +16,15 @@ self.onmessage = async (event: MessageEvent<Request>) => {
         const file = files[index];
         try {
           const source = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: false });
+          const form = source.getForm();
+          if (form.getFields().length > 0) {
+            try {
+              form.flatten({ updateFieldAppearances: true });
+            } catch (error) {
+              const detail = error instanceof Error ? error.message : String(error);
+              throw new Error(`Could not preserve form fields in "${file.name}" while preparing the merge. Try printing or flattening the PDF in a PDF app, then retry. (${detail})`);
+            }
+          }
           const indices = source.getPageIndices();
           // One copier per source preserves shared image/font references. Calling
           // copyPages for separate chunks duplicates shared resources in each chunk.
@@ -26,6 +35,7 @@ self.onmessage = async (event: MessageEvent<Request>) => {
           }
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
+          if (message.startsWith(`Could not preserve form fields in "${file.name}"`)) throw error;
           if (/encrypted/i.test(message)) {
             throw new Error(`"${file.name}" is password-protected. Unlock it in the app that protected it, then try again.`);
           }
