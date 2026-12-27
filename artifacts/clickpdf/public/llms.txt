@@ -10,7 +10,7 @@ ClickPDF provides 25 browser-based tools for merging, splitting, compressing, co
 
 - [Merge and Reorder PDF Files Online](https://www.clickpdf.net/tools/merge-pdf/): Combine two or more PDFs in your chosen order. Filled form values stay visible, but fields are no longer editable. Bookmarks are not kept.
 - [Split PDFs by Page or Range](https://www.clickpdf.net/tools/split-pdf/): Split PDF pages by range or make one PDF per page in a ZIP. Filled values stay visible, but fields are no longer editable; bookmarks are not kept.
-- [Compress PDF Online — Choose Compression Settings](https://www.clickpdf.net/tools/compress-pdf/): Compress PDF files online in your browser and compare the output with the original. Size reduction depends on each file and the selected settings.
+- [Compress PDF Online — Choose Compression Settings](https://www.clickpdf.net/tools/compress-pdf/): Compress PDFs in your browser. Visual mode rasterizes pages, so text, links, fields and bookmarks are not kept as PDF features; the original stays unchanged.
 - [JPG to PDF Online — Convert JPG, PNG & WebP](https://www.clickpdf.net/tools/image-to-pdf/): Convert JPG, PNG, and WebP images to PDF online. Arrange images and choose page orientation and margins; page resources may still make requests.
 - [PDF to PNG Converter Online — Export Page Images](https://www.clickpdf.net/tools/pdf-to-image/): Convert PDF pages to PNG images online, reorder, rotate, duplicate, or remove pages, then download a ZIP. Batch size depends on available device memory.
 - [Rotate PDF Pages Online — Preview and Save](https://www.clickpdf.net/tools/rotate-pdf/): Rotate individual PDF pages or the full document, preview the orientation, and download a corrected copy. Results can vary by file.
