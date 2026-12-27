@@ -15,12 +15,22 @@ if (!workerFile) throw new Error('Build the ClickPDF app before testing the Merg
 const workerUrl = pathToFileURL(path.join(assetsDir, workerFile)).href;
 
 async function mergeFiles(files) {
+  const filePayloads = await Promise.all(files.map(async (file) => ({
+    name: file.name,
+    type: file.type,
+    bytes: await file.arrayBuffer(),
+  })));
   const shim = `
     const { parentPort, workerData } = require('node:worker_threads');
     globalThis.self = { postMessage(message, options) {
       parentPort.postMessage(message, options?.transfer || []);
     }};
-    parentPort.on('message', (data) => self.onmessage({ data }));
+    parentPort.on('message', (data) => self.onmessage({
+      data: {
+        ...data,
+        files: data.files.map(({ name, type, bytes }) => new File([bytes], name, { type })),
+      },
+    }));
     import(workerData).then(() => parentPort.postMessage({ type: 'ready' }));
   `;
   const worker = new Worker(shim, { eval: true, workerData: workerUrl });
@@ -28,7 +38,7 @@ async function mergeFiles(files) {
     return await new Promise((resolve, reject) => {
       worker.on('error', reject);
       worker.on('message', (message) => {
-        if (message.type === 'ready') worker.postMessage({ operation: 'merge', files });
+        if (message.type === 'ready') worker.postMessage({ operation: 'merge', files: filePayloads });
         if (message.type === 'result') resolve(message.data);
         if (message.type === 'error') reject(new Error(message.message));
       });
